@@ -1,0 +1,91 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+**Traveler** is a ServiceNow scoped application (`x_2344505_traveler`, see `now.config.json`) built with the
+ServiceNow SDK / Fluent. Artists and crew at Glide Records Music, an independent record label, use it to submit
+travel requests for tour dates. The project is at the scaffold stage: there is no `src/` yet and no commits.
+Features are developed through Spec Kit (see below).
+
+**Read `.specify/memory/constitution.md` before making changes.** It is the binding rule set for this repo. It
+covers Fluent conventions, record identity and deletion, privacy and ACLs, tour-anchored request rules, the build
+gate, and the dependency pins. Where it conflicts with anything else, it wins.
+
+## Commands
+
+Prefer the npm scripts over raw `now-sdk` calls:
+
+```bash
+npm run build      # now-sdk build: compile & validate Fluent into deployable artifacts
+npm run deploy     # now-sdk install: push the last build to the instance selected via `now-sdk auth`
+npm run types      # now-sdk dependencies: fetch instance type defs into @types/servicenow (backs the "#now:*" import alias)
+npm run transform  # now-sdk transform: pull changes made directly on the instance back into .now.ts (overwrites local edits — commit first)
+```
+
+- Only deploy after a successful build, and only when the user asks. A failed build leaves stale artifacts
+  behind, so deploying after one pushes old output.
+- Instance credentials are stored per user through `npx now-sdk auth --add <url> --type basic|oauth` or
+  `--list`/`--use <alias>`. Nothing about the instance connection lives in the repo.
+- `npx @servicenow/sdk query <table> -q '<encoded query>' -o json` reads live instance data, such as an
+  existing sys_id, a table's schema or choice values.
+- No lint or unit-test runner is configured. Correctness is checked by `npm run build`, plus Automated Test
+  Framework (ATF) tests on the instance for ACLs and enforcing business rules.
+
+## SDK documentation is the reference
+
+The installed SDK (4.14.0) ships versioned docs. Look things up rather than guessing API shapes or CLI flags:
+
+```bash
+npx @servicenow/sdk explain <topic> --list --peek --format=raw   # search
+npx @servicenow/sdk explain <topic> --format=raw                  # read
+npx @servicenow/sdk <subcommand> --help                           # flags
+```
+
+Start with `developing-apps-guide`, `module-guide`, `now-id-guide` and `keys-file`. Run
+`explain fluent-language --list` to see the cross-cutting constructs (`Now.include`, `Now.ref`, `Now.del`,
+`$override`, data helpers).
+
+## Architecture (Fluent app layout, once scaffolded)
+
+- `src/fluent/**/*.now.ts`: declarative metadata such as `Table`, `Acl`, `Role`, `BusinessRule` and `Record`,
+  imported from `@servicenow/sdk/core`. Group files by artifact type in kebab-case folders. `Now.*` and the
+  data helpers (`Duration`, `Time`, …) are globals and must **not** be imported.
+- `src/fluent/generated/keys.ts`: the build generates this file to map each `Now.ID['key']` to a stable sys_id.
+  Commit it and don't hand-edit it.
+  - Never fabricate sys_ids.
+  - Renaming a key orphans the existing record.
+  - Removing a definition produces a **delete record that ships with the app**. Confirm with the user before
+    deleting any Fluent definition.
+- `src/server/`: TypeScript server modules. The build turns them into `sys_module` records. In module files,
+  import Glide APIs (`gs`, `GlideRecord`, …) explicitly from `@servicenow/glide`. Script Include `Class.create`
+  files must not import them.
+- How to wire a script into a definition:
+  - APIs that accept functions (`BusinessRule`, `ScriptAction`, `UiAction`, `RestApi` routes,
+    `ScheduledScript`, record producer scripts): import a function from `src/server/`.
+  - String-only fields (`ScriptInclude`, `ClientScript`, `UiPolicy`, `SPWidget`, `Record` data), client code,
+    HTML and CSS: use `Now.include('./relative/path')`.
+- Cross-file references:
+  - Records in this app: export the record's const and import it. Use the variable itself, or `.$id` where
+    only an identifier is accepted.
+  - Platform records: `Now.ref(table, {coalesce keys})`.
+  - Never put `Now.ID[...]` inside data fields.
+- Build output goes to `dist/` and `target/`, both gitignored.
+
+Don't change the pinned versions of `@servicenow/sdk` or `@servicenow/glide` unless the user asks. New
+dependencies may be added.
+
+## Spec Kit workflow
+
+Spec Kit v1.5.0 is installed for the Claude integration. Skills are in `.claude/skills/speckit-*`; templates and
+scripts are in `.specify/`. Features go through these commands in order:
+
+`/speckit-specify` → `/speckit-clarify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`
+
+- `/speckit-analyze` and `/speckit-converge` are for consistency checks and gap-filling.
+- Every `plan.md` must pass the Constitution Check against Principles I–VI.
+- Feature numbering is sequential. The current feature pointer is in `.specify/feature.json`, which is
+  machine-local and gitignored.
+- Edit the constitution only through `/speckit-constitution`, which handles the version bump and the
+  Sync Impact Report.
