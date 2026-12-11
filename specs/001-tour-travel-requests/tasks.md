@@ -420,7 +420,7 @@ with `submitted_by` and `state_model` populated.
     - Leave empty any field the clearing rule would blank.
   - Depends on T013 and T042.
 - [X] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
-- [ ] T045 [US5] After an owner-approved deploy, run
+- [X] T045 [US5] After an owner-approved deploy, run
   `npx @servicenow/sdk query x_2344505_traveler_request -q 'submitted_by.emailENDSWITH@example.com' -f artist,destination_city,submitted_by,state_model -o json`.
   - Confirm 7 records, each with `submitted_by` and `state_model` populated (quickstart.md §2, SC-006).
   - Output stays local; don't commit it.
@@ -447,6 +447,12 @@ with `submitted_by` and `state_model` populated.
   - Run `npx @servicenow/sdk cicd testsuite --help`, then run the suite:
     `npx @servicenow/sdk cicd testsuite run --test-suite-name "Traveler Regression" -o json`.
   - Every test must pass (quickstart.md §3).
+  - *Status (2026-12-11)*: deploy done with the owner's approval; install succeeded, and 7 demo requests (all
+    with `submitted_by`, `state_model` and Traveler set), 31 tests, 1 suite, 8 ACLs, 5 UI policies,
+    5 data policies, 4 transitions and 5 business rules are on the dev instance. **The suite has not run**:
+    the instance has ATF off (`sn_atf.schedule.enabled` and `sn_atf.runner.enabled` are `false`), so the CI
+    run is refused. The owner chose not to have those instance settings changed. They will run the suite from
+    the instance UI with the Client Test Runner open and share results, then tick this task.
 - [ ] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
   the PR description.
 - [X] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
