@@ -354,7 +354,7 @@ Approved is refused. A non-coordinator can't approve.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T038 [US3] ATF tests in `src/fluent/tests/lifecycle.now.ts` for the remaining rows of
+- [X] T038 [US3] ATF tests in `src/fluent/tests/lifecycle.now.ts` for the remaining rows of
   contracts/lifecycle.md "Required tests":
   - A coordinator approves → Approved. Click the button.
   - A coordinator rejects, then the submitter edits and resubmits → Rejected → Submitted. Click the
@@ -368,15 +368,18 @@ Approved is refused. A non-coordinator can't approve.
 
   The "refused" cases attempt the change directly (server/REST step), not through the button. Runs
   after T028 in the same file.
+  - *Status*: the audit test checks that an audit entry exists (`sys_audit`). Whether the form's activity
+    panel actually shows the change to a coordinator can't be asserted with an ATF step, so it's a manual
+    smoke check (T050).
 
 ### Implementation for User Story 3
 
-- [ ] T039 [P] [US3] Implement `approveRequest(current)` in `src/server/ui-actions/approve.ts` and
+- [X] T039 [P] [US3] Implement `approveRequest(current)` in `src/server/ui-actions/approve.ts` and
   `rejectRequest(current)` in `src/server/ui-actions/reject.ts`.
   - They set `state` to `approved` or `rejected` (data-model.md Travel Request.state) and update the
     record.
   - Messages: "Travel request approved." and "Travel request rejected."
-- [ ] T040 [US3] Add the **Approve** and **Reject** UI actions to
+- [X] T040 [US3] Add the **Approve** and **Reject** UI actions to
   `src/fluent/ui-actions/travel-request-actions.now.ts`.
   - Form buttons, using T039's functions.
   - Condition: state is submitted AND the user has `x_2344505_traveler.coordinator`.
@@ -384,7 +387,7 @@ Approved is refused. A non-coordinator can't approve.
     write ACL), apply the research.md R7 fallback: in `src/fluent/acls/travel-request-acls.now.ts`,
     add a coordinator write ACL on the `state` field only, when `state` is submitted.
   - Depends on T023 (same file) and T039.
-- [ ] T041 [US3] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T041 [US3] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T038 passes (SC-004).
 
