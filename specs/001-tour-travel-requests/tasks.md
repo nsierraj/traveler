@@ -57,8 +57,8 @@ US1 (P1) → US2 (P1) → US4 (P1) → US3 (P2) → US5 (P3).
   - Use the template if it can apply to this app without overwriting `package.json` or `now.config.json`;
     otherwise create the files by hand, following `developing-apps-guide`.
 - [ ] T002 Run `npm run types` to fetch the instance type definitions into `@types/servicenow/` (this
-  backs the `#now:*` import alias in `package.json`). Add `@types/servicenow/` to `.gitignore` if the
-  files are generated per instance.
+  backs the `#now:*` import alias in `package.json`). Add `@types/servicenow/` to `.gitignore`: the
+  files are generated from the instance, so they aren't committed.
 - [ ] T003 Run `npm run build` on the empty scaffold and confirm it passes. Commit the generated
   `src/fluent/generated/keys.ts` if one was produced.
 
@@ -77,7 +77,8 @@ story depends on these.
   - `x_2344505_traveler.coordinator`, with `containsRoles: [user]`
   - `x_2344505_traveler.admin`, with `containsRoles: [coordinator]`
 
-  Export each role.
+  Give each role a description using the spec's name (FR-017): "Traveler user", "Tour coordinator",
+  "App admin". Export each role.
 - [ ] T005 [P] Define the `x_2344505_traveler_request` table in
   `src/fluent/tables/travel-request.now.ts`.
   - Name: `x_2344505_traveler_request`. The exported variable has the same name. Label "Travel
@@ -112,8 +113,11 @@ story depends on these.
     (research.md R4 risk).
   - **If the currency type is rejected, STOP.** Report it to the project owner; the fallback changes
     the spec.
-- [ ] T007 Create the six record ACLs A1–A6 for `x_2344505_traveler_request` exactly as in
-  contracts/access-control.md, in `src/fluent/acls/travel-request-acls.now.ts`.
+- [ ] T007 Create ACLs A1–A8 for `x_2344505_traveler_request` exactly as in contracts/access-control.md,
+  in `src/fluent/acls/travel-request-acls.now.ts`.
+  - A1–A6 are record ACLs.
+  - A7 and A8 are field-level write ACLs, `admin` only, on data-model.md Travel Request.submitted_by
+    and Travel Request.state_model.
   - Use role variables from T004.
   - Use the dynamic current-user condition for "me" (`submitted_by` and `traveler`, per data-model.md
     Travel Request.submitted_by and Travel Request.traveler).
@@ -123,7 +127,9 @@ story depends on these.
   - Four sections (Trip Basics, Travel Details, International Travel, Justification), with fields in
     the order given in contracts/form-behavior.md "Form layout".
   - Exclude `state_model`.
-  - Read `form-api` and `form-layout-guide` first.
+  - Add the activity (history) formatter below the Justification section (FR-008;
+    contracts/form-behavior.md).
+  - Read `form-api`, `form-layout-guide` and `form-formatters-guide` first.
   - Depends on T005.
 - [ ] T009 [P] Create the **Tour Travel** application menu in
   `src/fluent/navigation/application-menu.now.ts`.
@@ -132,12 +138,14 @@ story depends on these.
     `departure_date` ascending (contracts/form-behavior.md "Navigation").
   - Read `applicationmenu-api` first.
   - Depends on T004 and T005.
-- [ ] T010 [P] Implement `setSubmitter(current)` in `src/server/travel-request/set-submitter.ts`. It sets
-  `submitted_by` to `gs.getUserID()` on insert, overwriting any supplied value (research.md R10;
-  data-model.md Travel Request.submitted_by).
-- [ ] T011 Register the `before`/`insert` business rule "Set submitter" (order 50), which uses
-  `setSubmitter`, in `src/fluent/business-rules/travel-request-rules.now.ts`. Depends on T010.
-- [ ] T012 [P] Write the four State Model condition scripts in `src/fluent/state-models/conditions/`.
+- [ ] T010 [P] Implement `setInsertDefaults(current)` in `src/server/travel-request/set-insert-defaults.ts`.
+  On insert, it overwrites any supplied value (research.md R10; data-model.md "Set on every insert"):
+  - sets data-model.md Travel Request.submitted_by to `gs.getUserID()`
+  - sets data-model.md Travel Request.state to `draft` (FR-004)
+- [ ] T011 Register the `before`/`insert` business rule "Set defaults on insert" (order 50), which uses
+  `setInsertDefaults`, in `src/fluent/business-rules/travel-request-rules.now.ts`. Depends on T010.
+- [ ] T012 [P] Write the two State Model condition scripts, used by four transitions, in
+  `src/fluent/state-models/conditions/`.
   Each returns a boolean and calls no `gs.add*Message`, per data-model.md "State transitions":
   - `can-submit.js`: `submitted_by` is the current user, or the user has
     `x_2344505_traveler.admin`. Used for both draft→submitted and rejected→submitted.
@@ -155,8 +163,8 @@ story depends on these.
     model".
   - Depends on T005 and T012.
 - [ ] T014 [P] Implement `assignModel(current)` in `src/server/state-model/assign-model.ts` (research.md
-  R6 step 4). It looks up the active `sttrm_model` for this table and sets `state_model` (data-model.md
-  Travel Request.state_model) when it's empty.
+  R6 step 4). It looks up the active `sttrm_model` for this table and always sets `state_model`
+  (data-model.md Travel Request.state_model), overwriting any supplied value.
 - [ ] T015 [P] Implement `enforceTransition(current, previous)` in
   `src/server/state-model/enforce-transition.ts`, following the generic `evaluateTransition` pattern in
   `state-model-guide` "Enforcing transitions at runtime":
@@ -309,6 +317,9 @@ A Traveler who didn't submit can read but not edit.
   - admin full access
   - non-admin delete refused
   - REST/server insert with a spoofed `submitted_by` comes back as the caller
+  - a submitter changing `submitted_by` or blanking `state_model` on their own Draft is refused (A7,
+    A8)
+  - a Traveler with no app role can't see the request until given `user`
 
   Each test creates its own users.
 - [ ] T035 [P] [US4] ATF list test in `src/fluent/tests/form-behavior.now.ts`: "Open Tour Travel › Travel
@@ -347,7 +358,9 @@ Approved is refused. A non-coordinator can't approve.
   - Draft → Approved is refused.
   - The submitter approving their own request is refused.
   - Another `user` submitting someone else's draft is refused.
-  - A field change on a submitted request appears in the audit history.
+  - A field change on a submitted request appears in the audit history, and a coordinator can see it
+    in the form's history.
+  - Creating a request with State = approved saves it as Draft.
 
   The "refused" cases attempt the change directly (server/REST step), not through the button. Runs
   after T028 in the same file.
@@ -363,6 +376,9 @@ Approved is refused. A non-coordinator can't approve.
   `src/fluent/ui-actions/travel-request-actions.now.ts`.
   - Form buttons, using T039's functions.
   - Condition: state is submitted AND the user has `x_2344505_traveler.coordinator`.
+  - If T038's button-click tests show the buttons don't appear for coordinators (who have no record
+    write ACL), apply the research.md R7 fallback: in `src/fluent/acls/travel-request-acls.now.ts`,
+    add a coordinator write ACL on the `state` field only, when `state` is submitted.
   - Depends on T023 (same file) and T039.
 - [ ] T041 [US3] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
@@ -398,7 +414,7 @@ with `submitted_by` and `state_model` populated.
   - Depends on T013 and T042.
 - [ ] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
 - [ ] T045 [US5] After an owner-approved deploy, run
-  `npx @servicenow/sdk query x_2344505_traveler_request -q 'stateISNOTEMPTY' -f artist,destination_city,submitted_by,state_model -o json`.
+  `npx @servicenow/sdk query x_2344505_traveler_request -q 'submitted_by.emailENDSWITH@example.com' -f artist,destination_city,submitted_by,state_model -o json`.
   - Confirm 7 records, each with `submitted_by` and `state_model` populated (quickstart.md §2, SC-006).
   - Output stays local; don't commit it.
 

@@ -13,7 +13,9 @@
 | International Travel | International trip, Passport expiration date, Visa required |
 | Justification | Business justification, Estimated total cost |
 
-`state_model` is not placed on the form.
+- `state_model` is not placed on the form.
+- Below the Justification section is the platform activity (history) formatter, which shows the
+  audit history (FR-008). Read `form-formatters-guide` for its formatter name.
 
 ## UI policies (client side)
 

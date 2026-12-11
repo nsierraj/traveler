@@ -25,6 +25,12 @@ must both pass.
 | A4 | write | `user` | `submitted_by` = me AND `state` IN (draft, rejected) | Submitters edit only while Draft or Rejected (FR-018) |
 | A5 | write | `admin` | — | Admins edit any request (FR-020) |
 | A6 | delete | `admin` | — | Only admins delete (FR-020) |
+| A7 | write, field `submitted_by` | `admin` | — | Ownership can't be reassigned by non-admins (FR-006, R10) |
+| A8 | write, field `state_model` | `admin` | — | The lifecycle link can't be removed by non-admins (R6, R10) |
+
+A7 and A8 are field-level ACLs. They narrow A4: a submitter can still edit their own Draft or
+Rejected request, just not these two fields. The insert-time business rules set both fields on the
+server, and business rules aren't subject to ACLs.
 
 - "Me" is written as the dynamic current-user condition (`javascript:gs.getUserID()` or the platform's
   dynamic "is (dynamic) Me" operator). A user's own sys_id is never hard-coded.
@@ -69,4 +75,6 @@ Each test creates and impersonates its own users.
 | A coordinator | Can read every request; can't edit fields directly |
 | An app admin | Can read, edit and delete any request |
 | Anyone other than an admin deletes a request | Refused |
-| A user inserts a request through REST with `submitted_by` set to another user | Saved with `submitted_by` = the caller (set-submitter rule, R10) |
+| A user inserts a request through REST with `submitted_by` set to another user | Saved with `submitted_by` = the caller ("Set defaults on insert", R10) |
+| A submitter updates their own Draft, changing `submitted_by` or blanking `state_model` | Those field changes are refused; both values are unchanged (A7, A8) |
+| A names user C (no app role) as Traveler | C can't see the request. After C is given `user`, C can read it |

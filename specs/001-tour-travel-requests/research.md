@@ -101,7 +101,12 @@ Sources:
      who is acting:
      - Submit and resubmit: the submitter or an app admin.
      - Approve and reject: a coordinator or an app admin.
-  4. A `before`/`insert` business rule assigns the model to new records.
+  4. A `before`/`insert` business rule assigns the model to new records. It always overwrites any
+     supplied value.
+     - The State Model only governs *updates*. Creation is covered by the "Set defaults on insert"
+       rule (R10), which forces `state = draft`.
+     - Without it, a REST or import insert could create a request that's already Approved,
+       breaking Principle IV.
   5. A generic `before`/`update` enforcement rule calls `global.STTRMModel.evaluateTransition`.
      It contains no gate-specific logic.
   6. `CrossScopePrivilege` records:
@@ -135,6 +140,11 @@ Sources:
 - **Rationale**:
   - Buttons make the next step obvious (SC-004 asks for approval in under a minute).
   - Coordinators don't need record-level write access to act, which keeps the ACL surface small (R11).
+- **Risk**: the design assumes the Approve and Reject buttons appear for coordinators on a form they
+  can't edit. The button-click ATF tests (contracts/lifecycle.md) verify this.
+  - **Fallback**: if the buttons don't appear, add a coordinator write ACL limited to the `state`
+    field, and only when `state` is `submitted`. No other fields become writable, and the State
+    Model still gates the change.
 - **Alternatives considered**: an editable State dropdown. It's error-prone, and coordinators would
   need write access.
 
@@ -195,7 +205,13 @@ Sources:
 
 - **Decision**:
   - Add a `submitted_by` reference to `sys_user`. It's read-only on the form.
-  - A `before`/`insert` rule sets it to `gs.getUserID()`, overwriting anything sent through the API.
+  - A `before`/`insert` rule, "Set defaults on insert", sets two fields, overwriting anything sent
+    through the API:
+    - `submitted_by` = `gs.getUserID()`
+    - `state` = `draft` (R6)
+  - Field-level write ACLs make `submitted_by` and `state_model` writable by admins only. The form
+    setting doesn't stop REST writes, so without these a submitter could pass ownership to someone
+    else, or blank the model link.
   - Traveler defaults to the current user through the column default and can be changed.
 - **Rationale**:
   - The ACLs and data filter need a reliable owner field. `sys_created_by` stores a user name string,
@@ -221,6 +237,7 @@ Sources:
       - `user`, with the condition "submitted by me AND state is draft or rejected"
       - `admin`
     - Delete: `admin`
+    - Field write on `submitted_by` and `state_model`: `admin` only (R10)
   - **List filtering**: a `sys_security_data_filter` (through `Record`) plus a compound Security
     Attribute filters lists to the user's own rows unless they hold the coordinator role. Users then
     don't see "rows removed by security constraints" counts.
@@ -239,6 +256,9 @@ Sources:
   International Travel, Justification) in FR-001 order.
   - `state_model` isn't placed on the form.
   - `submitted_by` sits read-only in Trip Basics after Traveler.
+  - The platform's activity (history) formatter goes below the Justification section, so
+    coordinators and admins can see the audit history (FR-008). The history comes from
+    `audit: true`.
   - `table-guide` requires a form view for every new table.
 - **Navigation**: `ApplicationMenu` "Tour Travel", available to the `user` role, with one list module,
   "Travel Requests", on `x_2344505_traveler_request`.

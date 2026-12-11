@@ -21,7 +21,7 @@ requirements are listed under Validation.
 | 2 | `state` | State | Choice | Yes | `draft`. Read-only on the form; changed only through UI actions (see the lifecycle contract) |
 | 3 | `artist` | Artist/act | String (100) | Yes | |
 | 4 | `traveler` | Traveler | Reference → `sys_user` | Yes | Defaults to the current user |
-| 5 | `submitted_by` | Submitted by | Reference → `sys_user` | | Read-only. Set on the server at insert (R10) |
+| 5 | `submitted_by` | Submitted by | Reference → `sys_user` | | Read-only. Set on the server at insert (R10). Only admins can change it (ACL A7) |
 | 6 | `purpose` | Purpose | Choice | | |
 | 7 | `tour_name` | Tour name | String (100) | | Conditional (V2) |
 | 8 | `show_date` | Show date | Date | | Conditional (V2) |
@@ -41,10 +41,16 @@ requirements are listed under Validation.
 | 19 | `business_justification` | Business justification | Multi-line text (4000) | Yes | |
 | 20 | `estimated_cost` | Estimated total cost | Currency (`GenericColumn`) | | Defaults to USD (R4) |
 | **System (not on the form)** | | | | | |
-| — | `state_model` | State model | Reference → `sttrm_model` | | Assigned on insert (R6) |
+| — | `state_model` | State model | Reference → `sttrm_model` | | Always set on the server at insert (R6). Only admins can change it (ACL A8) |
 
-`submitted_by` is not in the PRD. It's how the system identifies "the submitter" in FR-007 and
-FR-018 (R10).
+`submitted_by` is not in the PRD. It was added to the spec (FR-001, FR-006) as the way the system
+identifies "the submitter" in FR-007 and FR-018 (R10).
+
+**Set on every insert, overriding any supplied value** (the "Set defaults on insert" rule, then
+"Assign state model"):
+- `submitted_by` = the current user
+- `state` = `draft` (FR-004)
+- `state_model` = the active model for this table
 
 ### Choice values
 
@@ -66,7 +72,7 @@ definition.
 | Field | Justification |
 |---|---|
 | `traveler` | Identifies who the travel is booked for |
-| `submitted_by` | Identifies the submitter, so access and edit rights can be enforced |
+| `submitted_by` | Identifies the submitter, so access and edit rights can be enforced (spec FR-006) |
 | `passport_expiration` | Confirms the passport is valid through the return date |
 
 No other personal data is stored. These values MUST NOT appear in logs or in error-message text.
@@ -95,6 +101,13 @@ Enforced on the server. "Mechanism" refers to [research.md](research.md).
 | `international` = false | `passport_expiration`, `visa_required` (set to false) |
 | Not tour-related | `tour_name`, `show_date` |
 
+**Messages (FR-014)**: the platform's standard messages satisfy "names the rule that failed" in
+two cases:
+- Data-policy refusals (V2a, V3, V4a): the mandatory-field message names the missing field.
+- State Model refusals: the blocked-transition message names the transition.
+
+The three business-rule checks use the custom messages above.
+
 **Edge cases**:
 - `departure_date` = `return_date` passes V1.
 - `passport_expiration` = `return_date` passes V4b.
@@ -118,6 +131,10 @@ draft ──submit──▶ submitted ──approve──▶ approved
 | `rejected` | `submitted` | `submitted_by` = current user, OR has `x_2344505_traveler.admin` |
 | `submitted` | `approved` | Has `x_2344505_traveler.coordinator`. The admin role contains coordinator |
 | `submitted` | `rejected` | Has `x_2344505_traveler.coordinator`. The admin role contains coordinator |
+
+**Creation**: every new request is saved as `draft`, whatever State was supplied. The "Set defaults
+on insert" rule enforces this on every path, so a request can't be created already Submitted,
+Approved or Rejected.
 
 Every other change is refused by the State Model's enforcement rule (R6). This covers skipping states
 (draft → approved), moving backward (approved → anything) and same-actor violations (a submitter

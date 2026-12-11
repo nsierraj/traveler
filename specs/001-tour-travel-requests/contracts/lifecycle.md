@@ -17,6 +17,9 @@ saves the record. The State Model then decides whether the change is allowed.
 
 - Button visibility is a convenience only. Enforcement happens in the State Model, so a hidden
   button doesn't count as a security control.
+- Coordinators have no record write ACL. If the button-click tests show Approve and Reject don't
+  appear on their read-only form, apply the fallback in research.md R7: a coordinator write ACL on
+  the `state` field only, when `state` is submitted.
 - The `state` field is read-only on the form, so users can't edit it directly.
 - Submit also saves the request, which runs all validation (see
   [data-model.md](../data-model.md#validation-rules)). An invalid draft can't be submitted.
@@ -33,12 +36,19 @@ saves the record. The State Model then decides whether the change is allowed.
 | Enforcement | Generic before-update rule calls `global.STTRMModel.evaluateTransition`. A blocked change aborts with a platform error message |
 | Cross-scope privileges | read on `sttrm_model`, `sttrm_state`, `sttrm_state_transition` and `sttrm_transition_condition`; execute on `STTRMModel`; write on the target table |
 
+## Creation
+
+Every new request is saved as `draft`, whatever State was supplied ("Set defaults on insert" rule;
+data-model.md "State transitions"). The State Model governs only updates, so this rule is what
+stops a request being *created* as Submitted, Approved or Rejected.
+
 ## Refused changes
 
 These must fail through every path: form, UI action, REST and import.
 
 | Attempt | Result |
 |---|---|
+| Create a request with State = approved (or submitted or rejected) | Saved as `draft` |
 | draft → approved or draft → rejected | Refused (no such transition) |
 | approved → any state | Refused (no outgoing transitions) |
 | submitted → submitted by a non-coordinator | Not a state change, so the save goes through the normal ACLs |
@@ -55,6 +65,7 @@ tests use REST or server steps to attempt the change directly.
 | Test | Expectation |
 |---|---|
 | A new request is created | `state_model` is populated (assign-model rule) |
+| A user creates a request (server or REST step) with State = approved | It's saved as Draft |
 | The submitter submits a valid draft | State becomes Submitted |
 | The submitter submits an invalid draft (for example, return before departure) | The save is refused; state stays Draft |
 | A coordinator approves a submitted request | State becomes Approved |
@@ -63,3 +74,4 @@ tests use REST or server steps to attempt the change directly.
 | The submitter (`user` role only) approves their own submitted request | Refused |
 | A different user (`user` role) submits someone else's draft | Refused |
 | A field change on a submitted request | Recorded in the audit history with user and time |
+| A coordinator opens that request's form | The change is visible in the history (activity formatter, FR-008) |
