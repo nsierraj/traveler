@@ -81,8 +81,10 @@ cannot be undone.
 
 ### IV. Tour-Anchored Request Integrity
 
-- Every travel request MUST be tied to the tour date or tour leg it supports. A request
-  with no tour context is invalid.
+- Every tour-related travel request MUST be tied to the tour date or tour leg it supports.
+  A request is tour-related when its Purpose is Tour Leg or Festival, and such a request
+  with no tour context is invalid. Requests for other purposes (Promo Appearance,
+  Recording Session, Other) are valid without tour context.
 - A request's lifecycle MUST be defined as named states with explicit, server-enforced
   transitions. No code path may set an arbitrary state.
 - Required-field and business validation MUST run on the server, in a `before` business
@@ -92,9 +94,10 @@ cannot be undone.
 - Changes to submitted requests MUST stay auditable: who changed what and when MUST be
   recoverable on the platform.
 
-**Rationale**: Travel exists to get the right people to the right show on time. Requests
-detached from tour dates, or with the wrong time zone, turn directly into missed
-performances and wasted spend.
+**Rationale**: Travel exists to get the right people to the right show on time. Tour
+requests detached from tour dates, or with the wrong time zone, turn directly into missed
+performances and wasted spend. Promo, recording and other label travel has no show to
+anchor to, so requiring a tour link there would only force fake data.
 
 ### V. Verified Build Before Deploy
 
@@ -169,7 +172,8 @@ any ServiceNow administrator who inherits the app.
 3. **Spec requirements**: each feature spec MUST state:
    - the roles involved
    - the personal-data fields collected, with a justification for each (Principle III)
-   - how requests are tied to tour dates (Principle IV)
+   - which purposes count as tour-related, and how those requests are tied to tour dates
+     (Principle IV)
 4. **Merge gate**: a change is ready to merge only when all of these hold:
    - `npm run build` passes.
    - `keys.ts` changes are committed and explained.
@@ -204,4 +208,4 @@ any ServiceNow administrator who inherits the app.
 - **Runtime guidance**: for SDK-specific conventions, `npx @servicenow/sdk explain` is
   authoritative for the installed SDK version.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.1.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
