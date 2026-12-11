@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Traveler** is a ServiceNow scoped application (`x_2344505_traveler`, see `now.config.json`) built with the
 ServiceNow SDK / Fluent. Artists and crew at Glide Records Music, an independent record label, use it to submit
-travel requests for tour dates. The project is at the scaffold stage: there is no `src/` yet and no commits.
-Features are developed through Spec Kit (see below).
+travel requests for tour dates. The project is at the scaffold stage: there is no `src/` yet. Features are
+developed through Spec Kit (see below).
 
 **Read `.specify/memory/constitution.md` before making changes.** It is the binding rule set for this repo. It
 covers Fluent conventions, record identity and deletion, privacy and ACLs, tour-anchored request rules, the build
@@ -88,4 +88,16 @@ scripts are in `.specify/`. Features go through these commands in order:
 - Feature numbering is sequential. The current feature pointer is in `.specify/feature.json`, which is
   machine-local and gitignored.
 - Edit the constitution only through `/speckit-constitution`, which handles the version bump and the
-  Sync Impact Report.
+  Sync Impact Report. Remove the Sync Impact Report HTML comment from the top of the file before committing.
+
+## Git & GitHub
+
+The remote is the public repo `nsierraj/traveler`. It is public, so never commit instance URLs, credentials or
+real traveler data.
+
+- `main` is protected and the rule applies to admins too. Direct pushes to `main` are rejected.
+- Every change goes through a pull request: work on a branch (the Spec Kit feature branch, or a short-lived
+  branch for anything else), push it, then open the PR with `gh pr create`.
+- Merging needs no approvals, but every review thread must be resolved first.
+- GitHub deletes the head branch automatically on merge. Locally, run `git fetch --prune`, then
+  `git branch -d <branch>`.
