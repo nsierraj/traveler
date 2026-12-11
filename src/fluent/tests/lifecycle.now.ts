@@ -103,3 +103,51 @@ export const submitDraftTest = Test(
         })
     }
 )
+
+// US2: a request that breaks a validation rule can't be submitted. An invalid draft can't even be saved,
+// so this attempts to move to Submitted in the same update as an invalid return date.
+export const invalidSubmitRefusedTest = Test(
+    {
+        $id: Now.ID['atf-lifecycle-invalid-submit'],
+        name: 'Travel Request lifecycle: submitting with an invalid date is refused',
+        description: 'Submitting together with a return date before departure is refused and the request stays Draft',
+        failOnServerError: false,
+    },
+    (atf) => {
+        const tester = atf.server.createUser({
+            $id: Now.ID['atf-lifecycle-invalid-user'],
+            firstName: 'Invalid',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+        })
+        const inserted = atf.server.recordInsert({
+            $id: Now.ID['atf-lifecycle-invalid-insert'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF Nashville run',
+                artist: 'ATF Act',
+                traveler: tester.user,
+                purpose: 'promo',
+                destination_city: 'Nashville',
+                departure_date: '2027-03-10',
+                return_date: '2027-03-12',
+                transportation: 'car_rental',
+                rental_car_size: 'mid_size',
+                business_justification: 'Automated test request',
+            },
+        })
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-lifecycle-invalid-update'],
+            table: TABLE,
+            recordId: inserted.record_id,
+            fieldValues: { state: 'submitted', return_date: '2027-03-01' },
+            assert: 'record_not_updated',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-lifecycle-invalid-validate'],
+            table: TABLE,
+            recordId: inserted.record_id,
+            fieldValues: 'state=draft^return_date=2027-03-12',
+        })
+    }
+)

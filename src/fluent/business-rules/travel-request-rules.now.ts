@@ -2,6 +2,8 @@ import { BusinessRule } from '@servicenow/sdk/core'
 import { setInsertDefaults } from '../../server/travel-request/set-insert-defaults'
 import { assignModel } from '../../server/state-model/assign-model'
 import { enforceTransition } from '../../server/state-model/enforce-transition'
+import { clearInapplicableFields } from '../../server/travel-request/clear-inapplicable-fields'
+import { validateTravelRequest } from '../../server/travel-request/validate-travel-request'
 
 const TABLE = 'x_2344505_traveler_request'
 
@@ -39,4 +41,28 @@ export const enforceStateTransitions = BusinessRule({
     order: 50,
     script: enforceTransition,
     description: 'Blocks state changes the Travel Request Lifecycle state model does not allow',
+})
+
+// Insert and update: blank inapplicable values first (order 100), then validate (order 200) so the
+// checks only ever see clean data (research.md R9).
+export const clearInapplicable = BusinessRule({
+    $id: Now.ID['travel-request-clear-inapplicable'],
+    name: 'Travel Request: Clear inapplicable fields',
+    table: TABLE,
+    when: 'before',
+    action: ['insert', 'update'],
+    order: 100,
+    script: clearInapplicableFields,
+    description: 'Clears detail, passport/visa and tour fields that do not apply to the chosen options',
+})
+
+export const validateRequest = BusinessRule({
+    $id: Now.ID['travel-request-validate'],
+    name: 'Travel Request: Validate',
+    table: TABLE,
+    when: 'before',
+    action: ['insert', 'update'],
+    order: 200,
+    script: validateTravelRequest,
+    description: 'Refuses saves that break the date, show-date, mileage or passport rules',
 })

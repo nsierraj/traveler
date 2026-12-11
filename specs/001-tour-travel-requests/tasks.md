@@ -241,7 +241,7 @@ refused with its message. Stale detail values are cleared on a valid save.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T025 [P] [US2] ATF tests for business-rule validation in `src/fluent/tests/validation.now.ts`.
+- [X] T025 [P] [US2] ATF tests for business-rule validation in `src/fluent/tests/validation.now.ts`.
   Use `atf.server.recordInsert`/`recordUpdate` with `assert: 'record_not_inserted'`/`'record_not_updated'`
   as an impersonated `user`. Cover:
   - V1 (return before departure)
@@ -250,34 +250,37 @@ refused with its message. Stale detail values are cleared on a valid save.
   - V4b (passport expires before return)
   - the passing edge cases in data-model.md "Validation rules": equal departure/return, passport
     expiring on the return date, show date on either end date
-- [ ] T026 [US2] ATF tests for data policies D1–D5 in `src/fluent/tests/validation.now.ts`
+- [X] T026 [US2] ATF tests for data policies D1–D5 in `src/fluent/tests/validation.now.ts`
   (contracts/form-behavior.md "Required tests", the REST rows).
   - **First, determine which non-form path enforces data policies** without committing credentials:
     - try `atf.server.recordInsert` with security enforced
     - `atf.rest.sendRestRequest` needs a `sys_auth_profile_basic`. Never commit a password to this
       public repo.
   - If neither works, **STOP and report to the project owner** instead of weakening the test.
+  - *Status*: written with server inserts as the impersonated user (no credentials involved). Whether server
+    inserts actually trigger data policies is only known after the first owner-approved run; if they don't,
+    the REST alternative needs a stored login profile, so stop and ask the owner then.
   - Runs after T025 in the same file.
-- [ ] T027 [US2] ATF test for clearing (FR-013) in `src/fluent/tests/validation.now.ts`: save Flight with a
+- [X] T027 [US2] ATF test for clearing (FR-013) in `src/fluent/tests/validation.now.ts`: save Flight with a
   class, switch to Car Rental with a size and save; Flight class is empty. Also cover clearing for
   International = false and for a non-tour Purpose. Runs after T026.
-- [ ] T028 [P] [US2] ATF test in `src/fluent/tests/lifecycle.now.ts`: "The submitter submits an invalid
+- [X] T028 [P] [US2] ATF test in `src/fluent/tests/lifecycle.now.ts`: "The submitter submits an invalid
   draft → refused, state stays Draft" (contracts/lifecycle.md). Runs after T019 in the same file.
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Create data policies D1–D5 in `src/fluent/data-policies/travel-request-data-policies.now.ts`,
+- [X] T029 [P] [US2] Create data policies D1–D5 in `src/fluent/data-policies/travel-request-data-policies.now.ts`,
   exactly as in contracts/form-behavior.md "Data policies".
   - Mandatory fields: data-model.md Travel Request.flight_class, .rental_car_size, .mileage_estimate,
     .passport_expiration, .tour_name and .show_date.
   - Use stored choice values in the conditions.
   - Read `datapolicy-api` and `data-policy-guide` first.
-- [ ] T030 [P] [US2] Implement `clearInapplicableFields(current)` in
+- [X] T030 [P] [US2] Implement `clearInapplicableFields(current)` in
   `src/server/travel-request/clear-inapplicable-fields.ts`, per the data-model.md "Clearing" table.
   - Fields: Travel Request.flight_class, .rental_car_size, .mileage_estimate, .passport_expiration,
     .visa_required, .tour_name and .show_date.
   - The rule depends on Travel Request.transportation, .international and .purpose.
-- [ ] T031 [P] [US2] Implement `validateTravelRequest(current)` in
+- [X] T031 [P] [US2] Implement `validateTravelRequest(current)` in
   `src/server/travel-request/validate-travel-request.ts`.
   - Rules V1, V2b, V3b and V4b from data-model.md "Validation rules", on Travel Request.departure_date,
     .return_date, .show_date, .passport_expiration, .mileage_estimate, .purpose and .international.
@@ -285,13 +288,13 @@ refused with its message. Stale detail values are cleared on a valid save.
   - On the first failure, call `gs.addErrorMessage` with the exact message from data-model.md, then
     `current.setAbortAction(true)`.
   - Messages contain no personal data.
-- [ ] T032 [US2] Register two `before`/`insert`+`update` business rules in
+- [X] T032 [US2] Register two `before`/`insert`+`update` business rules in
   `src/fluent/business-rules/travel-request-rules.now.ts`:
   - "Clear inapplicable fields", order 100, uses `clearInapplicableFields`.
   - "Validate travel request", order 200, uses `validateTravelRequest`.
 
   Clearing runs before validation (research.md R9). Depends on T030 and T031.
-- [ ] T033 [US2] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T033 [US2] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T025–T028 pass. US1 and US2 both work independently.
 
