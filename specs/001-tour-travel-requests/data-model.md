@@ -32,7 +32,7 @@ requirements are listed under Validation.
 | 12 | `transportation` | Transportation | Choice | Yes | |
 | 13 | `flight_class` | Flight class | Choice | | Conditional (V3) |
 | 14 | `rental_car_size` | Rental car size | Choice | | Conditional (V3) |
-| 15 | `mileage_estimate` | Mileage estimate | Integer, min 0 | | Conditional (V3) |
+| 15 | `mileage_estimate` | Mileage estimate | Integer | | Conditional (V3). Must be ≥ 0 (V3b) |
 | **International Travel** | | | | | |
 | 16 | `international` | International trip | Boolean | | `false` |
 | 17 | `passport_expiration` | Passport expiration date | Date | | Conditional (V4) |
@@ -87,7 +87,7 @@ Enforced on the server. "Mechanism" refers to [research.md](research.md).
 | V2a | If tour-related: `tour_name` and `show_date` are present | Data Policy (R8) | Platform mandatory-field message |
 | V2b | If tour-related: `departure_date` ≤ `show_date` ≤ `return_date` | Business rule `validateTravelRequest` | "Show date must fall between the departure and return dates." |
 | V3 | `flight_class` is required for `flight`, `rental_car_size` for `car_rental`, `mileage_estimate` for `personal_vehicle` | Data Policy (R8) | Platform mandatory-field message |
-| V3b | `mileage_estimate` ≥ 0 | Column `min: 0` | Platform range message |
+| V3b | `mileage_estimate` ≥ 0 | Business rule `validateTravelRequest` (the build doesn't write a column `min`) | "Mileage estimate can't be negative." |
 | V4a | If `international`: `passport_expiration` is present | Data Policy (R8) | Platform mandatory-field message |
 | V4b | If `international`: `passport_expiration` ≥ `return_date` | Business rule `validateTravelRequest` | "Passport must be valid through the return date." |
 

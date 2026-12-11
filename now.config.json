@@ -1,5 +1,6 @@
 {
     "scope": "x_2344505_traveler",
     "scopeId": "fdfe43370ebe4e1abfe03647ebd4c70e",
-    "name": "Traveler"
+    "name": "Traveler",
+    "tsconfigPath": "./src/server/tsconfig.json"
 }

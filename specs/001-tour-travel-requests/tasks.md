@@ -50,16 +50,16 @@ US1 (P1) → US2 (P1) → US4 (P1) → US3 (P2) → US5 (P3).
 
 **Purpose**: create the missing `src/` scaffolding (research.md R14).
 
-- [ ] T001 Run `npx @servicenow/sdk init --help` and read the options for applying a template to an
+- [X] T001 Run `npx @servicenow/sdk init --help` and read the options for applying a template to an
   existing app.
   - Then create `src/fluent/tsconfig.json`, `src/fluent/index.now.ts`, `src/server/tsconfig.json` and the
     empty folders listed in plan.md "Source Code".
   - Use the template if it can apply to this app without overwriting `package.json` or `now.config.json`;
     otherwise create the files by hand, following `developing-apps-guide`.
-- [ ] T002 Run `npm run types` to fetch the instance type definitions into `@types/servicenow/` (this
+- [X] T002 Run `npm run types` to fetch the instance type definitions into `@types/servicenow/` (this
   backs the `#now:*` import alias in `package.json`). Add `@types/servicenow/` to `.gitignore`: the
   files are generated from the instance, so they aren't committed.
-- [ ] T003 Run `npm run build` on the empty scaffold and confirm it passes. Commit the generated
+- [X] T003 Run `npm run build` on the empty scaffold and confirm it passes. Commit the generated
   `src/fluent/generated/keys.ts` if one was produced.
 
 ---
@@ -71,7 +71,7 @@ story depends on these.
 
 **⚠️ CRITICAL**: no user story work can begin until this phase is complete.
 
-- [ ] T004 [P] Define the three roles in `src/fluent/roles/roles.now.ts`, per contracts/access-control.md
+- [X] T004 [P] Define the three roles in `src/fluent/roles/roles.now.ts`, per contracts/access-control.md
   "Roles":
   - `x_2344505_traveler.user`
   - `x_2344505_traveler.coordinator`, with `containsRoles: [user]`
@@ -79,7 +79,7 @@ story depends on these.
 
   Give each role a description using the spec's name (FR-017): "Traveler user", "Tour coordinator",
   "App admin". Export each role.
-- [ ] T005 [P] Define the `x_2344505_traveler_request` table in
+- [X] T005 [P] Define the `x_2344505_traveler_request` table in
   `src/fluent/tables/travel-request.now.ts`.
   - Name: `x_2344505_traveler_request`. The exported variable has the same name. Label "Travel
     Request".
@@ -100,7 +100,7 @@ story depends on these.
     - Travel Request.transportation
     - Travel Request.flight_class
     - Travel Request.rental_car_size
-    - Travel Request.mileage_estimate: `min: 0`
+    - Travel Request.mileage_estimate: no column `min`; the ≥ 0 rule (V3b) is enforced in T031
     - Travel Request.international: default false
     - Travel Request.passport_expiration
     - Travel Request.visa_required: default false
@@ -108,12 +108,12 @@ story depends on these.
     - Travel Request.estimated_cost: `GenericColumn({ columnType: 'currency' })`, research.md R4
     - Travel Request.state_model: reference to `sttrm_model`
   - Choice stored values come from data-model.md "Choice values".
-- [ ] T006 Run `npm run build` (the `package.json` build script) against `src/fluent/tables/travel-request.now.ts`.
+- [X] T006 Run `npm run build` (the `package.json` build script) against `src/fluent/tables/travel-request.now.ts`.
   - Confirm the table compiles and that `Travel Request.estimated_cost` builds as a `currency` column
     (research.md R4 risk).
   - **If the currency type is rejected, STOP.** Report it to the project owner; the fallback changes
     the spec.
-- [ ] T007 Create ACLs A1–A8 for `x_2344505_traveler_request` exactly as in contracts/access-control.md,
+- [X] T007 Create ACLs A1–A8 for `x_2344505_traveler_request` exactly as in contracts/access-control.md,
   in `src/fluent/acls/travel-request-acls.now.ts`.
   - A1–A6 are record ACLs.
   - A7 and A8 are field-level write ACLs, `admin` only, on data-model.md Travel Request.submitted_by
@@ -123,7 +123,7 @@ story depends on these.
     Travel Request.submitted_by and Travel Request.traveler).
   - Use stored state values `draft` and `rejected` for A4.
   - Depends on T004 and T005.
-- [ ] T008 [P] Create the default-view form in `src/fluent/forms/travel-request-form.now.ts`.
+- [X] T008 [P] Create the default-view form in `src/fluent/forms/travel-request-form.now.ts`.
   - Four sections (Trip Basics, Travel Details, International Travel, Justification), with fields in
     the order given in contracts/form-behavior.md "Form layout".
   - Exclude `state_model`.
@@ -131,20 +131,20 @@ story depends on these.
     contracts/form-behavior.md).
   - Read `form-api`, `form-layout-guide` and `form-formatters-guide` first.
   - Depends on T005.
-- [ ] T009 [P] Create the **Tour Travel** application menu in
+- [X] T009 [P] Create the **Tour Travel** application menu in
   `src/fluent/navigation/application-menu.now.ts`.
   - Available to `x_2344505_traveler.user`.
   - One list module, **Travel Requests**, on `x_2344505_traveler_request`, sorted by
     `departure_date` ascending (contracts/form-behavior.md "Navigation").
   - Read `applicationmenu-api` first.
   - Depends on T004 and T005.
-- [ ] T010 [P] Implement `setInsertDefaults(current)` in `src/server/travel-request/set-insert-defaults.ts`.
+- [X] T010 [P] Implement `setInsertDefaults(current)` in `src/server/travel-request/set-insert-defaults.ts`.
   On insert, it overwrites any supplied value (research.md R10; data-model.md "Set on every insert"):
   - sets data-model.md Travel Request.submitted_by to `gs.getUserID()`
   - sets data-model.md Travel Request.state to `draft` (FR-004)
-- [ ] T011 Register the `before`/`insert` business rule "Set defaults on insert" (order 50), which uses
+- [X] T011 Register the `before`/`insert` business rule "Set defaults on insert" (order 50), which uses
   `setInsertDefaults`, in `src/fluent/business-rules/travel-request-rules.now.ts`. Depends on T010.
-- [ ] T012 [P] Write the two State Model condition scripts, used by four transitions, in
+- [X] T012 [P] Write the two State Model condition scripts, used by four transitions, in
   `src/fluent/state-models/conditions/`.
   Each returns a boolean and calls no `gs.add*Message`, per data-model.md "State transitions":
   - `can-submit.js`: `submitted_by` is the current user, or the user has
@@ -153,7 +153,7 @@ story depends on these.
     and submitted→rejected.
 
   Read `state-model-guide` and `statemodel-api` first for the script contract.
-- [ ] T013 Define the State Model in `src/fluent/state-models/travel-request-lifecycle.now.ts`. Export it.
+- [X] T013 Define the State Model in `src/fluent/state-models/travel-request-lifecycle.now.ts`. Export it.
   - Model: `StateModel` on `x_2344505_traveler_request`, with `stateField: 'state'`.
   - States: `draft` (initial), `submitted`, `approved`, `rejected`. Values match data-model.md Travel
     Request.state choices.
@@ -162,22 +162,22 @@ story depends on these.
   - In the same file, add the `CrossScopePrivilege` records listed in contracts/lifecycle.md "State
     model".
   - Depends on T005 and T012.
-- [ ] T014 [P] Implement `assignModel(current)` in `src/server/state-model/assign-model.ts` (research.md
+- [X] T014 [P] Implement `assignModel(current)` in `src/server/state-model/assign-model.ts` (research.md
   R6 step 4). It looks up the active `sttrm_model` for this table and always sets `state_model`
   (data-model.md Travel Request.state_model), overwriting any supplied value.
-- [ ] T015 [P] Implement `enforceTransition(current, previous)` in
+- [X] T015 [P] Implement `enforceTransition(current, previous)` in
   `src/server/state-model/enforce-transition.ts`, following the generic `evaluateTransition` pattern in
   `state-model-guide` "Enforcing transitions at runtime":
   - Import `global.STTRMModel` through `@servicenow/glide/global`.
   - Add no gate-specific logic.
   - On a blocked transition, add an error message and abort.
-- [ ] T016 Register two business rules in `src/fluent/business-rules/travel-request-rules.now.ts`:
+- [X] T016 Register two business rules in `src/fluent/business-rules/travel-request-rules.now.ts`:
   - "Assign state model": `before`/`insert`, order 60, uses `assignModel`.
   - "Enforce state transitions": `before`/`update`, order 1000, condition "state changes", uses
     `enforceTransition`.
 
   Depends on T011, T013, T014 and T015.
-- [ ] T017 Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass with zero errors. Commit `keys.ts`.
+- [X] T017 Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass with zero errors. Commit `keys.ts`.
 
 **Checkpoint**: the table, roles, ACLs, form, menu, submitter identity and State Model are built.
 User stories can begin.
@@ -196,37 +196,37 @@ request holds only the applicable fields and is in the Submitted state.
 
 > Write these first. They run after the next owner-approved deploy.
 
-- [ ] T018 [P] [US1] ATF tests for UI policies P1–P5 in `src/fluent/tests/form-behavior.now.ts`.
+- [X] T018 [P] [US1] ATF tests for UI policies P1–P5 in `src/fluent/tests/form-behavior.now.ts`.
   - Cover contracts/form-behavior.md "Required tests", rows 1–3 (Transportation including empty,
     International toggle, Purpose toggle).
   - Use `atf.form` steps, as an impersonated `user`.
-- [ ] T019 [P] [US1] ATF tests in `src/fluent/tests/lifecycle.now.ts`. Click the real button
+- [X] T019 [P] [US1] ATF tests in `src/fluent/tests/lifecycle.now.ts`. Click the real button
   (`atf.form` UI-action step), per contracts/lifecycle.md:
   - "A new request is created → `state_model` populated".
   - "The submitter submits a valid draft → Submitted".
-- [ ] T020 [US1] ATF test in `src/fluent/tests/form-behavior.now.ts`: a new request defaults
+- [X] T020 [US1] ATF test in `src/fluent/tests/form-behavior.now.ts`: a new request defaults
   Traveler to the impersonated user, and State to Draft (spec US1 scenario 7). Runs after T018 in the
   same file.
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create UI policies P1–P5 in `src/fluent/ui-policies/travel-request-ui-policies.now.ts`,
+- [X] T021 [P] [US1] Create UI policies P1–P5 in `src/fluent/ui-policies/travel-request-ui-policies.now.ts`,
   exactly as in contracts/form-behavior.md "UI policies".
   - Each policy controls only its own fields, with reverse-if-false and on-load.
   - Fields: data-model.md Travel Request.flight_class, .rental_car_size, .mileage_estimate,
     .passport_expiration, .visa_required, .tour_name and .show_date.
   - Read `uipolicy-api` and `ui-policy-guide` first.
-- [ ] T022 [P] [US1] Implement `submitRequest(current)` in `src/server/ui-actions/submit.ts`.
+- [X] T022 [P] [US1] Implement `submitRequest(current)` in `src/server/ui-actions/submit.ts`.
   - It sets `state` to `submitted`, updates the record and adds the info message "Travel request
     submitted." (contracts/lifecycle.md "UI actions").
   - If the update is blocked, leave the record as it is.
-- [ ] T023 [US1] Create the **Submit** UI action in `src/fluent/ui-actions/travel-request-actions.now.ts`.
+- [X] T023 [US1] Create the **Submit** UI action in `src/fluent/ui-actions/travel-request-actions.now.ts`.
   - Form button on `x_2344505_traveler_request`, using `submitRequest`.
   - Condition: state is draft or rejected, AND (`submitted_by` is the current user OR the user has
     `x_2344505_traveler.admin`).
   - Read `uiaction-api` and `ui-action-guide` first.
   - Depends on T022.
-- [ ] T024 [US1] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T024 [US1] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T018–T020 pass and US1's independent test succeeds.
 
@@ -241,56 +241,60 @@ refused with its message. Stale detail values are cleared on a valid save.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T025 [P] [US2] ATF tests for business-rule validation in `src/fluent/tests/validation.now.ts`.
+- [X] T025 [P] [US2] ATF tests for business-rule validation in `src/fluent/tests/validation.now.ts`.
   Use `atf.server.recordInsert`/`recordUpdate` with `assert: 'record_not_inserted'`/`'record_not_updated'`
   as an impersonated `user`. Cover:
   - V1 (return before departure)
   - V2b (show date outside the trip)
+  - V3b (negative mileage estimate)
   - V4b (passport expires before return)
   - the passing edge cases in data-model.md "Validation rules": equal departure/return, passport
     expiring on the return date, show date on either end date
-- [ ] T026 [US2] ATF tests for data policies D1–D5 in `src/fluent/tests/validation.now.ts`
+- [X] T026 [US2] ATF tests for data policies D1–D5 in `src/fluent/tests/validation.now.ts`
   (contracts/form-behavior.md "Required tests", the REST rows).
   - **First, determine which non-form path enforces data policies** without committing credentials:
     - try `atf.server.recordInsert` with security enforced
     - `atf.rest.sendRestRequest` needs a `sys_auth_profile_basic`. Never commit a password to this
       public repo.
   - If neither works, **STOP and report to the project owner** instead of weakening the test.
+  - *Status*: written with server inserts as the impersonated user (no credentials involved). Whether server
+    inserts actually trigger data policies is only known after the first owner-approved run; if they don't,
+    the REST alternative needs a stored login profile, so stop and ask the owner then.
   - Runs after T025 in the same file.
-- [ ] T027 [US2] ATF test for clearing (FR-013) in `src/fluent/tests/validation.now.ts`: save Flight with a
+- [X] T027 [US2] ATF test for clearing (FR-013) in `src/fluent/tests/validation.now.ts`: save Flight with a
   class, switch to Car Rental with a size and save; Flight class is empty. Also cover clearing for
   International = false and for a non-tour Purpose. Runs after T026.
-- [ ] T028 [P] [US2] ATF test in `src/fluent/tests/lifecycle.now.ts`: "The submitter submits an invalid
+- [X] T028 [P] [US2] ATF test in `src/fluent/tests/lifecycle.now.ts`: "The submitter submits an invalid
   draft → refused, state stays Draft" (contracts/lifecycle.md). Runs after T019 in the same file.
 
 ### Implementation for User Story 2
 
-- [ ] T029 [P] [US2] Create data policies D1–D5 in `src/fluent/data-policies/travel-request-data-policies.now.ts`,
+- [X] T029 [P] [US2] Create data policies D1–D5 in `src/fluent/data-policies/travel-request-data-policies.now.ts`,
   exactly as in contracts/form-behavior.md "Data policies".
   - Mandatory fields: data-model.md Travel Request.flight_class, .rental_car_size, .mileage_estimate,
     .passport_expiration, .tour_name and .show_date.
   - Use stored choice values in the conditions.
   - Read `datapolicy-api` and `data-policy-guide` first.
-- [ ] T030 [P] [US2] Implement `clearInapplicableFields(current)` in
+- [X] T030 [P] [US2] Implement `clearInapplicableFields(current)` in
   `src/server/travel-request/clear-inapplicable-fields.ts`, per the data-model.md "Clearing" table.
   - Fields: Travel Request.flight_class, .rental_car_size, .mileage_estimate, .passport_expiration,
     .visa_required, .tour_name and .show_date.
   - The rule depends on Travel Request.transportation, .international and .purpose.
-- [ ] T031 [P] [US2] Implement `validateTravelRequest(current)` in
+- [X] T031 [P] [US2] Implement `validateTravelRequest(current)` in
   `src/server/travel-request/validate-travel-request.ts`.
-  - Rules V1, V2b and V4b from data-model.md "Validation rules", on Travel Request.departure_date,
-    .return_date, .show_date, .passport_expiration, .purpose and .international.
+  - Rules V1, V2b, V3b and V4b from data-model.md "Validation rules", on Travel Request.departure_date,
+    .return_date, .show_date, .passport_expiration, .mileage_estimate, .purpose and .international.
   - Compare dates as `GlideDate` (research.md R5).
   - On the first failure, call `gs.addErrorMessage` with the exact message from data-model.md, then
     `current.setAbortAction(true)`.
   - Messages contain no personal data.
-- [ ] T032 [US2] Register two `before`/`insert`+`update` business rules in
+- [X] T032 [US2] Register two `before`/`insert`+`update` business rules in
   `src/fluent/business-rules/travel-request-rules.now.ts`:
   - "Clear inapplicable fields", order 100, uses `clearInapplicableFields`.
   - "Validate travel request", order 200, uses `validateTravelRequest`.
 
   Clearing runs before validation (research.md R9). Depends on T030 and T031.
-- [ ] T033 [US2] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T033 [US2] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T025–T028 pass. US1 and US2 both work independently.
 
@@ -306,7 +310,7 @@ A Traveler who didn't submit can read but not edit.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T034 [P] [US4] ATF tests in `src/fluent/tests/access-control.now.ts` for every row of
+- [X] T034 [P] [US4] ATF tests in `src/fluent/tests/access-control.now.ts` for every row of
   contracts/access-control.md "Required tests":
   - cross-user visibility
   - Traveler read-only
@@ -322,19 +326,19 @@ A Traveler who didn't submit can read but not edit.
   - a Traveler with no app role can't see the request until given `user`
 
   Each test creates its own users.
-- [ ] T035 [P] [US4] ATF list test in `src/fluent/tests/form-behavior.now.ts`: "Open Tour Travel › Travel
+- [X] T035 [P] [US4] ATF list test in `src/fluent/tests/form-behavior.now.ts`: "Open Tour Travel › Travel
   Requests as a user → only the user's own requests are listed" (contracts/form-behavior.md). Use
   `atf.list` steps. Runs after T020 in the same file.
 
 ### Implementation for User Story 4
 
-- [ ] T036 [US4] Create the compound Security Attribute ("has role `x_2344505_traveler.coordinator`") and
+- [X] T036 [US4] Create the compound Security Attribute ("has role `x_2344505_traveler.coordinator`") and
   the Security Data Filter in `src/fluent/security/travel-request-data-filter.now.ts`.
   - Data filter: mode `unless`, filter "`submitted_by` is me OR `traveler` is me" (data-model.md Travel
     Request.submitted_by, Travel Request.traveler).
   - Use `Record()` on `sys_security_attribute` and `sys_security_data_filter`, as in `security-guide`.
   - Use the dynamic "Me" condition, not a hard-coded sys_id.
-- [ ] T037 [US4] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T037 [US4] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T034–T035 pass (SC-003).
 
@@ -350,7 +354,7 @@ Approved is refused. A non-coordinator can't approve.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T038 [US3] ATF tests in `src/fluent/tests/lifecycle.now.ts` for the remaining rows of
+- [X] T038 [US3] ATF tests in `src/fluent/tests/lifecycle.now.ts` for the remaining rows of
   contracts/lifecycle.md "Required tests":
   - A coordinator approves → Approved. Click the button.
   - A coordinator rejects, then the submitter edits and resubmits → Rejected → Submitted. Click the
@@ -364,15 +368,18 @@ Approved is refused. A non-coordinator can't approve.
 
   The "refused" cases attempt the change directly (server/REST step), not through the button. Runs
   after T028 in the same file.
+  - *Status*: the audit test checks that an audit entry exists (`sys_audit`). Whether the form's activity
+    panel actually shows the change to a coordinator can't be asserted with an ATF step, so it's a manual
+    smoke check (T050).
 
 ### Implementation for User Story 3
 
-- [ ] T039 [P] [US3] Implement `approveRequest(current)` in `src/server/ui-actions/approve.ts` and
+- [X] T039 [P] [US3] Implement `approveRequest(current)` in `src/server/ui-actions/approve.ts` and
   `rejectRequest(current)` in `src/server/ui-actions/reject.ts`.
   - They set `state` to `approved` or `rejected` (data-model.md Travel Request.state) and update the
     record.
   - Messages: "Travel request approved." and "Travel request rejected."
-- [ ] T040 [US3] Add the **Approve** and **Reject** UI actions to
+- [X] T040 [US3] Add the **Approve** and **Reject** UI actions to
   `src/fluent/ui-actions/travel-request-actions.now.ts`.
   - Form buttons, using T039's functions.
   - Condition: state is submitted AND the user has `x_2344505_traveler.coordinator`.
@@ -380,7 +387,7 @@ Approved is refused. A non-coordinator can't approve.
     write ACL), apply the research.md R7 fallback: in `src/fluent/acls/travel-request-acls.now.ts`,
     add a coordinator write ACL on the `state` field only, when `state` is submitted.
   - Depends on T023 (same file) and T039.
-- [ ] T041 [US3] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T041 [US3] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T038 passes (SC-004).
 
@@ -395,13 +402,13 @@ with `submitted_by` and `state_model` populated.
 
 ### Implementation for User Story 5
 
-- [ ] T042 [P] [US5] Create the three demo users in `src/fluent/demo/demo-users.now.ts`. All use `Record()`
+- [X] T042 [P] [US5] Create the three demo users in `src/fluent/demo/demo-users.now.ts`. All use `Record()`
   with `$meta: { installMethod: 'demo' }`.
   - Three made-up `sys_user` records, one per act: Querystring, The Rollbacks, Major Outage. Emails
     use `example.com`.
   - A `sys_user_has_role` record for each, granting `x_2344505_traveler.user` (research.md R12).
   - Export each user.
-- [ ] T043 [US5] Create the seven demo requests from spec.md User Story 5 in
+- [X] T043 [US5] Create the seven demo requests from spec.md User Story 5 in
   `src/fluent/demo/demo-requests.now.ts`.
   - Each is a `Record()` on `x_2344505_traveler_request` with `installMethod: 'demo'`.
   - Follow the data-model.md "Demo records" rules:
@@ -412,8 +419,8 @@ with `submitted_by` and `state_model` populated.
       passport dates only for international trips.
     - Leave empty any field the clearing rule would blank.
   - Depends on T013 and T042.
-- [ ] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
-- [ ] T045 [US5] After an owner-approved deploy, run
+- [X] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
+- [X] T045 [US5] After an owner-approved deploy, run
   `npx @servicenow/sdk query x_2344505_traveler_request -q 'submitted_by.emailENDSWITH@example.com' -f artist,destination_city,submitted_by,state_model -o json`.
   - Confirm 7 records, each with `submitted_by` and `state_model` populated (quickstart.md §2, SC-006).
   - Output stays local; don't commit it.
@@ -424,25 +431,31 @@ with `submitted_by` and `state_model` populated.
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T046 Create the ATF suite "Traveler Regression" in `src/fluent/tests/suite.now.ts`. It includes
+- [X] T046 Create the ATF suite "Traveler Regression" in `src/fluent/tests/suite.now.ts`. It includes
   every test from `access-control.now.ts`, `lifecycle.now.ts`, `validation.now.ts` and
   `form-behavior.now.ts`. Read `testsuite-api` first.
-- [ ] T047 [P] Audit `src/server/` and `src/fluent/`:
+- [X] T047 [P] Audit `src/server/` and `src/fluent/`:
   - No personal data in log calls or messages.
   - No hard-coded sys_ids.
   - Every `// @fluent-ignore`, `@ts-expect-error` or `@ts-ignore` has a justification comment.
   - No change to dependency versions.
 
   Fix anything found (constitution Principles II, III and V).
-- [ ] T048 Run `npm run build` (the `package.json` build script; zero errors) and commit `src/fluent/generated/keys.ts`.
+- [X] T048 Run `npm run build` (the `package.json` build script; zero errors) and commit `src/fluent/generated/keys.ts`.
 - [ ] T049 **With explicit project-owner approval only**:
   - Run `npm run deploy`.
   - Run `npx @servicenow/sdk cicd testsuite --help`, then run the suite:
     `npx @servicenow/sdk cicd testsuite run --test-suite-name "Traveler Regression" -o json`.
   - Every test must pass (quickstart.md §3).
+  - *Status (2026-12-11)*: deploy done with the owner's approval; install succeeded, and 7 demo requests (all
+    with `submitted_by`, `state_model` and Traveler set), 31 tests, 1 suite, 8 ACLs, 5 UI policies,
+    5 data policies, 4 transitions and 5 business rules are on the dev instance. **The suite has not run**:
+    the instance has ATF off (`sn_atf.schedule.enabled` and `sn_atf.runner.enabled` are `false`), so the CI
+    run is refused. The owner chose not to have those instance settings changed. They will run the suite from
+    the instance UI with the Client Test Runner open and share results, then tick this task.
 - [ ] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
   the PR description.
-- [ ] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
+- [X] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
   `src/` exists.
 
 ---
