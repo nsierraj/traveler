@@ -50,16 +50,16 @@ US1 (P1) → US2 (P1) → US4 (P1) → US3 (P2) → US5 (P3).
 
 **Purpose**: create the missing `src/` scaffolding (research.md R14).
 
-- [ ] T001 Run `npx @servicenow/sdk init --help` and read the options for applying a template to an
+- [X] T001 Run `npx @servicenow/sdk init --help` and read the options for applying a template to an
   existing app.
   - Then create `src/fluent/tsconfig.json`, `src/fluent/index.now.ts`, `src/server/tsconfig.json` and the
     empty folders listed in plan.md "Source Code".
   - Use the template if it can apply to this app without overwriting `package.json` or `now.config.json`;
     otherwise create the files by hand, following `developing-apps-guide`.
-- [ ] T002 Run `npm run types` to fetch the instance type definitions into `@types/servicenow/` (this
+- [X] T002 Run `npm run types` to fetch the instance type definitions into `@types/servicenow/` (this
   backs the `#now:*` import alias in `package.json`). Add `@types/servicenow/` to `.gitignore`: the
   files are generated from the instance, so they aren't committed.
-- [ ] T003 Run `npm run build` on the empty scaffold and confirm it passes. Commit the generated
+- [X] T003 Run `npm run build` on the empty scaffold and confirm it passes. Commit the generated
   `src/fluent/generated/keys.ts` if one was produced.
 
 ---
@@ -71,7 +71,7 @@ story depends on these.
 
 **⚠️ CRITICAL**: no user story work can begin until this phase is complete.
 
-- [ ] T004 [P] Define the three roles in `src/fluent/roles/roles.now.ts`, per contracts/access-control.md
+- [X] T004 [P] Define the three roles in `src/fluent/roles/roles.now.ts`, per contracts/access-control.md
   "Roles":
   - `x_2344505_traveler.user`
   - `x_2344505_traveler.coordinator`, with `containsRoles: [user]`
@@ -79,7 +79,7 @@ story depends on these.
 
   Give each role a description using the spec's name (FR-017): "Traveler user", "Tour coordinator",
   "App admin". Export each role.
-- [ ] T005 [P] Define the `x_2344505_traveler_request` table in
+- [X] T005 [P] Define the `x_2344505_traveler_request` table in
   `src/fluent/tables/travel-request.now.ts`.
   - Name: `x_2344505_traveler_request`. The exported variable has the same name. Label "Travel
     Request".
@@ -100,7 +100,7 @@ story depends on these.
     - Travel Request.transportation
     - Travel Request.flight_class
     - Travel Request.rental_car_size
-    - Travel Request.mileage_estimate: `min: 0`
+    - Travel Request.mileage_estimate: no column `min`; the ≥ 0 rule (V3b) is enforced in T031
     - Travel Request.international: default false
     - Travel Request.passport_expiration
     - Travel Request.visa_required: default false
@@ -108,12 +108,12 @@ story depends on these.
     - Travel Request.estimated_cost: `GenericColumn({ columnType: 'currency' })`, research.md R4
     - Travel Request.state_model: reference to `sttrm_model`
   - Choice stored values come from data-model.md "Choice values".
-- [ ] T006 Run `npm run build` (the `package.json` build script) against `src/fluent/tables/travel-request.now.ts`.
+- [X] T006 Run `npm run build` (the `package.json` build script) against `src/fluent/tables/travel-request.now.ts`.
   - Confirm the table compiles and that `Travel Request.estimated_cost` builds as a `currency` column
     (research.md R4 risk).
   - **If the currency type is rejected, STOP.** Report it to the project owner; the fallback changes
     the spec.
-- [ ] T007 Create ACLs A1–A8 for `x_2344505_traveler_request` exactly as in contracts/access-control.md,
+- [X] T007 Create ACLs A1–A8 for `x_2344505_traveler_request` exactly as in contracts/access-control.md,
   in `src/fluent/acls/travel-request-acls.now.ts`.
   - A1–A6 are record ACLs.
   - A7 and A8 are field-level write ACLs, `admin` only, on data-model.md Travel Request.submitted_by
@@ -123,7 +123,7 @@ story depends on these.
     Travel Request.submitted_by and Travel Request.traveler).
   - Use stored state values `draft` and `rejected` for A4.
   - Depends on T004 and T005.
-- [ ] T008 [P] Create the default-view form in `src/fluent/forms/travel-request-form.now.ts`.
+- [X] T008 [P] Create the default-view form in `src/fluent/forms/travel-request-form.now.ts`.
   - Four sections (Trip Basics, Travel Details, International Travel, Justification), with fields in
     the order given in contracts/form-behavior.md "Form layout".
   - Exclude `state_model`.
@@ -131,20 +131,20 @@ story depends on these.
     contracts/form-behavior.md).
   - Read `form-api`, `form-layout-guide` and `form-formatters-guide` first.
   - Depends on T005.
-- [ ] T009 [P] Create the **Tour Travel** application menu in
+- [X] T009 [P] Create the **Tour Travel** application menu in
   `src/fluent/navigation/application-menu.now.ts`.
   - Available to `x_2344505_traveler.user`.
   - One list module, **Travel Requests**, on `x_2344505_traveler_request`, sorted by
     `departure_date` ascending (contracts/form-behavior.md "Navigation").
   - Read `applicationmenu-api` first.
   - Depends on T004 and T005.
-- [ ] T010 [P] Implement `setInsertDefaults(current)` in `src/server/travel-request/set-insert-defaults.ts`.
+- [X] T010 [P] Implement `setInsertDefaults(current)` in `src/server/travel-request/set-insert-defaults.ts`.
   On insert, it overwrites any supplied value (research.md R10; data-model.md "Set on every insert"):
   - sets data-model.md Travel Request.submitted_by to `gs.getUserID()`
   - sets data-model.md Travel Request.state to `draft` (FR-004)
-- [ ] T011 Register the `before`/`insert` business rule "Set defaults on insert" (order 50), which uses
+- [X] T011 Register the `before`/`insert` business rule "Set defaults on insert" (order 50), which uses
   `setInsertDefaults`, in `src/fluent/business-rules/travel-request-rules.now.ts`. Depends on T010.
-- [ ] T012 [P] Write the two State Model condition scripts, used by four transitions, in
+- [X] T012 [P] Write the two State Model condition scripts, used by four transitions, in
   `src/fluent/state-models/conditions/`.
   Each returns a boolean and calls no `gs.add*Message`, per data-model.md "State transitions":
   - `can-submit.js`: `submitted_by` is the current user, or the user has
@@ -153,7 +153,7 @@ story depends on these.
     and submitted→rejected.
 
   Read `state-model-guide` and `statemodel-api` first for the script contract.
-- [ ] T013 Define the State Model in `src/fluent/state-models/travel-request-lifecycle.now.ts`. Export it.
+- [X] T013 Define the State Model in `src/fluent/state-models/travel-request-lifecycle.now.ts`. Export it.
   - Model: `StateModel` on `x_2344505_traveler_request`, with `stateField: 'state'`.
   - States: `draft` (initial), `submitted`, `approved`, `rejected`. Values match data-model.md Travel
     Request.state choices.
@@ -162,22 +162,22 @@ story depends on these.
   - In the same file, add the `CrossScopePrivilege` records listed in contracts/lifecycle.md "State
     model".
   - Depends on T005 and T012.
-- [ ] T014 [P] Implement `assignModel(current)` in `src/server/state-model/assign-model.ts` (research.md
+- [X] T014 [P] Implement `assignModel(current)` in `src/server/state-model/assign-model.ts` (research.md
   R6 step 4). It looks up the active `sttrm_model` for this table and always sets `state_model`
   (data-model.md Travel Request.state_model), overwriting any supplied value.
-- [ ] T015 [P] Implement `enforceTransition(current, previous)` in
+- [X] T015 [P] Implement `enforceTransition(current, previous)` in
   `src/server/state-model/enforce-transition.ts`, following the generic `evaluateTransition` pattern in
   `state-model-guide` "Enforcing transitions at runtime":
   - Import `global.STTRMModel` through `@servicenow/glide/global`.
   - Add no gate-specific logic.
   - On a blocked transition, add an error message and abort.
-- [ ] T016 Register two business rules in `src/fluent/business-rules/travel-request-rules.now.ts`:
+- [X] T016 Register two business rules in `src/fluent/business-rules/travel-request-rules.now.ts`:
   - "Assign state model": `before`/`insert`, order 60, uses `assignModel`.
   - "Enforce state transitions": `before`/`update`, order 1000, condition "state changes", uses
     `enforceTransition`.
 
   Depends on T011, T013, T014 and T015.
-- [ ] T017 Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass with zero errors. Commit `keys.ts`.
+- [X] T017 Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass with zero errors. Commit `keys.ts`.
 
 **Checkpoint**: the table, roles, ACLs, form, menu, submitter identity and State Model are built.
 User stories can begin.
@@ -246,6 +246,7 @@ refused with its message. Stale detail values are cleared on a valid save.
   as an impersonated `user`. Cover:
   - V1 (return before departure)
   - V2b (show date outside the trip)
+  - V3b (negative mileage estimate)
   - V4b (passport expires before return)
   - the passing edge cases in data-model.md "Validation rules": equal departure/return, passport
     expiring on the return date, show date on either end date
@@ -278,8 +279,8 @@ refused with its message. Stale detail values are cleared on a valid save.
   - The rule depends on Travel Request.transportation, .international and .purpose.
 - [ ] T031 [P] [US2] Implement `validateTravelRequest(current)` in
   `src/server/travel-request/validate-travel-request.ts`.
-  - Rules V1, V2b and V4b from data-model.md "Validation rules", on Travel Request.departure_date,
-    .return_date, .show_date, .passport_expiration, .purpose and .international.
+  - Rules V1, V2b, V3b and V4b from data-model.md "Validation rules", on Travel Request.departure_date,
+    .return_date, .show_date, .passport_expiration, .mileage_estimate, .purpose and .international.
   - Compare dates as `GlideDate` (research.md R5).
   - On the first failure, call `gs.addErrorMessage` with the exact message from data-model.md, then
     `current.setAbortAction(true)`.
