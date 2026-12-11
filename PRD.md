@@ -62,16 +62,18 @@ Requests move through these states. The server enforces the transitions, so no o
 
 | From | To | Who |
 |---|---|---|
-| Draft | Submitted | Submitter |
-| Submitted | Approved | Tour coordinator or app admin |
-| Submitted | Rejected | Tour coordinator or app admin |
+| Draft | Submitted | Submitter or app admin |
+| Rejected | Submitted | Submitter or app admin (resubmission after fixes) |
+| Submitted | Approved | Any tour coordinator or app admin |
+| Submitted | Rejected | Any tour coordinator or app admin |
 
 ## Validation
 
 These rules run on the server, on insert and update:
 
 - Return date must be on or after Departure date.
-- Tour name and Show date are required when Purpose is Tour Leg or Festival.
+- Tour name and Show date are required when Purpose is Tour Leg or Festival, and Show date must fall
+  between Departure date and Return date (inclusive).
 - Transportation-specific required fields follow the table above.
 - When International trip is true, Passport expiration date is required and must be on or after Return date.
 - Detail fields that don't apply to the chosen Transportation are cleared, as are the passport and visa
@@ -108,7 +110,7 @@ All roles are scoped to the app:
 
 | Role | Access |
 |---|---|
-| `x_2344505_traveler.user` | Create requests. Read requests they submitted or where they are the Traveler. Edit requests they submitted. |
+| `x_2344505_traveler.user` | Create requests. Read requests they submitted or where they are the Traveler. Edit requests they submitted while they are Draft or Rejected. |
 | `x_2344505_traveler.coordinator` | Includes `user`. Read all requests; approve or reject submitted requests. |
 | `x_2344505_traveler.admin` | Includes `coordinator`. Full create, read, write and delete on all requests. Can be granted to platform admins. |
 
@@ -138,15 +140,21 @@ dates and amounts are made up:
 Each demo request fills every required field (Title, Tour name and Show date where needed, dates,
 Business justification) with made-up values.
 
+The demo data also installs one made-up demo user per act, with the `x_2344505_traveler.user` role.
+These users are the Travelers on the demo requests.
+
 ## Constitution dependency
 
-The constitution's Principle IV currently requires *every* request to be tied to a tour date. This PRD
-requires it only for Tour Leg and Festival requests. Before planning, amend Principle IV through
-`/speckit-constitution` (minor bump to 1.1.0) to say "requests whose purpose is tour-related".
+Tour context is required only for Tour Leg and Festival requests. This relies on constitution v1.1.0,
+which narrowed Principle IV accordingly (PR #3).
 
-## Open questions
+## Resolved questions
 
-- Who approves: any coordinator, or a coordinator assigned to the tour?
-- Can submitters edit a request after it leaves Draft (for example, after it's Rejected)?
-- Must Show date fall between Departure date and Return date?
-- Which user should demo requests reference as Traveler: fictitious demo users, or none?
+Settled with the project owner on 2026-12-11. The detailed spec is
+`specs/001-tour-travel-requests/spec.md`.
+
+- **Who approves**: any tour coordinator can approve or reject any submitted request.
+- **Editing after Draft**: submitters can edit only while a request is Draft or Rejected. A rejected
+  request can be fixed and resubmitted.
+- **Show date window**: Show date must fall between Departure date and Return date, inclusive.
+- **Demo Traveler**: made-up demo users, one per act.
