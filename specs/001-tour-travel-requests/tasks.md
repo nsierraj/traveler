@@ -310,7 +310,7 @@ A Traveler who didn't submit can read but not edit.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T034 [P] [US4] ATF tests in `src/fluent/tests/access-control.now.ts` for every row of
+- [X] T034 [P] [US4] ATF tests in `src/fluent/tests/access-control.now.ts` for every row of
   contracts/access-control.md "Required tests":
   - cross-user visibility
   - Traveler read-only
@@ -326,19 +326,19 @@ A Traveler who didn't submit can read but not edit.
   - a Traveler with no app role can't see the request until given `user`
 
   Each test creates its own users.
-- [ ] T035 [P] [US4] ATF list test in `src/fluent/tests/form-behavior.now.ts`: "Open Tour Travel › Travel
+- [X] T035 [P] [US4] ATF list test in `src/fluent/tests/form-behavior.now.ts`: "Open Tour Travel › Travel
   Requests as a user → only the user's own requests are listed" (contracts/form-behavior.md). Use
   `atf.list` steps. Runs after T020 in the same file.
 
 ### Implementation for User Story 4
 
-- [ ] T036 [US4] Create the compound Security Attribute ("has role `x_2344505_traveler.coordinator`") and
+- [X] T036 [US4] Create the compound Security Attribute ("has role `x_2344505_traveler.coordinator`") and
   the Security Data Filter in `src/fluent/security/travel-request-data-filter.now.ts`.
   - Data filter: mode `unless`, filter "`submitted_by` is me OR `traveler` is me" (data-model.md Travel
     Request.submitted_by, Travel Request.traveler).
   - Use `Record()` on `sys_security_attribute` and `sys_security_data_filter`, as in `security-guide`.
   - Use the dynamic "Me" condition, not a hard-coded sys_id.
-- [ ] T037 [US4] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T037 [US4] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T034–T035 pass (SC-003).
 

@@ -187,3 +187,79 @@ export const newRequestDefaultsTest = Test(
         })
     }
 )
+
+// US4 / SC-003: opening Tour Travel > Travel Requests lists only the signed-in user's own requests.
+export const ownRequestsOnlyListTest = Test(
+    {
+        $id: Now.ID['atf-list-own-requests-only'],
+        name: 'Travel Request list: a user sees only their own requests',
+        description: 'The Travel Requests module shows the user\'s own request and hides another user\'s',
+        failOnServerError: true,
+    },
+    (atf) => {
+        const otherUser = atf.server.createUser({
+            $id: Now.ID['atf-list-other-user'],
+            firstName: 'Other',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            impersonate: false,
+        })
+        const mainUser = atf.server.createUser({
+            $id: Now.ID['atf-list-main-user'],
+            firstName: 'Main',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+        })
+        const mine = atf.server.recordInsert({
+            $id: Now.ID['atf-list-insert-mine'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF my own request',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Austin',
+                departure_date: '2027-04-10',
+                return_date: '2027-04-12',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated list test',
+            },
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-list-impersonate-other'], user: otherUser.user })
+        const theirs = atf.server.recordInsert({
+            $id: Now.ID['atf-list-insert-theirs'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF their request',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Seattle',
+                departure_date: '2027-05-10',
+                return_date: '2027-05-12',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated list test',
+            },
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-list-impersonate-main'], user: mainUser.user })
+        atf.applicationNavigator.navigateToModule({ $id: Now.ID['atf-list-navigate'], module: 'Travel Requests' })
+        atf.list.recordPresentInList({
+            $id: Now.ID['atf-list-mine-present'],
+            table: TABLE,
+            listType: 'list',
+            relatedList: '',
+            relatedListTable: TABLE,
+            recordId: mine.record_id,
+            assert: 'record_present',
+        })
+        atf.list.recordPresentInList({
+            $id: Now.ID['atf-list-theirs-absent'],
+            table: TABLE,
+            listType: 'list',
+            relatedList: '',
+            relatedListTable: TABLE,
+            recordId: theirs.record_id,
+            assert: 'no_record_present',
+        })
+    }
+)
