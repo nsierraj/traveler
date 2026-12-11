@@ -402,13 +402,13 @@ with `submitted_by` and `state_model` populated.
 
 ### Implementation for User Story 5
 
-- [ ] T042 [P] [US5] Create the three demo users in `src/fluent/demo/demo-users.now.ts`. All use `Record()`
+- [X] T042 [P] [US5] Create the three demo users in `src/fluent/demo/demo-users.now.ts`. All use `Record()`
   with `$meta: { installMethod: 'demo' }`.
   - Three made-up `sys_user` records, one per act: Querystring, The Rollbacks, Major Outage. Emails
     use `example.com`.
   - A `sys_user_has_role` record for each, granting `x_2344505_traveler.user` (research.md R12).
   - Export each user.
-- [ ] T043 [US5] Create the seven demo requests from spec.md User Story 5 in
+- [X] T043 [US5] Create the seven demo requests from spec.md User Story 5 in
   `src/fluent/demo/demo-requests.now.ts`.
   - Each is a `Record()` on `x_2344505_traveler_request` with `installMethod: 'demo'`.
   - Follow the data-model.md "Demo records" rules:
@@ -419,7 +419,7 @@ with `submitted_by` and `state_model` populated.
       passport dates only for international trips.
     - Leave empty any field the clearing rule would blank.
   - Depends on T013 and T042.
-- [ ] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
+- [X] T044 [US5] Run `npm run build` (the `package.json` build script) over `src/fluent/demo/`. It must pass. Commit `keys.ts`.
 - [ ] T045 [US5] After an owner-approved deploy, run
   `npx @servicenow/sdk query x_2344505_traveler_request -q 'submitted_by.emailENDSWITH@example.com' -f artist,destination_city,submitted_by,state_model -o json`.
   - Confirm 7 records, each with `submitted_by` and `state_model` populated (quickstart.md §2, SC-006).
@@ -431,17 +431,17 @@ with `submitted_by` and `state_model` populated.
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T046 Create the ATF suite "Traveler Regression" in `src/fluent/tests/suite.now.ts`. It includes
+- [X] T046 Create the ATF suite "Traveler Regression" in `src/fluent/tests/suite.now.ts`. It includes
   every test from `access-control.now.ts`, `lifecycle.now.ts`, `validation.now.ts` and
   `form-behavior.now.ts`. Read `testsuite-api` first.
-- [ ] T047 [P] Audit `src/server/` and `src/fluent/`:
+- [X] T047 [P] Audit `src/server/` and `src/fluent/`:
   - No personal data in log calls or messages.
   - No hard-coded sys_ids.
   - Every `// @fluent-ignore`, `@ts-expect-error` or `@ts-ignore` has a justification comment.
   - No change to dependency versions.
 
   Fix anything found (constitution Principles II, III and V).
-- [ ] T048 Run `npm run build` (the `package.json` build script; zero errors) and commit `src/fluent/generated/keys.ts`.
+- [X] T048 Run `npm run build` (the `package.json` build script; zero errors) and commit `src/fluent/generated/keys.ts`.
 - [ ] T049 **With explicit project-owner approval only**:
   - Run `npm run deploy`.
   - Run `npx @servicenow/sdk cicd testsuite --help`, then run the suite:
@@ -449,7 +449,7 @@ with `submitted_by` and `state_model` populated.
   - Every test must pass (quickstart.md §3).
 - [ ] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
   the PR description.
-- [ ] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
+- [X] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
   `src/` exists.
 
 ---
