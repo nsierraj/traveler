@@ -196,37 +196,37 @@ request holds only the applicable fields and is in the Submitted state.
 
 > Write these first. They run after the next owner-approved deploy.
 
-- [ ] T018 [P] [US1] ATF tests for UI policies P1–P5 in `src/fluent/tests/form-behavior.now.ts`.
+- [X] T018 [P] [US1] ATF tests for UI policies P1–P5 in `src/fluent/tests/form-behavior.now.ts`.
   - Cover contracts/form-behavior.md "Required tests", rows 1–3 (Transportation including empty,
     International toggle, Purpose toggle).
   - Use `atf.form` steps, as an impersonated `user`.
-- [ ] T019 [P] [US1] ATF tests in `src/fluent/tests/lifecycle.now.ts`. Click the real button
+- [X] T019 [P] [US1] ATF tests in `src/fluent/tests/lifecycle.now.ts`. Click the real button
   (`atf.form` UI-action step), per contracts/lifecycle.md:
   - "A new request is created → `state_model` populated".
   - "The submitter submits a valid draft → Submitted".
-- [ ] T020 [US1] ATF test in `src/fluent/tests/form-behavior.now.ts`: a new request defaults
+- [X] T020 [US1] ATF test in `src/fluent/tests/form-behavior.now.ts`: a new request defaults
   Traveler to the impersonated user, and State to Draft (spec US1 scenario 7). Runs after T018 in the
   same file.
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Create UI policies P1–P5 in `src/fluent/ui-policies/travel-request-ui-policies.now.ts`,
+- [X] T021 [P] [US1] Create UI policies P1–P5 in `src/fluent/ui-policies/travel-request-ui-policies.now.ts`,
   exactly as in contracts/form-behavior.md "UI policies".
   - Each policy controls only its own fields, with reverse-if-false and on-load.
   - Fields: data-model.md Travel Request.flight_class, .rental_car_size, .mileage_estimate,
     .passport_expiration, .visa_required, .tour_name and .show_date.
   - Read `uipolicy-api` and `ui-policy-guide` first.
-- [ ] T022 [P] [US1] Implement `submitRequest(current)` in `src/server/ui-actions/submit.ts`.
+- [X] T022 [P] [US1] Implement `submitRequest(current)` in `src/server/ui-actions/submit.ts`.
   - It sets `state` to `submitted`, updates the record and adds the info message "Travel request
     submitted." (contracts/lifecycle.md "UI actions").
   - If the update is blocked, leave the record as it is.
-- [ ] T023 [US1] Create the **Submit** UI action in `src/fluent/ui-actions/travel-request-actions.now.ts`.
+- [X] T023 [US1] Create the **Submit** UI action in `src/fluent/ui-actions/travel-request-actions.now.ts`.
   - Form button on `x_2344505_traveler_request`, using `submitRequest`.
   - Condition: state is draft or rejected, AND (`submitted_by` is the current user OR the user has
     `x_2344505_traveler.admin`).
   - Read `uiaction-api` and `ui-action-guide` first.
   - Depends on T022.
-- [ ] T024 [US1] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
+- [X] T024 [US1] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 
 **Checkpoint**: after an owner-approved deploy, T018–T020 pass and US1's independent test succeeds.
 

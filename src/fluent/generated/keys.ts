@@ -5,6 +5,170 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    'atf-form-defaults-open': {
+                        table: 'sys_atf_step'
+                        id: 'c2d2bdf710374f82b56d7d2394681242'
+                    }
+                    'atf-form-defaults-readonly': {
+                        table: 'sys_atf_step'
+                        id: 'a428c71953454928a9480b43d3357b55'
+                    }
+                    'atf-form-defaults-state': {
+                        table: 'sys_atf_step'
+                        id: 'd6b8d59c94dd4b34a2366fc2afa26f73'
+                    }
+                    'atf-form-defaults-user': {
+                        table: 'sys_atf_step'
+                        id: '412de73075194bddadfe8bbcb6516a76'
+                    }
+                    'atf-form-international-default': {
+                        table: 'sys_atf_step'
+                        id: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                    }
+                    'atf-form-international-false': {
+                        table: 'sys_atf_step'
+                        id: 'b7d58f7b57cc439c899317bf91687bd1'
+                    }
+                    'atf-form-international-fields': {
+                        table: 'sys_atf_test'
+                        id: 'b2d2325fd58a45d4bfc7912a5bf51dce'
+                    }
+                    'atf-form-international-open': {
+                        table: 'sys_atf_step'
+                        id: 'b872f20bf5d84cb89c8948974bc978a3'
+                    }
+                    'atf-form-international-set-false': {
+                        table: 'sys_atf_step'
+                        id: 'caf5a781053b4d89a8e04793e9a6493c'
+                    }
+                    'atf-form-international-set-true': {
+                        table: 'sys_atf_step'
+                        id: '7d00f8d9d601406db2b25e576e18ddd1'
+                    }
+                    'atf-form-international-true': {
+                        table: 'sys_atf_step'
+                        id: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                    }
+                    'atf-form-international-user': {
+                        table: 'sys_atf_step'
+                        id: '0c207fb0508843a9ab8f318436ac18cc'
+                    }
+                    'atf-form-new-request-defaults': {
+                        table: 'sys_atf_test'
+                        id: '2e9deb2b5ae149bd966a7c28ed047d06'
+                    }
+                    'atf-form-tour-fields': {
+                        table: 'sys_atf_test'
+                        id: '9bd34a6e8f9c45f697e208af64ea6b46'
+                    }
+                    'atf-form-tour-leg': {
+                        table: 'sys_atf_step'
+                        id: '926d65070cb34f5c9ddf32212ff80920'
+                    }
+                    'atf-form-tour-open': {
+                        table: 'sys_atf_step'
+                        id: '64d31c24c78545bb9e9b166ffb402ac8'
+                    }
+                    'atf-form-tour-recording': {
+                        table: 'sys_atf_step'
+                        id: '6ee78ba8c060409abae81cff5e2373ff'
+                    }
+                    'atf-form-tour-set-leg': {
+                        table: 'sys_atf_step'
+                        id: '1e08bb6faeb74159b4f921bf6a37232f'
+                    }
+                    'atf-form-tour-set-recording': {
+                        table: 'sys_atf_step'
+                        id: 'c69560c8c47449678d49712405d49874'
+                    }
+                    'atf-form-tour-user': {
+                        table: 'sys_atf_step'
+                        id: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                    }
+                    'atf-form-transportation-car': {
+                        table: 'sys_atf_step'
+                        id: '3d61e201610048aaaf2656845da9117f'
+                    }
+                    'atf-form-transportation-empty': {
+                        table: 'sys_atf_step'
+                        id: '5bb458f8ce244729a3d74acb4d884015'
+                    }
+                    'atf-form-transportation-fields': {
+                        table: 'sys_atf_test'
+                        id: 'de049f42bcf64b7980be2cd2bf603eea'
+                    }
+                    'atf-form-transportation-flight': {
+                        table: 'sys_atf_step'
+                        id: 'f2c4b26b27a54c57994952755e24de3e'
+                    }
+                    'atf-form-transportation-open': {
+                        table: 'sys_atf_step'
+                        id: '2d78dc412f5e40b0ba3cc16903ecb7a3'
+                    }
+                    'atf-form-transportation-set-car': {
+                        table: 'sys_atf_step'
+                        id: 'ec5237e33fc74d4dadb4c8dda4f84202'
+                    }
+                    'atf-form-transportation-set-flight': {
+                        table: 'sys_atf_step'
+                        id: '1e261899a2fd419491a7f76769b84801'
+                    }
+                    'atf-form-transportation-set-vehicle': {
+                        table: 'sys_atf_step'
+                        id: '4858b88e354b42bc8a6f9a21449eae2b'
+                    }
+                    'atf-form-transportation-user': {
+                        table: 'sys_atf_step'
+                        id: '135d2f1ee22f4109b6ce45ca376b092b'
+                    }
+                    'atf-form-transportation-vehicle': {
+                        table: 'sys_atf_step'
+                        id: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                    }
+                    'atf-lifecycle-created-defaults': {
+                        table: 'sys_atf_test'
+                        id: '44ef0b380b104197a7c5f1d37244c452'
+                    }
+                    'atf-lifecycle-created-insert': {
+                        table: 'sys_atf_step'
+                        id: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                    }
+                    'atf-lifecycle-created-user': {
+                        table: 'sys_atf_step'
+                        id: 'be794b59ac4748229c46dbf9a53649e4'
+                    }
+                    'atf-lifecycle-created-validate': {
+                        table: 'sys_atf_step'
+                        id: 'b033fea757014ad391740a124492fd08'
+                    }
+                    'atf-lifecycle-submit-click': {
+                        table: 'sys_atf_step'
+                        id: 'c549cd3c3a754472b5f456f8c4407712'
+                    }
+                    'atf-lifecycle-submit-draft': {
+                        table: 'sys_atf_test'
+                        id: '87b8c48b0b8b40fd87fa858e47fe1612'
+                    }
+                    'atf-lifecycle-submit-insert': {
+                        table: 'sys_atf_step'
+                        id: 'f4f5039d101a413b83c6e17ffbbcea64'
+                    }
+                    'atf-lifecycle-submit-open': {
+                        table: 'sys_atf_step'
+                        id: '054dcc98b40e4261a24dc4312b2c70ce'
+                    }
+                    'atf-lifecycle-submit-user': {
+                        table: 'sys_atf_step'
+                        id: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                    }
+                    'atf-lifecycle-submit-validate': {
+                        table: 'sys_atf_step'
+                        id: '6dca728bdc0d41268b2123feeb8acdb1'
+                    }
+                    'atf-lifecycle-submit-visible': {
+                        table: 'sys_atf_step'
+                        id: 'a9ddf8beb58d43a486def2bcd73a427b'
+                    }
                     bom_json: {
                         table: 'sys_module'
                         id: '9ea5270c33254ac9b15dc13384327a4e'
@@ -24,6 +188,10 @@ declare global {
                     'src_server_travel-request_set-insert-defaults_ts': {
                         table: 'sys_module'
                         id: '4188d1c5c3184b67b81c8866ce1aa79e'
+                    }
+                    'src_server_ui-actions_submit_ts': {
+                        table: 'sys_module'
+                        id: '2dd8aec9872b47ae8ae2a9b8fe46ff89'
                     }
                     'tour-travel-menu': {
                         table: 'sys_app_application'
@@ -125,6 +293,10 @@ declare global {
                         table: 'sttrm_state'
                         id: 'ab9bde1a34f848aea5bfa5d2d8c46dca'
                     }
+                    'travel-request-submit-action': {
+                        table: 'sys_ui_action'
+                        id: 'a0f6edda602946848c2882e5fd3e26ea'
+                    }
                     'travel-request-submitted-by-write': {
                         table: 'sys_security_acl'
                         id: '942b79c2f437466ea2d85d11cf92da26'
@@ -151,6 +323,22 @@ declare global {
                     }
                 }
                 composite: [
+                    {
+                        table: 'sys_variable_value'
+                        id: '002bc15f04084a23999f1ae0d07a83e8'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0069d4d0a8a94210b0e6c3dffe770575'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
                     {
                         table: 'sys_security_acl_role'
                         id: '009f647b6f5743e190940abd4ed2100d'
@@ -180,11 +368,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '012f2302e34b47fc8b4a094f8c5281d8'
+                        key: {
+                            document_key: '2d78dc412f5e40b0ba3cc16903ecb7a3'
+                            variable: '27d4e1c25320220002c6435723dc3486'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: '021549821cdb48dd83db0c794a6d12e8'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'transportation'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '033e158f77bb436f95788d93c2eb3a3b'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '065cb04197e24ede8d93a8bbcff97d97'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
                         }
                     },
                     {
@@ -196,6 +408,14 @@ declare global {
                             value: 'festival'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '08249fb89dcd4044b1a094a970158383'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -221,6 +441,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '08902e385fc04b84a12dd0889b7558a3'
+                        key: {
+                            document_key: 'c2d2bdf710374f82b56d7d2394681242'
+                            variable: '3a662f60a3023110571967d1361e6134'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0ae14bcd2a2d43ebb1a601e9181f0447'
                         key: {
@@ -229,11 +457,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '0d8a020979db4ac79c915e1966d30524'
+                        key: {
+                            document_key: '64d31c24c78545bb9e9b166ffb402ac8'
+                            variable: '6f2a59a4e7133300b5646ea8c2f6a975'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '0e5b6602dd9447fa95b0011274a8d37e'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '11ae93f0e108451fa3c9ecbef6766276'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '13be6debba74463584bd4199a8172d60'
+                        key: {
+                            document_key: 'b872f20bf5d84cb89c8948974bc978a3'
+                            variable: '3a662f60a3023110571967d1361e6134'
                         }
                     },
                     {
@@ -279,6 +531,86 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '16e6bc2bcd5248a38aa14973bc67a929'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '170b65b324e94aed9f15bd1ccad1fa9d'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '19d15e96a81a49d9b06350740c1e8bb8'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1a0bb94d61124e7d8cb8d8fb48a4e6f5'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1a8019bb1f144bb4a777b82ba049c1b5'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1bec2c4be1c040859f4c4243663054e1'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1bfab806821d4dadb6ae2f05e1850925'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1c261abd4a9547b7b692d4aacae4bebd'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1d70c78b5b6c406aa10ae51305dfa96f'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: '74d6e7a0a3023110571967d1361e616b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '1e96d383fa4f4e8b960fd8d3f0d0ce79'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: 'c2eb56e853422110248dddeeff7b1261'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '1ee28949f7c3491c92205243eca5e89c'
                         key: {
@@ -289,6 +621,38 @@ declare global {
                                     name: 'x_2344505_traveler.coordinator'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '222dfcc490b843d1b770613b199710a7'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '22d14045d8254585a93ba4901ee4ac50'
+                        key: {
+                            document_key: '1e08bb6faeb74159b4f921bf6a37232f'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '231681e8946e497a9de82b8d9e341236'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '7c5f6d2353e0220002c6435723dc34f6'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '238dd47f2da84764aa2d71cfd4d77b25'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: '592a17535320220002c6435723dc34d7'
                         }
                     },
                     {
@@ -303,12 +667,67 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '2632c77cc24049f4940a2a6f1ef56792'
+                        key: {
+                            document_key: 'f4f5039d101a413b83c6e17ffbbcea64'
+                            variable: '9024a37f671003007ba405225685efe5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2677aa4e3e384a3687b5d69013da4620'
+                        key: {
+                            document_key: 'b033fea757014ad391740a124492fd08'
+                            variable: 'ff6e125353a0220002c6435723dc3442'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '26dee2f27ff24d128675ee615d8caaea'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'business_justification'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '27fd7bc4d0cf431b93178caa57695ec6'
+                        key: {
+                            id: 'f4f5039d101a413b83c6e17ffbbcea64'
+                            table: 'var__m_atf_input_variable_14872288df60220062fe6c7a4df26319'
+                            field: 'field_values'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: '287e4b7e0e3e49ac87f8adff8d5213ae'
+                        key: {
+                            table: 'x_2344505_traveler_request'
+                            short_description: 'Show passport and visa fields for international trips'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '28c28b59126e497f8ed9c797efe27097'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '2ab39c7bfcff454caa9555e0ce9ae2f6'
+                        key: {
+                            ui_policy: {
+                                id: 'e0b964dd70cf41e79c985eaafb0afc9a'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show and require tour name and show date for tour-related purposes'
+                                }
+                            }
+                            field: 'tour_name'
                         }
                     },
                     {
@@ -329,6 +748,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '2c47d0a62c54400ba4c771712d909a18'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '2ccdbd9c84f3493294143e986bcc0915'
                         key: {
@@ -337,6 +764,30 @@ declare global {
                             value: 'car_rental'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2d664185e54b436cb4f6be91bfab0466'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2db2bf96be3543429b0b7e8c9f9b3ec2'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '2e162a35fb1943fb9c98c94572c5eccc'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: 'e63a97535320220002c6435723dc34b8'
                         }
                     },
                     {
@@ -384,12 +835,60 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '303153077b9c4a80bec6938daf8d27ff'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '30635cf674f247e58836b7be6362ec1c'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'state'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '30fa4aa185874a86b17a3ee3c6d05cc0'
+                        key: {
+                            document_key: '6dca728bdc0d41268b2123feeb8acdb1'
+                            variable: '52ed1e5b5360220002c6435723dc3421'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3239fef6a387429c920a7ace1bd6cca7'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '326a4bd7af94431a91816e6ab4eb4c24'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '32c69bad7d2f4389ae90c89ef4dd233b'
+                        key: {
+                            document_key: '1e261899a2fd419491a7f76769b84801'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '33f2b56735dd430385d7b23698360c25'
+                        key: {
+                            document_key: 'd6b8d59c94dd4b34a2366fc2afa26f73'
+                            variable: 'a0e13cc35320220002c6435723dc3467'
                         }
                     },
                     {
@@ -446,6 +945,20 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy_action'
+                        id: '399d3e92e8194e5da2c832683247a684'
+                        key: {
+                            ui_policy: {
+                                id: 'e0b964dd70cf41e79c985eaafb0afc9a'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show and require tour name and show date for tour-related purposes'
+                                }
+                            }
+                            field: 'show_date'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '3a9f955c0e574c0aa5b6824032891d61'
                         key: {
@@ -466,6 +979,54 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '3c565f7d0dd3466dadfb058c165ce945'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3d4af29f865848c5899e90640d7ac733'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3d556b327a024ca3b436c0ee5140e9fc'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3de5f1c1177c40309bbb2e35434290c6'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3e75503bf9fa46a0864dff15a3d1a8f7'
+                        key: {
+                            document_key: '7d00f8d9d601406db2b25e576e18ddd1'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '3f8d1613a1484ef8b5d83b10be285b1e'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '40df769fc4284bfc8f58707fe82da42b'
                         key: {
@@ -474,6 +1035,46 @@ declare global {
                             value: 'full_size'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '40eca7d504bf491c858a48d64420a706'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '51547e3953212110248dddeeff7b126b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '41f8d6f9335d4ca89e394de8ab59834c'
+                        key: {
+                            document_key: '64d31c24c78545bb9e9b166ffb402ac8'
+                            variable: '3a662f60a3023110571967d1361e6134'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '42860c1c499d4331a5d98eaf36e05a6b'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4514b94eba654972bf16cef686622664'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '45bf94712c1a4bbf803d8db770db55c9'
+                        key: {
+                            document_key: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                            variable: '9024a37f671003007ba405225685efe5'
                         }
                     },
                     {
@@ -499,11 +1100,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '4716900f3ce243b2a5cc4345a3096465'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '48b2b4ef03754665bfecd343c57940c6'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'destination_city'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '49020c52791841c5807f645c87949632'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: '787a9b535320220002c6435723dc3455'
                         }
                     },
                     {
@@ -547,6 +1164,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '4b2819ee394240a284c0d828ec437f48'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4d318200b1024399b65a8882d20bcb42'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4d4bd033be424890bfeea631d1a3cf57'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4d93b982b119441dbb4a1b9947670124'
+                        key: {
+                            document_key: 'f4f5039d101a413b83c6e17ffbbcea64'
+                            variable: 'dd54cf535320220002c6435723dc34fd'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '4e2563a3ae99432599a7b85763cd7af1'
                         key: {
@@ -569,6 +1218,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '4e60df144e55432092cb5682ff86a054'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '4e79e0b551334a98af7568a4e9af8add'
                         key: {
@@ -582,6 +1239,22 @@ declare global {
                         id: '4f4ade08809c48ab9f9cf2efa970478c'
                         key: {
                             name: 'x_2344505_traveler_request'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '4ff024bcd6454b6883ea65198ac9b54e'
+                        key: {
+                            document_key: 'b872f20bf5d84cb89c8948974bc978a3'
+                            variable: '27d4e1c25320220002c6435723dc3486'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '506f2b44df5044339001f6c67637f728'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: '0cd9df135320220002c6435723dc3426'
                         }
                     },
                     {
@@ -604,6 +1277,22 @@ declare global {
                             }
                             element: 'rental_car_size'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '510efcf9f41c483ca601fd8e791459e3'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: '6e55da4e53a0220002c6435723dc34a0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '51b07403076a4fa0899a092b7e161e16'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: '0cd9df135320220002c6435723dc3426'
                         }
                     },
                     {
@@ -640,11 +1329,27 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '543404b688e945729a0593666468dc0e'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '551edbae15fb41c58ddbd39aab88ecdf'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'show_date'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '5548372d66d64022a57e18a3ae067aaa'
+                        key: {
+                            document_key: 'a9ddf8beb58d43a486def2bcd73a427b'
+                            variable: 'ba62b4075320220002c6435723dc34b9'
                         }
                     },
                     {
@@ -667,11 +1372,90 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '56d149c262474c7581a241b600a135c4'
+                        key: {
+                            document_key: 'ec5237e33fc74d4dadb4c8dda4f84202'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '57b122e12a5d48a2932c9833d280c23d'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '580b82cd3fbd46ce90cc392c94390174'
+                        key: {
+                            document_key: '64d31c24c78545bb9e9b166ffb402ac8'
+                            variable: 'bb84ed825320220002c6435723dc3400'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '58cefe9549f94c4e8e1aaff807636c1c'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '58d6b0e49c084a33a8be214c759b20d1'
+                        key: {
+                            document_key: 'b872f20bf5d84cb89c8948974bc978a3'
+                            variable: '6f2a59a4e7133300b5646ea8c2f6a975'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '5a97030d9939496e94ab46c43d441ef1'
+                        key: {
+                            document_key: 'b033fea757014ad391740a124492fd08'
+                            variable: '67400008676003007ba405225685efa4'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '5b4e4c9f75304658ae92a2acd14de211'
+                        key: {
+                            document_key: '1e261899a2fd419491a7f76769b84801'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '5bb82be52d5b4d46a2142402b2da92b1'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'purpose'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '5cc3024dac5f40fa9f67c2f0eceda36f'
+                        key: {
+                            id: '6dca728bdc0d41268b2123feeb8acdb1'
+                            table: 'var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d'
+                            field: 'record_id'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '5cf80b97950847338ee88182555d65a6'
+                        key: {
+                            ui_policy: {
+                                id: 'b0d6be1ba49e4547aa14a4ded12a7885'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show and require Rental car size for car rentals'
+                                }
+                            }
+                            field: 'rental_car_size'
                         }
                     },
                     {
@@ -731,10 +1515,42 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '610db38f56024e48af96a46ef00e1af7'
+                        key: {
+                            document_key: 'd6b8d59c94dd4b34a2366fc2afa26f73'
+                            variable: 'c83b5337e7633300e12127d8d2f6a98b'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: '6249be43465d4e938e25791cbf6ab6ba'
                         key: {
                             name: 'x_2344505_traveler.user'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '62c77b8f840f478aa943c9cdff10e0e2'
+                        key: {
+                            document_key: 'f4f5039d101a413b83c6e17ffbbcea64'
+                            variable: '90144b535320220002c6435723dc3488'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '64bbe6c146604bd5ac5cfa3fb770d0ee'
+                        key: {
+                            document_key: 'a9ddf8beb58d43a486def2bcd73a427b'
+                            variable: '56e6bee65320220002c6435723dc34b9'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '65dc4e775674477ba31374209163fee2'
+                        key: {
+                            document_key: 'c69560c8c47449678d49712405d49874'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
                         }
                     },
                     {
@@ -747,12 +1563,100 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_policy'
+                        id: '66f0abc2431f4e7eafd01d33055d477e'
+                        key: {
+                            table: 'x_2344505_traveler_request'
+                            short_description: 'Show and require Mileage estimate for personal vehicles'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '671da2149bf44effbe465252dcea0a69'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6736962d92c242adaef8d8463ee2f8ae'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '69340fc2137a4583883e776814a52da1'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6aa075a9855842208caab98a00c5ea62'
+                        key: {
+                            document_key: '2d78dc412f5e40b0ba3cc16903ecb7a3'
+                            variable: 'bb84ed825320220002c6435723dc3400'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6ad0d483c6a94a30a912c15e12282aee'
+                        key: {
+                            document_key: 'd6b8d59c94dd4b34a2366fc2afa26f73'
+                            variable: '4aa838f25320220002c6435723dc34e1'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '6b6e7eba7bc64078a3c108664f0fc02d'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'submitted_by'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6bc1aec678fd405ba35cfe458fbaeccb'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6bf3fbd125294f488c2b857c3aed9585'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6c69e23af417499b9b6c20555eb1b1c2'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6d100941ff624a0aa9571db33579be9d'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '6dd806e271ff4ca5849234ef62fcae69'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -787,6 +1691,30 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '7038044c3da34a97a78e63eb6175241f'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '708dfd750fd446968f6c5d284f4ec27b'
+                        key: {
+                            document_key: '6dca728bdc0d41268b2123feeb8acdb1'
+                            variable: 'ff6e125353a0220002c6435723dc3442'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '718e0db4861546d2976bd6b08c527c09'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: '7193075f0d38461c89893384c8ba27b2'
                         key: {
@@ -800,11 +1728,98 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '7223d6d0e8e245bea2cdeedbfdd6eac8'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '722c48eac7fd4eccaf0f01f1d907c1d1'
+                        key: {
+                            document_key: '7d00f8d9d601406db2b25e576e18ddd1'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7376580f767045dba692cd3667774877'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '73f83cb907354694910b1e88ec0c2123'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'traveler'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '743941409eb3438ba4876981fa157f2a'
+                        key: {
+                            ui_policy: {
+                                id: '287e4b7e0e3e49ac87f8adff8d5213ae'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show passport and visa fields for international trips'
+                                }
+                            }
+                            field: 'visa_required'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7468d368b92c47eaac70290d610728a9'
+                        key: {
+                            document_key: '1e261899a2fd419491a7f76769b84801'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: '746b11a8b0fc45d29efa29c91e9ac925'
+                        key: {
+                            id: '054dcc98b40e4261a24dc4312b2c70ce'
+                            table: 'var__m_atf_input_variable_5f2e0e535332120028bc29cac2dc34d3'
+                            field: 'record_id'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '75154e93ca7842709d6fe1955d1f0df4'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7516e521b690491c808c301a9e6872cc'
+                        key: {
+                            document_key: 'a9ddf8beb58d43a486def2bcd73a427b'
+                            variable: '6619c7aa5320220002c6435723dc34e2'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7526990f5d93477d8e08da93f941331f'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '3eee292353e0220002c6435723dc343c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7547e7827555401683dfc5d391ae8f25'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: 'e63a97535320220002c6435723dc34b8'
                         }
                     },
                     {
@@ -816,6 +1831,38 @@ declare global {
                             value: 'mid_size'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '764c41cdd0f24901a3727a278ee0d277'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '774ead3f20a0433ab5e9388eda179126'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: 'b124164e53a0220002c6435723dc34c5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '78231878501b4ccc93a2953426141be7'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '79c5e2bad19c419cb67269fbf5711b2e'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: 'e81ad3535320220002c6435723dc340c'
                         }
                     },
                     {
@@ -853,6 +1900,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '7bab6d337c0349378e47b30f6e8a0cd0'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7c4233c437fe45748bce4b0e544ac97a'
+                        key: {
+                            document_key: 'c69560c8c47449678d49712405d49874'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7c508af0162845578d7aed73733a6c86'
+                        key: {
+                            document_key: '1e08bb6faeb74159b4f921bf6a37232f'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '7d01fe1ef30e4d6bb6d4a61b41d6ca67'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '334ea2f153212110248dddeeff7b1255'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '7d3200b8099b4fa5beb84c926682f273'
                         key: {
@@ -875,6 +1954,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '7d96b7f9b2854c4ca9d8b6a8a405421e'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '7de59e4fa51f4c0da9d24700e165039b'
                         key: {
@@ -886,11 +1973,91 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '7ef125e0b8fb47f8a67da30baabbb3a5'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: '17d732a9c7a333005e5c45b881c26007'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '815cab3709f94a259d942aae6b35fdd3'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '8321cf46208f41839fdabb5d0ca9f687'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'mileage_estimate'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '838ecc082d054207bce3b5f4fa7ae090'
+                        key: {
+                            document_key: 'c2d2bdf710374f82b56d7d2394681242'
+                            variable: '27d4e1c25320220002c6435723dc3486'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '839d27e0b44d46f482095152a691031f'
+                        key: {
+                            document_key: '6dca728bdc0d41268b2123feeb8acdb1'
+                            variable: 'cbddfa135320220002c6435723dc3415'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '842f4e123b3f4e4999266087a5dbe5ce'
+                        key: {
+                            document_key: '64d31c24c78545bb9e9b166ffb402ac8'
+                            variable: '27d4e1c25320220002c6435723dc3486'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '84755f56632c45e0b119f642abb9f7d0'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8513ec90babe4f0e96193043615f8ac0'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '85fb9458a60f4bdc8cd1d75a9df9011d'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '866fcb0a941d4a1fbf6b9268591b39d3'
+                        key: {
+                            document_key: '1e08bb6faeb74159b4f921bf6a37232f'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '86811969c07745fb91163ffc6fc54ccd'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: '592a17535320220002c6435723dc34d7'
                         }
                     },
                     {
@@ -913,6 +2080,22 @@ declare global {
                             }
                             element: 'artist'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8802ba00b94242fe8cabfae5fb6212e8'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '880664a5d4b842fda7e20b9a73889d9d'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
                         }
                     },
                     {
@@ -962,6 +2145,74 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '89b18942bc464e6b9e6c68261129cebb'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '89c823fd5c244e4690a9e5cd49f906e2'
+                        key: {
+                            document_key: 'c2d2bdf710374f82b56d7d2394681242'
+                            variable: '6f2a59a4e7133300b5646ea8c2f6a975'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8a8bb81d38464cb38b627c1b567e6b7d'
+                        key: {
+                            document_key: 'ec5237e33fc74d4dadb4c8dda4f84202'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8bc245c826dd46b5a160e89819574c17'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8bcd1795a43f4434ab03bad2a0edf334'
+                        key: {
+                            document_key: 'b033fea757014ad391740a124492fd08'
+                            variable: '6aad5a575360220002c6435723dc34b0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '8beb30c42546416e8f7183d9021b6861'
+                        key: {
+                            ui_policy: {
+                                id: 'f5d74939d87f457787e5b6f2c49789c8'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show and require Flight class for flights'
+                                }
+                            }
+                            field: 'flight_class'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: '8bfcb7e038bc46428b10dd96eb746981'
+                        key: {
+                            ui_policy: {
+                                id: '287e4b7e0e3e49ac87f8adff8d5213ae'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show passport and visa fields for international trips'
+                                }
+                            }
+                            field: 'passport_expiration'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '8d8b158bd4a44252b84a423aa2cd005d'
                         key: {
@@ -981,6 +2232,22 @@ declare global {
                             }
                             element: 'international'
                             position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '8f2c7bbf74d741c0bf432992ee6a5b4a'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '900a1eec1573423a8a9257873a70ed3e'
+                        key: {
+                            document_key: '4858b88e354b42bc8a6f9a21449eae2b'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
                         }
                     },
                     {
@@ -1042,6 +2309,22 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: '96d33742e39b4283bd07a77ac66a59e2'
+                        key: {
+                            document_key: 'caf5a781053b4d89a8e04793e9a6493c'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '982aca3c6bf04d5fb4383bd3703c7f5c'
+                        key: {
+                            document_key: 'b872f20bf5d84cb89c8948974bc978a3'
+                            variable: 'bb84ed825320220002c6435723dc3400'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '98a459c78d574e16ac00499effe66c4c'
                         key: {
@@ -1059,6 +2342,14 @@ declare global {
                             value: 'personal_vehicle'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '995fb3a6821f4734b36fa38e9fb36d55'
+                        key: {
+                            document_key: 'c69560c8c47449678d49712405d49874'
+                            variable: '424ca6465320220002c6435723dc34b5'
                         }
                     },
                     {
@@ -1103,12 +2394,61 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_element_mapping'
+                        id: '9c343b07998444f9a214b0629e971594'
+                        key: {
+                            id: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                            table: 'var__m_atf_input_variable_14872288df60220062fe6c7a4df26319'
+                            field: 'field_values'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9e7d64003916474e9eb5e22782ae7bb1'
+                        key: {
+                            document_key: '7d00f8d9d601406db2b25e576e18ddd1'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9e9a483dbd004ecdb4e3bc8fb25747bb'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '7600f16353e0220002c6435723dc34d5'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '9ee80c5e0e7f486faa21cdd28ad482e5'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'flight_class'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9f27d9e8f10e41218e857fd3ecffe45c'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: '9ff726fe9d2e49979d16504f767f0709'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a09bc0ff5af9406eb63791beb8a74415'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: 'b1fefcde73633300b19898b8caf6a7af'
                         }
                     },
                     {
@@ -1131,6 +2471,54 @@ declare global {
                             }
                             element: 'return_date'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a1538d45fc904fbdb229f030a7f5fad1'
+                        key: {
+                            document_key: 'c549cd3c3a754472b5f456f8c4407712'
+                            variable: '535cb5ab53233300f06fddeeff7b1247'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a2d49f58fdad4062909aa386f523d191'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a2e5a46edb64444084fe0a5abdbd8ca9'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a6d16f2f6df54c0399381bb66be07819'
+                        key: {
+                            document_key: 'c2d2bdf710374f82b56d7d2394681242'
+                            variable: 'bb84ed825320220002c6435723dc3400'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a71ee00b5caf4ece86b015b0241888cc'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'a897ddbc8a9147458e4059b91b04e2f6'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
                         }
                     },
                     {
@@ -1182,11 +2570,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'aa955f2a631547519f95114b20608b74'
+                        key: {
+                            document_key: 'f4f5039d101a413b83c6e17ffbbcea64'
+                            variable: 'e6e3c7535320220002c6435723dc3496'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'aac560b60f3246c79e9e33b0f2d5a11f'
+                        key: {
+                            document_key: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                            variable: 'e6e3c7535320220002c6435723dc3496'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'ab736508d6424094ab462e22fd8542fb'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'estimated_cost'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ac676b995b754ebdab9f44da103a83ff'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: '787a9b535320220002c6435723dc3455'
                         }
                     },
                     {
@@ -1212,11 +2624,43 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'ad8db223fa3045189883bb3e07f2bfa5'
+                        key: {
+                            document_key: 'caf5a781053b4d89a8e04793e9a6493c'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'aecc19ad5e524eee84a9d2fabc9afa67'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: 'b01af9a2c674449aa9303b8b7ea91ad0'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'flight_class'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: 'b0d6be1ba49e4547aa14a4ded12a7885'
+                        key: {
+                            table: 'x_2344505_traveler_request'
+                            short_description: 'Show and require Rental car size for car rentals'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b146ae2421704461b909df779d448864'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
                         }
                     },
                     {
@@ -1242,6 +2686,46 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'b332dc271abb461ba5817b3a7cea7504'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b37e060da0fa4b41a347a4d56648c97c'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b39585bfb9d34ae89edc7fdadff3b8ce'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b3fc549e49ee4ac2a4e02fe56e33c152'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'b45058ff106246c7bca0a8df17d60b38'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b4e92ca084424ab58d56eb657c338d96'
                         key: {
@@ -1251,10 +2735,50 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'baeb30f60baf4e4f9d169056159e97b2'
+                        key: {
+                            document_key: 'caf5a781053b4d89a8e04793e9a6493c'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'bb3bc881305747c0a779cacf5eb4dcaa'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'bbcbc386a5824d9e94f39dcbc1b09b8a'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
                         table: 'sys_user_role'
                         id: 'bbd3ea83dbf146d3bc1dc4084ef118aa'
                         key: {
                             name: 'x_2344505_traveler.coordinator'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'bd5b3c4dc290451282bfbffe5a458a3b'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'bdf4d7ad2e314a66a9b64838d2706efb'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: '592a17535320220002c6435723dc34d7'
                         }
                     },
                     {
@@ -1276,6 +2800,30 @@ declare global {
                                     name: 'x_2344505_traveler.user'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c0eac77d2db445fca292a49bcaa1c8a5'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c0ead1c000ca451e97b724453ac10e06'
+                        key: {
+                            document_key: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                            variable: '90144b535320220002c6435723dc3488'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c1344ba797cd4ba488d20cdfb8fb3c07'
+                        key: {
+                            document_key: '135d2f1ee22f4109b6ce45ca376b092b'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
                         }
                     },
                     {
@@ -1332,6 +2880,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_action_role'
+                        id: 'c528ac8479e34843a8f368e14f4b76b9'
+                        key: {
+                            sys_ui_action: 'a0f6edda602946848c2882e5fd3e26ea'
+                            sys_user_role: {
+                                id: '6249be43465d4e938e25791cbf6ab6ba'
+                                key: {
+                                    name: 'x_2344505_traveler.user'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c7298679f758450580b7ed4bd9841a2b'
+                        key: {
+                            document_key: 'b7d58f7b57cc439c899317bf91687bd1'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c7777129ca494331a865942fd78d4977'
+                        key: {
+                            document_key: '2d78dc412f5e40b0ba3cc16903ecb7a3'
+                            variable: '6f2a59a4e7133300b5646ea8c2f6a975'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'c7d6fe76e5b147808742b914e2cd1416'
                         key: {
@@ -1356,6 +2933,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'c8a8b7363e154b23953d4191f16d693f'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c9bcd29f80c44052947bf373386d85eb'
+                        key: {
+                            document_key: '2d78dc412f5e40b0ba3cc16903ecb7a3'
+                            variable: '3a662f60a3023110571967d1361e6134'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c9f612661ce5443ba52819f0caddf8ed'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'c9fc92411317439a9c001f5d1940e690'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'ca6b8c11e2854ba5a32da408adef2dad'
                         key: {
@@ -1373,11 +2982,35 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'cc839f935c7140208897b031c1fb4e44'
+                        key: {
+                            document_key: '4858b88e354b42bc8a6f9a21449eae2b'
+                            variable: '424ca6465320220002c6435723dc34b5'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'cec14be7da1e4298a5c59aa93cb6bb0f'
+                        key: {
+                            document_key: 'b033fea757014ad391740a124492fd08'
+                            variable: 'cbddfa135320220002c6435723dc3415'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'cf34bebe378d4a3684884acf78a5c53e'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'departure_date'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'cf481f57d5ba4d7f8b31723095dad9a6'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: 'ff06ab840f20101091d0f00c97767e6d'
                         }
                     },
                     {
@@ -1437,12 +3070,58 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'd1eab5b0fcab4bb48657a0b8de616843'
+                        key: {
+                            document_key: '054dcc98b40e4261a24dc4312b2c70ce'
+                            variable: 'ad351a4e53a0220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd62178e54dfb4ea095c41391107ae186'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy_action'
+                        id: 'd661ee33b34449e18455ca1bbe35ffe3'
+                        key: {
+                            ui_policy: {
+                                id: '66f0abc2431f4e7eafd01d33055d477e'
+                                key: {
+                                    table: 'x_2344505_traveler_request'
+                                    short_description: 'Show and require Mileage estimate for personal vehicles'
+                                }
+                            }
+                            field: 'mileage_estimate'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd667a2ad7c374d1b80f4965d1ba7bc82'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'd67ec69a00d945a2b0d9894f8f3d90a2'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'estimated_cost'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'd7d2e50211fa4fe68593a4eb2ef45adb'
+                        key: {
+                            document_key: '6dca728bdc0d41268b2123feeb8acdb1'
+                            variable: '6aad5a575360220002c6435723dc34b0'
                         }
                     },
                     {
@@ -1498,6 +3177,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'db3beaffcf15466792585688b95815f1'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'db57f9b7d2f540a987e8c005c3bc62ed'
                         key: {
@@ -1529,6 +3216,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'ddfc9e1ef1fa4b649e7f146c3ae048ab'
+                        key: {
+                            document_key: 'a9ddf8beb58d43a486def2bcd73a427b'
+                            variable: 'bc43e004c76733005e5c45b881c26046'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'de2afeb0e46d45febb54714a8720ad8a'
                         key: {
@@ -1539,6 +3234,46 @@ declare global {
                                     name: 'x_2344505_traveler.user'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'deb50814f1a84cf181a4158ada45e15c'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'df5a7e624a0d4c01b010a353bf853b9c'
+                        key: {
+                            document_key: 'd5a7cacbac41449db0b2f2b73ff6a75c'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'df5dd27f8fff49d5966c3bd6a9a5a422'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: '0cd9df135320220002c6435723dc3426'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'df92b93fa1f04388b246658cc584d6f6'
+                        key: {
+                            document_key: '0e81cfbfa8374501bf6bf86d8d7edf20'
+                            variable: 'e81ad3535320220002c6435723dc340c'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: 'e0b964dd70cf41e79c985eaafb0afc9a'
+                        key: {
+                            table: 'x_2344505_traveler_request'
+                            short_description: 'Show and require tour name and show date for tour-related purposes'
                         }
                     },
                     {
@@ -1553,11 +3288,107 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'e2daa21cb19d4bd0939534386ce15e26'
+                        key: {
+                            document_key: '3d61e201610048aaaf2656845da9117f'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e5c8d8dc9ba743f29f60b75fde204413'
+                        key: {
+                            document_key: 'b110b3f0c2a34b5bb343cba346bfd01c'
+                            variable: '592a17535320220002c6435723dc34d7'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e683482c337a47ee8db5ac8fa6f85ae2'
+                        key: {
+                            document_key: 'ec5237e33fc74d4dadb4c8dda4f84202'
+                            variable: 'b3dba2465320220002c6435723dc34f0'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e6b1b6d61d6f43a3a120c97124932f33'
+                        key: {
+                            document_key: '4858b88e354b42bc8a6f9a21449eae2b'
+                            variable: '946f3c1a0f23330072e6452bc4767eda'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e798537afa3841789d22b4bcaedab9e0'
+                        key: {
+                            document_key: '6ee78ba8c060409abae81cff5e2373ff'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e7d3f9b6d6bb4e83ad5fc9950b2f3053'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'e896db2a0cc94e26b202497dda17bb52'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ea709880b7f349d5be04d2438facf826'
+                        key: {
+                            document_key: 'be794b59ac4748229c46dbf9a53649e4'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'eb172a5124d34f2dbbf990204891b662'
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'state'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'edfa7c6fdddc41f1961bb3ca4d497727'
+                        key: {
+                            document_key: 'b033fea757014ad391740a124492fd08'
+                            variable: '52ed1e5b5360220002c6435723dc3421'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ee8bb9bab6204e27b80360bc0519a93f'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'eeb528854901446fa093eb3ac9d92d4c'
+                        key: {
+                            document_key: 'a428c71953454928a9480b43d3357b55'
+                            variable: '80f953535320220002c6435723dc340f'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'eeeeee7d93de45f48150b730e017bdd9'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: '1778a7480f20101091d0f00c97767e03'
                         }
                     },
                     {
@@ -1567,6 +3398,31 @@ declare global {
                             name: 'x_2344505_traveler_request'
                             element: 'transportation'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_element_mapping'
+                        id: 'efd31e97950745d9b5cb1c35962498be'
+                        key: {
+                            id: 'b033fea757014ad391740a124492fd08'
+                            table: 'var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d'
+                            field: 'record_id'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f154a18e42fb4ce2bcee0a6a5154e7db'
+                        key: {
+                            document_key: 'd4ef60bcc9f8435c8d3a4cf23b584f80'
+                            variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f162a79f140c4473b948efdbac1100c2'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: 'e63a97535320220002c6435723dc34b8'
                         }
                     },
                     {
@@ -1586,6 +3442,30 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'f5cb53c8026f45e596b81f8f4028c1e1'
+                        key: {
+                            document_key: '2ff3d9f25d0b491b8ac4cfcb8ac92c81'
+                            variable: 'dd54cf535320220002c6435723dc34fd'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_policy'
+                        id: 'f5d74939d87f457787e5b6f2c49789c8'
+                        key: {
+                            table: 'x_2344505_traveler_request'
+                            short_description: 'Show and require Flight class for flights'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'f87ae7f8c94a418cb756cd246684bd3f'
+                        key: {
+                            document_key: '412de73075194bddadfe8bbcb6516a76'
+                            variable: '1778a7480f20101091d0f00c97767e03'
+                        }
+                    },
+                    {
                         table: 'sys_user_role_contains'
                         id: 'f97cbff82e1144dcb5c03b6d3ff7f97d'
                         key: {
@@ -1601,6 +3481,30 @@ declare global {
                                     name: 'x_2344505_traveler.coordinator'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fa1255fa26354f0f8b6f5ac9c5dedd19'
+                        key: {
+                            document_key: '5bb458f8ce244729a3d74acb4d884015'
+                            variable: '787a9b535320220002c6435723dc3455'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fb040b41d966475c83ea5968a56cec3a'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: '6e5a1b535320220002c6435723dc3498'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fc1e692837e44ea5acfc61630d4d4a1f'
+                        key: {
+                            document_key: '0c207fb0508843a9ab8f318436ac18cc'
+                            variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
                         }
                     },
                     {
@@ -1637,6 +3541,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_variable_value'
+                        id: 'fd1e4913c7e0422dbca69550d27a973a'
+                        key: {
+                            document_key: '6dca728bdc0d41268b2123feeb8acdb1'
+                            variable: '67400008676003007ba405225685efa4'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'fdbd6737b3b54085ab8888d2f9730653'
                         key: {
@@ -1663,6 +3575,30 @@ declare global {
                         key: {
                             name: 'x_2344505_traveler_request'
                             element: 'purpose'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'fede7a7ac3c047168873773a6fdb2b95'
+                        key: {
+                            document_key: '7f4094a2ff2d4a9cab23eb5c151c5057'
+                            variable: '98c44875ffa033008d3f5d9ad53bf1fa'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ff968d7b099d49bf86aeaba821412ee0'
+                        key: {
+                            document_key: 'f2c4b26b27a54c57994952755e24de3e'
+                            variable: 'e63a97535320220002c6435723dc34b8'
+                        }
+                    },
+                    {
+                        table: 'sys_variable_value'
+                        id: 'ffb4d9da1b6f453d8fd79c2da548df5d'
+                        key: {
+                            document_key: '926d65070cb34f5c9ddf32212ff80920'
+                            variable: '80f953535320220002c6435723dc340f'
                         }
                     },
                 ]
