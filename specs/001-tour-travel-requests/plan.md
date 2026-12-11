@@ -63,8 +63,8 @@ performance targets beyond SC-001 and SC-004, which measure task time, not laten
 **Scale/Scope**:
 - Users: an independent label with roughly 10–100 users.
 - Volume: up to a few thousand requests a year.
-- Size: 1 table, 3 roles, 6 ACLs, 1 data filter, 5 UI policies, 5 data policies, 5 business rules,
-  1 state model, 3 UI actions, 1 menu, about 15 ATF tests.
+- Size: 1 table, 3 roles, 8 ACLs (6 record, 2 field), 1 data filter, 5 UI policies, 5 data
+  policies, 5 business rules, 1 state model, 3 UI actions, 1 menu, about 30 ATF tests.
 
 ## Constitution Check
 
@@ -76,8 +76,8 @@ Evaluated against constitution **v1.1.0**.
 |---|---|---|---|
 | **I. Fluent Source of Truth** (NON-NEGOTIABLE) | Every artifact is defined in `src/fluent/` and `src/server/`, using a typed API where one exists. `Record()` is used only where no API exists. Server logic is in TS modules; `Now.include` only for string-only fields | ✅ Planned | ✅ Typed APIs: `Table`, `Role`, `Acl`, `Form`, `UiPolicy`, `DataPolicy`, `BusinessRule`, `StateModel`, `UiAction`, `ApplicationMenu`, `CrossScopePrivilege`, `Test` and `TestSuite`. `Record()` only for security attribute, data filter and demo data (no typed APIs). `GenericColumn` for currency is the documented escape hatch (R4). `Now.include` only for `conditionScript` |
 | **II. Stable Record Identity & Deliberate Deletion** | `Now.ID` on every record, no invented sys_ids, `keys.ts` committed | ✅ | ✅ All references use exported variables or `Now.ref`. Demo users get `Now.ID` keys; there are no hard-coded sys_ids |
-| **III. Traveler Privacy & Least Privilege** (NON-NEGOTIABLE) | Personal data justified; explicit ACLs for every operation; app-scoped roles; own-records-only by default; no personal data in logs; server-side enforcement | ✅ Spec FR-006, FR-017–FR-022 | ✅ ACLs A1–A6 cover create, read, write and delete. The data filter does row-level filtering. Personal data (`traveler`, `submitted_by`, `passport_expiration`) is justified in data-model.md. Error messages contain no personal data. `submitted_by` is set on the server (R10). Platform `admin` isn't relied on |
-| **IV. Tour-Anchored Request Integrity** | Tour-related purposes are tied to a tour; the state model is server-enforced; validation is server-side; date handling is explicit; changes are auditable | ✅ | ✅ V2a/V2b apply to `tour_leg` and `festival` (the v1.1.0 definition). The State Model + `STTRMModel` enforces transitions on every path. Data Policy and a BR validate on the server. Dates are date-only with `GlideDate` comparisons (R5; no date/time values, so the `GlideDateTime` rule is met by having none). `audit: true` |
+| **III. Traveler Privacy & Least Privilege** (NON-NEGOTIABLE) | Personal data justified; explicit ACLs for every operation; app-scoped roles; own-records-only by default; no personal data in logs; server-side enforcement | ✅ Spec FR-006, FR-017–FR-022 | ✅ ACLs A1–A6 cover create, read, write and delete. A7/A8 make the ownership and model fields admin-only. The data filter does row-level filtering. Personal data (`traveler`, `submitted_by`, `passport_expiration`) is justified in spec FR-006 and data-model.md. Error messages contain no personal data. `submitted_by` is set on the server (R10). Platform `admin` isn't relied on |
+| **IV. Tour-Anchored Request Integrity** | Tour-related purposes are tied to a tour; the state model is server-enforced; validation is server-side; date handling is explicit; changes are auditable | ✅ | ✅ V2a/V2b apply to `tour_leg` and `festival` (the v1.1.0 definition). The State Model + `STTRMModel` enforces transitions on every update path, and "Set defaults on insert" forces `draft` on creation. Data Policy and a BR validate on the server. Dates are date-only with `GlideDate` comparisons (R5; no date/time values, so the `GlideDateTime` rule is met by having none). `audit: true` |
 | **V. Verified Build Before Deploy** | Build passes before deploy; deploy only on request; ATF for every ACL, enforcing BR and privacy path | ✅ | ✅ quickstart.md requires the build gate and deploy-on-request. Each contract lists the required tests; the suite is "Traveler Regression" |
 | **VI. Platform-First Simplicity** | Built-in features before custom code; YAGNI | ✅ | ✅ State Model rather than a hand-rolled BR; Data Policy rather than scripted presence checks; Security Data Filter rather than a query BR. Not extending `task`, and no approval engine (R3, R6). BRs only where the platform can't express the rule (cross-field comparisons, clearing) |
 
@@ -121,7 +121,7 @@ src/
 │   ├── roles/
 │   │   └── roles.now.ts                 # user, coordinator, admin
 │   ├── acls/
-│   │   └── travel-request-acls.now.ts   # A1–A6
+│   │   └── travel-request-acls.now.ts   # A1–A8
 │   ├── security/
 │   │   └── travel-request-data-filter.now.ts  # Security attribute + data filter
 │   ├── forms/
@@ -131,7 +131,7 @@ src/
 │   ├── data-policies/
 │   │   └── travel-request-data-policies.now.ts  # D1–D5
 │   ├── business-rules/
-│   │   └── travel-request-rules.now.ts  # set submitter, clear, validate, assign model, enforce
+│   │   └── travel-request-rules.now.ts  # insert defaults, clear, validate, assign model, enforce
 │   ├── state-models/
 │   │   ├── travel-request-lifecycle.now.ts  # StateModel + CrossScopePrivileges
 │   │   └── conditions/                  # *.js condition scripts (Now.include)
@@ -151,7 +151,7 @@ src/
 └── server/
     ├── tsconfig.json
     ├── travel-request/
-    │   ├── set-submitter.ts
+    │   ├── set-insert-defaults.ts
     │   ├── clear-inapplicable-fields.ts
     │   └── validate-travel-request.ts
     ├── state-model/

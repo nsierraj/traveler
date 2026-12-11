@@ -198,6 +198,8 @@ field filled. Then install without demo data and confirm none appear.
 - **Show date outside the trip window**: a Show date before Departure or after Return is refused.
 - **Traveler without an app role**: someone booking for a colleague can name them as Traveler even if
   that person has no app role. The named person can't see the request until they are given the role.
+- **Ownership fields sent through other channels**: a Submitted by or State value sent in a
+  non-form request is ignored at creation. Non-admins can't change Submitted by afterwards.
 - **Deletion**: only app admins can delete a request. Submitters and coordinators cannot.
 - **Cost in another currency**: the estimated cost keeps the currency it was entered in.
 
@@ -208,8 +210,9 @@ field filled. Then install without demo data and confirm none appear.
 **Request record**
 
 - **FR-001**: The system MUST store travel requests with these fields, grouped as shown:
-  - **Trip basics**: Title (required), State, Artist/act (required), Traveler (required), Purpose,
-    Tour name, Show date, Destination city, Departure date (required), Return date (required).
+  - **Trip basics**: Title (required), State, Artist/act (required), Traveler (required), Submitted by
+    (set automatically, read-only), Purpose, Tour name, Show date, Destination city, Departure date
+    (required), Return date (required).
   - **Travel details**: Transportation (required), Flight class, Rental car size, Mileage estimate
     (whole number).
   - **International travel**: International trip (yes/no), Passport expiration date, Visa required
@@ -220,11 +223,14 @@ field filled. Then install without demo data and confirm none appear.
 - **FR-003**: Transportation MUST offer exactly: Flight, Car Rental, Personal Vehicle. Flight class MUST
   offer: Economy, Premium Economy, Business. Rental car size MUST offer: Compact, Mid-size, Full-size, SUV.
 - **FR-004**: State MUST offer exactly: Draft, Submitted, Approved, Rejected. New requests MUST start in
-  Draft.
+  Draft however they are created. A State supplied at creation is ignored.
 - **FR-005**: Traveler MUST default to the user creating the request and MAY be changed to any user.
-- **FR-006**: The system MUST NOT collect personal data beyond Traveler and Passport expiration date.
-  Traveler identifies who the travel is for; Passport expiration date confirms the passport is valid
-  for the whole trip.
+- **FR-006**: The system MUST NOT collect personal data beyond Traveler, Submitted by and Passport
+  expiration date:
+  - **Traveler** identifies who the travel is for.
+  - **Submitted by** identifies who created the request, so access and edit rights can be enforced.
+    The system sets it from the signed-in user; it can't be entered or changed by non-admins.
+  - **Passport expiration date** confirms the passport is valid for the whole trip.
 
 **Lifecycle**
 
@@ -234,8 +240,8 @@ field filled. Then install without demo data and confirm none appear.
   - Submitted → Approved and Submitted → Rejected, by any tour coordinator or app admin
 
   All other state changes MUST be refused, whoever attempts them.
-- **FR-008**: The system MUST record who changed each request, what changed and when, and keep that
-  history available to coordinators and admins.
+- **FR-008**: The system MUST record who changed each request, what changed and when. Coordinators
+  and admins MUST be able to view that history from the request form.
 
 **Validation (enforced on every save, however the data arrives)**
 
