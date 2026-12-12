@@ -89,3 +89,65 @@ export const travelRequestStateModelWrite = Acl({
     roles: [travelerAdminRole],
     description: 'Only app admins change the request state model link',
 })
+
+// ---------------------------------------------------------------------------------------------------
+// Field-level (`*`) ACLs. The table-level ACLs above gate the record; without these the platform has no
+// rule for the individual fields, so users saw uneditable fields on a new form and coordinators read a
+// record with blank values (first ATF run, 2026-12-11). They mirror A1-A5, and the more specific A7/A8
+// field ACLs still take precedence for submitted_by and state_model.
+// ---------------------------------------------------------------------------------------------------
+
+// Fields on create: any app user can set fields on a new request.
+export const travelRequestFieldsCreate = Acl({
+    $id: Now.ID['travel-request-fields-create'],
+    type: 'record',
+    table: TABLE,
+    field: '*',
+    operation: 'create',
+    roles: [travelerUserRole],
+    description: 'Traveler users can set fields on a new travel request',
+})
+
+// Fields on read: same rule as the record (own for users, everything for coordinators).
+export const travelRequestFieldsReadOwn = Acl({
+    $id: Now.ID['travel-request-fields-read-own'],
+    type: 'record',
+    table: TABLE,
+    field: '*',
+    operation: 'read',
+    roles: [travelerUserRole],
+    script: `answer = current.getValue('submitted_by') == gs.getUserID() || current.getValue('traveler') == gs.getUserID();`,
+    description: 'Traveler users read fields of requests they submitted or travel on',
+})
+
+export const travelRequestFieldsReadAll = Acl({
+    $id: Now.ID['travel-request-fields-read-all'],
+    type: 'record',
+    table: TABLE,
+    field: '*',
+    operation: 'read',
+    roles: [travelerCoordinatorRole],
+    description: 'Tour coordinators read all fields of all travel requests',
+})
+
+// Fields on write: same rule as the record (own Draft/Rejected for users, everything for admins).
+export const travelRequestFieldsWriteOwn = Acl({
+    $id: Now.ID['travel-request-fields-write-own'],
+    type: 'record',
+    table: TABLE,
+    field: '*',
+    operation: 'write',
+    roles: [travelerUserRole],
+    script: `answer = current.getValue('submitted_by') == gs.getUserID() && (current.getValue('state') == 'draft' || current.getValue('state') == 'rejected');`,
+    description: 'Submitters edit fields of their own Draft or Rejected requests',
+})
+
+export const travelRequestFieldsWriteAdmin = Acl({
+    $id: Now.ID['travel-request-fields-write-admin'],
+    type: 'record',
+    table: TABLE,
+    field: '*',
+    operation: 'write',
+    roles: [travelerAdminRole],
+    description: 'App admins edit all fields of any travel request',
+})

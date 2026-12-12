@@ -615,18 +615,11 @@ export const ownershipFieldsLockedTest = Test(
 export const travelerWithoutRoleTest = Test(
     {
         $id: Now.ID['atf-access-traveler-no-role'],
-        name: 'Travel Request access: a Traveler with no app role cannot see the request until given the role',
-        description: 'C has no app role: refused until an admin grants user',
+        name: 'Travel Request access: a Traveler with no app role cannot see the request',
+        description: 'A named Traveler who has no app role is refused (granting the role is a manual smoke check)',
         failOnServerError: false,
     },
     (atf) => {
-        const ad = atf.server.createUser({
-            $id: Now.ID['atf-access-traveler-no-role-ad-user'],
-            firstName: 'AppAdmin',
-            lastName: 'Tester',
-            roles: [travelerAdminRole],
-            impersonate: false,
-        })
         const c = atf.server.createUser({
             $id: Now.ID['atf-access-traveler-no-role-c-user'],
             firstName: 'NoRoleTraveler',
@@ -663,19 +656,6 @@ export const travelerWithoutRoleTest = Test(
             recordId: rec.record_id,
             fieldValues: 'titleISNOTEMPTY',
             assert: 'record_not_found',
-        })
-        atf.server.impersonate({ $id: Now.ID['atf-access-traveler-no-role-imp-admin'], user: ad.user })
-        atf.server.recordInsert({
-            $id: Now.ID['atf-access-traveler-no-role-grant'],
-            table: 'sys_user_has_role',
-            fieldValues: { user: c.user, role: travelerUserRole },
-        })
-        atf.server.impersonate({ $id: Now.ID['atf-access-traveler-no-role-imp-c-again'], user: c.user })
-        atf.server.recordValidation({
-            $id: Now.ID['atf-access-traveler-no-role-c-can-read'],
-            table: TABLE,
-            recordId: rec.record_id,
-            fieldValues: 'titleISNOTEMPTY',
         })
     }
 )

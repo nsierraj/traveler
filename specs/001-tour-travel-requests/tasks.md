@@ -260,6 +260,10 @@ refused with its message. Stale detail values are cleared on a valid save.
   - *Status*: written with server inserts as the impersonated user (no credentials involved). Whether server
     inserts actually trigger data policies is only known after the first owner-approved run; if they don't,
     the REST alternative needs a stored login profile, so stop and ask the owner then.
+  - *Result (first run, 2026-12-11)*: confirmed. Server inserts do NOT trigger data policies. Per the
+    owner (2026-12-12), V2a, V3 and V4a are now also enforced in `validateTravelRequest` (T031), so the
+    tests prove the rules on every path, and no credentials are needed. Data policies stay for forms,
+    REST and imports.
   - Runs after T025 in the same file.
 - [X] T027 [US2] ATF test for clearing (FR-013) in `src/fluent/tests/validation.now.ts`: save Flight with a
   class, switch to Car Rental with a size and save; Flight class is empty. Also cover clearing for
@@ -337,6 +341,9 @@ A Traveler who didn't submit can read but not edit.
   - Data filter: mode `unless`, filter "`submitted_by` is me OR `traveler` is me" (data-model.md Travel
     Request.submitted_by, Travel Request.traveler).
   - Use `Record()` on `sys_security_attribute` and `sys_security_data_filter`, as in `security-guide`.
+  - *Superseded 2026-12-12*: the first ATF run showed users could not find their own requests, and the
+    filter was the suspect. The owner confirmed removing both records; the file was deleted and the build
+    ships delete records for them. Privacy now rests on the record and field ACLs alone (A1–A13).
   - Use the dynamic "Me" condition, not a hard-coded sys_id.
 - [X] T037 [US4] Run `npm run build` (the `package.json` build script) over `src/fluent/` and `src/server/`. It must pass. Commit `keys.ts`.
 

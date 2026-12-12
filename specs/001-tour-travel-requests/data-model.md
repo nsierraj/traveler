@@ -84,11 +84,11 @@ Enforced on the server. "Mechanism" refers to [research.md](research.md).
 | ID | Rule | Mechanism | Error message (FR-014) |
 |---|---|---|---|
 | V1 | `return_date` ≥ `departure_date` | Business rule `validateTravelRequest` (R9) | "Return date must be on or after the departure date." |
-| V2a | If tour-related: `tour_name` and `show_date` are present | Data Policy (R8) | Platform mandatory-field message |
+| V2a | If tour-related: `tour_name` and `show_date` are present | Data Policy (forms, REST, imports) and business rule `validateTravelRequest` (every path) | "Tour name and show date are required for tour-related purposes." |
 | V2b | If tour-related: `departure_date` ≤ `show_date` ≤ `return_date` | Business rule `validateTravelRequest` | "Show date must fall between the departure and return dates." |
-| V3 | `flight_class` is required for `flight`, `rental_car_size` for `car_rental`, `mileage_estimate` for `personal_vehicle` | Data Policy (R8) | Platform mandatory-field message |
+| V3 | `flight_class` is required for `flight`, `rental_car_size` for `car_rental`, `mileage_estimate` for `personal_vehicle` | Data Policy and business rule `validateTravelRequest` | \"Flight class is required for flights.\", \"Rental car size is required for car rentals.\" or \"Mileage estimate is required for personal vehicles.\" |
 | V3b | `mileage_estimate` ≥ 0 | Business rule `validateTravelRequest` (the build doesn't write a column `min`) | "Mileage estimate can't be negative." |
-| V4a | If `international`: `passport_expiration` is present | Data Policy (R8) | Platform mandatory-field message |
+| V4a | If `international`: `passport_expiration` is present | Data Policy and business rule `validateTravelRequest` | "Passport expiration date is required for international trips." |
 | V4b | If `international`: `passport_expiration` ≥ `return_date` | Business rule `validateTravelRequest` | "Passport must be valid through the return date." |
 
 **Clearing** (FR-013, business rule `clearInapplicableFields`, which runs before validation):
@@ -103,7 +103,9 @@ Enforced on the server. "Mechanism" refers to [research.md](research.md).
 
 **Messages (FR-014)**: the platform's standard messages satisfy "names the rule that failed" in
 two cases:
-- Data-policy refusals (V2a, V3, V4a): the mandatory-field message names the missing field.
+- Data-policy refusals on forms, REST and imports: the mandatory-field message names the missing field.
+  The business rule repeats V2a, V3 and V4a with its own messages for every other path, because data
+  policies don't fire for scripted inserts (first ATF run).
 - State Model refusals: the blocked-transition message names the transition.
 
 The three business-rule checks use the custom messages above.

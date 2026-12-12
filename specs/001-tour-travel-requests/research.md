@@ -222,6 +222,12 @@ Sources:
 
 ## R11. Roles, ACLs and row filtering
 
+> **Revised 2026-12-12 after the first ATF run.** Two findings changed this section: (1) field-level `*` ACLs
+> are required (A9 to A13), or fields are uneditable/blank; (2) the security data filter was removed, because
+> it appeared to hide users' own rows (its `javascript:gs.getUserID()` condition likely isn't evaluated
+> dynamically). The paragraphs below describe the original design; where they mention the data filter, it no
+> longer exists. The record and field ACLs are the whole enforcement.
+
 - **Decision**:
   - **Roles**: three, with containment.
     - `x_2344505_traveler.user`

@@ -39,16 +39,26 @@ server, and business rules aren't subject to ACLs.
   [lifecycle.md](lifecycle.md).
 - Field-level ACLs: none in v1. Visibility is the same for every field of a readable record.
 
+## Field-level ACLs (`*`)
+
+The table-level ACLs gate the record. The platform also needs a rule for the individual fields, otherwise
+users get uneditable fields on a new form and coordinators read a record with blank values (found in the
+first ATF run). These mirror A1 to A5 and apply to every field except `submitted_by` and `state_model`,
+whose more specific ACLs (A7, A8) take precedence for writes.
+
+| # | Operation | Role | Condition |
+|---|---|---|---|
+| A9 | create, field `*` | `user` | — |
+| A10 | read, field `*` | `user` | `submitted_by` = me OR `traveler` = me |
+| A11 | read, field `*` | `coordinator` | — |
+| A12 | write, field `*` | `user` | `submitted_by` = me AND `state` IN (draft, rejected) |
+| A13 | write, field `*` | `admin` | — |
+
 ## Row filtering (lists)
 
-| Element | Definition |
-|---|---|
-| Security Attribute | Compound: "has role `x_2344505_traveler.coordinator`" |
-| Security Data Filter | Table `x_2344505_traveler_request`. Mode `unless` (the attribute above). Filter: `submitted_by` = me OR `traveler` = me |
-
-Effect: a user without the coordinator role sees only their own rows in lists and reports, with no
-"rows removed by security constraints" message. ACL A2 still enforces the same rule for direct
-record access.
+There is no data filter. An earlier design added a security data filter; it appeared to hide users' own
+rows and was removed (owner-confirmed 2026-12-12). The record ACLs above are the whole enforcement, and lists
+show only rows the user can read.
 
 ## Web service access
 
@@ -75,6 +85,6 @@ Each test creates and impersonates its own users.
 | A coordinator | Can read every request; can't edit fields directly |
 | An app admin | Can read, edit and delete any request |
 | Anyone other than an admin deletes a request | Refused |
-| A user inserts a request through REST with `submitted_by` set to another user | Saved with `submitted_by` = the caller ("Set defaults on insert", R10) |
+| A user inserts a request with `submitted_by` set to another user | Saved with `submitted_by` = the caller ("Set defaults on insert", R10) |
 | A submitter updates their own Draft, changing `submitted_by` or blanking `state_model` | Those field changes are refused; both values are unchanged (A7, A8) |
 | A names user C (no app role) as Traveler | C can't see the request. After C is given `user`, C can read it |
