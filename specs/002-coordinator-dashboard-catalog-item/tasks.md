@@ -126,7 +126,7 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   two can (V2). If no ATF step fits a `par_dashboard`, write what is possible (the role's access to the table
   data) and record the limit in `decisions.md`.
 - [X] T013 Register the new tests in `src/fluent/tests/suite.now.ts` and run `npm run build`: zero errors.
-- [ ] T014 **CHECKPOINT deploy**: `npm run deploy` to the dev instance (the owner delegated this; log it in
+- [X] T014 **CHECKPOINT deploy**: `npm run deploy` to the dev instance (the owner delegated this; log it in
   `decisions.md`). Then verify read-only with `now-sdk query` and record the results: the dashboard exists with
   a role permission row; the module exists; the record producer, its category, topic and audience criteria
   exist and are active; the two modules and the three new tests are installed. Clears the structural parts of
