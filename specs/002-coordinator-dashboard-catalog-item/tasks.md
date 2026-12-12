@@ -287,7 +287,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
 - [ ] T035 [DEFERRED-TO-OWNER] Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006), including the
   verification-register rows that only a person can clear: V1 (dashboard zero scores and date window), V3 (module
   opens the dashboard), V7 (item found in Employee Center), V10 (per-policy show/hide); and that after a refused order the employee keeps what they typed (spec edge case).
-- [ ] T036 Finish `decisions.md` (every judgment call, every deploy, every unverified item and what depends on
+- [X] T036 Finish `decisions.md` (every judgment call, every deploy, every unverified item and what depends on
   it), commit, push, and open the implementation pull request. Do NOT merge it: it is left for the owner's
   review.
 
