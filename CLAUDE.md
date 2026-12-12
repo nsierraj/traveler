@@ -100,6 +100,33 @@ dependencies may be added.
 - **ATF**: tests reference UI actions by name (`'Submit'`), create and impersonate their own users, and are run
   only after an owner-approved deploy.
 
+## Lessons from the first ATF run (feature 001: 4 of 31 passed, then fixed to 31 of 31)
+
+Platform behavior:
+- **Table-level ACLs aren't enough.** Add field-level `*` ACLs for read, write and create. Without them,
+  fields are uneditable on a new form and a coordinator reads blank values. A field-specific ACL (for
+  example admin-only write on `submitted_by`) takes precedence for that field.
+- **Data policies don't fire on scripted inserts** (forms, REST and imports only). A rule that must hold on
+  every path also goes in a before-save business rule.
+- **A read-only field can't be changed by a secure update**, so ATF can't test "illegal state jump"; that
+  stays a manual check. A secure update may also silently ignore a field instead of refusing the save, so
+  assert the value afterwards.
+- **Business rule errors don't abort the save.** Wrap state checks in try/catch and fail closed (log, refuse).
+- **An app admin can't grant roles**; only the platform `admin` role can.
+- **Don't trust a lone SDK doc example.** The security data filter's `javascript:gs.getUserID()` condition hid
+  users' own rows and was removed. Verify behavior with a test before relying on it.
+
+ATF mechanics:
+- **Click and visibility steps need `Now.ref('sys_ui_action', '<key>')`**, not the button's name.
+- **Dates in `recordValidation` conditions follow the user's display format**; don't compare dates there.
+- Debugging a run: step results are in `sys_atf_test_result_item`; scoped-app logs are in `syslog_app_scope`.
+- ATF is off by default (`sn_atf.runner.enabled`; `sn_atf.schedule.enabled` also for the CI command). Turning
+  them on is an instance-wide change that needs the owner's say-so.
+
+Process (also in constitution v1.2.0, Principle V): after the Foundational phase, do an owner-approved deploy
+and a smoke test before building the user stories. In feature 001 nothing ran until all code was written, so
+every integration problem surfaced at once.
+
 ## Spec Kit workflow
 
 Spec Kit v1.5.0 is installed for the Claude integration. Skills are in `.claude/skills/speckit-*`; templates and

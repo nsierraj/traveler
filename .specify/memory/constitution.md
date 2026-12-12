@@ -60,6 +60,10 @@ a delete record that ships with the app, so it is never a local-only change.
 - Every table the app defines MUST have explicit ACLs for read, write, create and delete,
   backed by roles scoped to this app (`x_2344505_traveler.*`). No feature may depend on
   `admin` or on the absence of an ACL.
+- Every table MUST also have field-level (`*`) ACLs for read, write and create that
+  mirror its table-level ACLs. A field-specific ACL (for example admin-only write on an
+  ownership field) takes precedence for that field. Table-level ACLs alone leave fields
+  uneditable or blank.
 - By default, a requester MUST be able to read and change only their own requests. Wider
   access, such as tour management or travel coordination, MUST come from named roles
   that a spec defines.
@@ -72,12 +76,16 @@ a delete record that ships with the app, so it is never a local-only change.
   Demo records MUST use fictitious people.
 - Access rules MUST be enforced on the server through ACLs and business rules. A client
   script or UI policy alone does not count as enforcement.
+- Any rule a spec says must hold however the data arrives MUST also be enforced in a
+  server-side business rule. Data policies guard forms, REST and imports, but they do not
+  fire on scripted inserts, so they MUST NOT be the only enforcement for such a rule.
 - Credentials and instance URLs MUST NOT be committed. Authentication goes through
   `now-sdk auth` only.
 
 **Rationale**: An artist's itinerary and identity documents are sensitive in terms of
 both safety and privacy. Over-collecting data or applying weak ACLs causes harm that
-cannot be undone.
+cannot be undone. The first ATF run of feature 001 showed that missing field-level ACLs
+break editing and reading, and that data policies miss scripted writes.
 
 ### IV. Tour-Anchored Request Integrity
 
@@ -105,6 +113,11 @@ anchor to, so requiring a tour link there would only force fake data.
   build leaves stale artifacts in place, and deploying would push them.
 - Deploy to an instance only when the project owner explicitly asks for it. Do not
   deploy right after scaffolding or as a side effect of other work.
+- After a feature's Foundational phase and before its user-story phases, the plan MUST
+  include an owner-approved deploy and a smoke test, for example one ATF test per access
+  role, so integration problems surface early instead of after all the code is written.
+- Behavior taken only from an SDK documentation example MUST be verified by a test before
+  it is relied on.
 - Every ACL, every business rule that enforces state or validation, and every
   privacy-sensitive path MUST have Automated Test Framework (ATF) coverage. The tests
   MUST check both that allowed access is permitted and that disallowed access is refused.
@@ -117,7 +130,9 @@ anchor to, so requiring a tour link there would only force fake data.
 
 **Rationale**: The build is the only compile-time check between source and a live
 instance. ATF is the only way to show that the privacy and integrity rules in
-Principles III and IV actually hold.
+Principles III and IV actually hold. In feature 001 nothing ran on an instance until all
+code was written, so missing field ACLs and an unverified row filter surfaced together at
+the end. An early checkpoint finds them while they are cheap to fix.
 
 ### VI. Platform-First Simplicity
 
@@ -174,6 +189,8 @@ any ServiceNow administrator who inherits the app.
    - the personal-data fields collected, with a justification for each (Principle III)
    - which purposes count as tour-related, and how those requests are tied to tour dates
      (Principle IV)
+   - which rules must hold on every path, including scripted inserts, so the plan can
+     enforce them in a business rule (Principle III)
 4. **Merge gate**: a change is ready to merge only when all of these hold:
    - `npm run build` passes.
    - `keys.ts` changes are committed and explained.
@@ -208,4 +225,4 @@ any ServiceNow administrator who inherits the app.
 - **Runtime guidance**: for SDK-specific conventions, `npx @servicenow/sdk explain` is
   authoritative for the installed SDK version.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.2.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-12
