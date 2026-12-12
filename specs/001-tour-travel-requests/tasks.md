@@ -465,8 +465,10 @@ with `submitted_by` and `state_model` populated.
   - *Result (2026-12-12)*: run from the instance UI after three fix rounds. Passing: 4 → 18 → 30 → **31 of 31**.
     Fixes along the way: field-level `*` ACLs, removal of the row filter, required-when rules also enforced in
     the validation rule, real UI action references in click steps, and a corrected skip-state test.
-- [ ] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
+- [X] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
   the PR description.
+  - *Result (2026-12-12)*: run by the owner at the instance; all checks passed, including granting the user role
+    to a named Traveler, a manual illegal state change, and the form's Activity panel (FR-008).
 - [X] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
   `src/` exists.
 
