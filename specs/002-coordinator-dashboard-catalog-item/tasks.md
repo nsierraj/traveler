@@ -52,13 +52,13 @@ catalog item) → US3 (P2, access) → US4 (P3, demo data).
 
 **Purpose**: baseline, decision log, and the instance facts the Foundational phase needs.
 
-- [ ] T001 Confirm the baseline on branch `002-coordinator-dashboard-catalog-item-impl`: `git status` is clean,
+- [X] T001 Confirm the baseline on branch `002-coordinator-dashboard-catalog-item-impl`: `git status` is clean,
   `npm run build` passes, and `@types/servicenow/` exists (run `npm run types` if missing).
 - [X] T002 Create the decision log `specs/002-coordinator-dashboard-catalog-item/decisions.md` with columns
   Date | Decision | Why | How to revisit. Seed it with the delegation note: the owner is away, authorised an
   unattended run (merging PR #10 of the plan, deploys to the dev instance, judgment calls), and the
   implementation PR is left open for review.
-- [ ] T003 Query the instance read-only and record the results in `decisions.md`:
+- [X] T003 Query the instance read-only and record the results in `decisions.md`:
   - `now-sdk query sc_catalog -q 'title=Service Catalog' -f sys_id,title -o json`
   - confirm no category named "Tour Travel" (`sc_category`) and no topic named "Travel" (`topic`) already
     exists
@@ -73,20 +73,20 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
 
 **⚠️ CRITICAL**: no user story work begins until this phase's checkpoint tasks (T014 and T015) are done.
 
-- [ ] T004 [P] Create the audience user criteria in `src/fluent/catalog/traveler-user-criteria.now.ts`: a
+- [X] T004 [P] Create the audience user criteria in `src/fluent/catalog/traveler-user-criteria.now.ts`: a
   `Record()` on `user_criteria` named "Traveler users" with `active: true` set **explicitly** (the Record API
   applies no defaults and an unset flag makes the criteria silently skipped) and `role` set to the existing
   Traveler user role (import it from `src/fluent/roles/roles.now.ts`). Export it. (research.md R6)
-- [ ] T005 [P] Create the catalog placement in `src/fluent/catalog/catalog-taxonomy.now.ts`: a `Record()` on
+- [X] T005 [P] Create the catalog placement in `src/fluent/catalog/catalog-taxonomy.now.ts`: a `Record()` on
   `sc_category` named "Tour Travel" in the "Service Catalog" catalog (use the sys_id recorded in T003), and a
   `Record()` on `topic` named "Travel" (no parent). Export both. If creating either from this scope is refused
   at build or install, fall back to an existing category and topic and log it in `decisions.md`. (R5, V7)
-- [ ] T006 [P] Implement `prepareOrder(current, producer)` in `src/server/catalog/prepare-order.ts`, the
+- [X] T006 [P] Implement `prepareOrder(current, producer)` in `src/server/catalog/prepare-order.ts`, the
   pre-insert script: converts the `estimated_cost` text variable into the currency value for
   `Travel Request.estimated_cost` (data-model.md); it MUST NOT call `update()`, `insert()` or
   `setAbortAction()`, and MUST NOT set `state`, `submitted_by` or `state_model`. How a plain amount is written
   to the currency column is unverified (V6): write it the simplest way and test it (T012). (R7, R8)
-- [ ] T007 [P] Implement `submitCreatedRequest(current)` in `src/server/catalog/submit-created-request.ts`, the
+- [X] T007 [P] Implement `submitCreatedRequest(current)` in `src/server/catalog/submit-created-request.ts`, the
   post-insert script (research.md R8):
   - Do nothing if the record doesn't exist (an aborted insert).
   - Set `Travel Request.state` to `submitted` and update the record as the ordering user; the state model
@@ -94,7 +94,7 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   - If the update fails or throws, delete the just-created Draft with a plain `GlideRecord` delete, add an
     error message, and log the error text only (no personal data).
   - On success add the message "Travel request submitted."
-- [ ] T008 Create the skeleton item in `src/fluent/catalog/request-tour-travel.now.ts`
+- [X] T008 Create the skeleton item in `src/fluent/catalog/request-tour-travel.now.ts`
   (`CatalogItemRecordProducer`, read `catalogitemrecordproducer-api` and `service-catalog-variables-guide`
   first): name "Request Tour Travel", target table `x_2344505_traveler_request`, the Service Catalog and the
   new category (T005), `assignedTopics` the new topic, `availableFor` the user criteria (T004) with no `roles`
@@ -104,16 +104,16 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   `.destination_city`, `.departure_date`, `.return_date`, `.transportation`, `.rental_car_size`,
   `.international`, `.estimated_cost`, `.business_justification`). Use the stored choice values from
   data-model.md. Do NOT map `state`, `submitted_by` or `state_model`. Depends on T004 to T007.
-- [ ] T009 [P] Create the skeleton dashboard in `src/fluent/dashboards/coordinator-dashboard.now.ts`
+- [X] T009 [P] Create the skeleton dashboard in `src/fluent/dashboards/coordinator-dashboard.now.ts`
   (read `dashboard-api` and `dashboard-guide` first): `Dashboard()` named "Tour Travel Coordinator Dashboard",
   one tab "Overview", a `permissions` entry granting read (only) to the coordinator role, and two widgets:
   W2 (single-score, Submitted count, `showZero: true`) and W7 (list-simple, approved departing within 90 days,
   query per contracts/dashboard.md). Author widths in real 48-column units. Export it. (R2 to R4)
-- [ ] T010 Add the "Coordinator Dashboard" module to `src/fluent/navigation/application-menu.now.ts` under the
+- [X] T010 Add the "Coordinator Dashboard" module to `src/fluent/navigation/application-menu.now.ts` under the
   existing Tour Travel menu, visible to the coordinator role only. How a module opens a Platform Analytics
   dashboard is unverified (V3): try the documented route, and log the choice and result in `decisions.md`.
   Depends on T009.
-- [ ] T011 [P] Write the checkpoint ATF tests (references the item by its `Now.ID` key, so it only builds after T008), one set per access role, in
+- [X] T011 [P] Write the checkpoint ATF tests (references the item by its `Now.ID` key, so it only builds after T008), one set per access role, in
   `src/fluent/tests/catalog-item.now.ts` (create it):
   - **Traveler user**: opens the item (`openRecordProducer` / `setVariableValue` / `submitRecordProducer`; try the
     portal-appropriate step family and note which works), orders a valid car-rental request, then a
@@ -121,11 +121,11 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   - **Same user, with a cost**: orders with an estimated cost and the amount is stored (V6).
   - **Rule-breaking order**: Return before Departure creates no request (V4).
   - **User with no app role**: the item is not available and ordering is refused (V8).
-- [ ] T012 [P] Write the checkpoint dashboard test in `src/fluent/tests/dashboard.now.ts` (create it): a
+- [X] T012 [P] Write the checkpoint dashboard test in `src/fluent/tests/dashboard.now.ts` (create it): a
   coordinator, an app admin, a Traveler user and a no-role user each try to open the dashboard; only the first
   two can (V2). If no ATF step fits a `par_dashboard`, write what is possible (the role's access to the table
   data) and record the limit in `decisions.md`.
-- [ ] T013 Register the new tests in `src/fluent/tests/suite.now.ts` and run `npm run build`: zero errors.
+- [X] T013 Register the new tests in `src/fluent/tests/suite.now.ts` and run `npm run build`: zero errors.
 - [ ] T014 **CHECKPOINT deploy**: `npm run deploy` to the dev instance (the owner delegated this; log it in
   `decisions.md`). Then verify read-only with `now-sdk query` and record the results: the dashboard exists with
   a role permission row; the module exists; the record producer, its category, topic and audience criteria

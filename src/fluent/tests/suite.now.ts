@@ -3,14 +3,16 @@ import { transportationFieldsTest, internationalFieldsTest, tourFieldsTest, newR
 import { createdRequestDefaultsTest, submitDraftTest, invalidSubmitRefusedTest, coordinatorApprovesTest, rejectAndResubmitTest, draftCannotBeDecidedTest, selfApprovalRefusedTest, submitSomeoneElsesDraftRefusedTest, createdAsApprovedSavesAsDraftTest, auditHistoryTest } from './lifecycle.now'
 import { validationRulesRefuseTest, validationEdgeCasesAcceptedTest, dataPoliciesRefuseTest, clearingTest } from './validation.now'
 import { crossUserVisibilityTest, travelerReadOnlyTest, submitterEditsDraftTest, submitterBlockedWhenSubmittedTest, submitterBlockedWhenApprovedTest, submitterEditsRejectedTest, noRoleUserTest, coordinatorReadsAllTest, adminFullAccessTest, spoofedSubmitterTest, ownershipFieldsLockedTest, travelerWithoutRoleTest } from './access-control.now'
+import { orderValidCarRentalTest, orderWithCostTest, refusedOrderCreatesNothingTest, roleHolderSeesItemTest, noRoleCannotSeeItemTest } from './catalog-item.now'
+import { dashboardReadableByRoleTest } from './dashboard.now'
 
-// "Traveler Regression": every ATF test for this app, grouped by area. Run it on the instance with
-//   npx @servicenow/sdk cicd testsuite run --test-suite-name "Traveler Regression" -o json
-// (confirm flags with `cicd testsuite --help`). Running needs a deploy, which needs project-owner approval.
+// "Traveler Regression": every ATF test for this app, grouped by area (features 001 and 002). Run it from the
+// instance UI with the Client Test Runner open (needs `sn_atf.runner.enabled`); the CI command additionally needs
+// `sn_atf.schedule.enabled`. Running needs a deploy, which needs project-owner approval.
 export const travelerRegressionSuite = TestSuite({
     $id: Now.ID['traveler-regression-suite'],
     name: 'Traveler Regression',
-    description: 'Access control, lifecycle, validation and form behavior tests for Travel Requests',
+    description: 'Access control, lifecycle, validation, form behavior, catalog item and dashboard tests for Travel Requests',
     tests: [
         transportationFieldsTest,
         internationalFieldsTest,
@@ -43,5 +45,11 @@ export const travelerRegressionSuite = TestSuite({
         spoofedSubmitterTest,
         ownershipFieldsLockedTest,
         travelerWithoutRoleTest,
+        orderValidCarRentalTest,
+        orderWithCostTest,
+        refusedOrderCreatesNothingTest,
+        roleHolderSeesItemTest,
+        noRoleCannotSeeItemTest,
+        dashboardReadableByRoleTest,
     ],
 })
