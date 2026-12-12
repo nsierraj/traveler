@@ -366,7 +366,9 @@ Approved is refused. A non-coordinator can't approve.
   - A coordinator approves → Approved. Click the button.
   - A coordinator rejects, then the submitter edits and resubmits → Rejected → Submitted. Click the
     buttons.
-  - Draft → Approved is refused.
+  - Draft → Approved is not offered: no Approve/Reject button on a Draft, and State is read-only. (A secure
+    update can't change the read-only State field at all, so the state model's refusal of illegal jumps can't be
+    exercised by an ATF update step; it is covered by the manual smoke check.)
   - The submitter approving their own request is refused.
   - Another `user` submitting someone else's draft is refused.
   - A field change on a submitted request appears in the audit history, and a coordinator can see it

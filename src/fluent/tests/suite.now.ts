@@ -1,6 +1,6 @@
 import { TestSuite } from '@servicenow/sdk/core'
 import { transportationFieldsTest, internationalFieldsTest, tourFieldsTest, newRequestDefaultsTest, ownRequestsOnlyListTest } from './form-behavior.now'
-import { createdRequestDefaultsTest, submitDraftTest, invalidSubmitRefusedTest, coordinatorApprovesTest, rejectAndResubmitTest, skippedStepRefusedTest, selfApprovalRefusedTest, submitSomeoneElsesDraftRefusedTest, createdAsApprovedSavesAsDraftTest, auditHistoryTest } from './lifecycle.now'
+import { createdRequestDefaultsTest, submitDraftTest, invalidSubmitRefusedTest, coordinatorApprovesTest, rejectAndResubmitTest, draftCannotBeDecidedTest, selfApprovalRefusedTest, submitSomeoneElsesDraftRefusedTest, createdAsApprovedSavesAsDraftTest, auditHistoryTest } from './lifecycle.now'
 import { validationRulesRefuseTest, validationEdgeCasesAcceptedTest, dataPoliciesRefuseTest, clearingTest } from './validation.now'
 import { crossUserVisibilityTest, travelerReadOnlyTest, submitterEditsDraftTest, submitterBlockedWhenSubmittedTest, submitterBlockedWhenApprovedTest, submitterEditsRejectedTest, noRoleUserTest, coordinatorReadsAllTest, adminFullAccessTest, spoofedSubmitterTest, ownershipFieldsLockedTest, travelerWithoutRoleTest } from './access-control.now'
 
@@ -22,7 +22,7 @@ export const travelerRegressionSuite = TestSuite({
         invalidSubmitRefusedTest,
         coordinatorApprovesTest,
         rejectAndResubmitTest,
-        skippedStepRefusedTest,
+        draftCannotBeDecidedTest,
         selfApprovalRefusedTest,
         submitSomeoneElsesDraftRefusedTest,
         createdAsApprovedSavesAsDraftTest,

@@ -317,11 +317,11 @@ export const rejectAndResubmitTest = Test(
     }
 )
 
-export const skippedStepRefusedTest = Test(
+export const draftCannotBeDecidedTest = Test(
     {
         $id: Now.ID['atf-lifecycle-skip-refused'],
         name: 'Travel Request lifecycle: Draft cannot jump to Approved or Rejected',
-        description: 'Even an app admin cannot skip Submitted; no transition exists',
+        description: 'On a Draft request even an app admin has no Approve or Reject button, and State is read-only',
         failOnServerError: false,
     },
     (atf) => {
@@ -332,7 +332,7 @@ export const skippedStepRefusedTest = Test(
             roles: [travelerAdminRole],
             impersonate: false,
         })
-        const a = atf.server.createUser({
+        atf.server.createUser({
             $id: Now.ID['atf-lifecycle-skip-refused-a-user'],
             firstName: 'Submitter',
             lastName: 'Tester',
@@ -342,7 +342,6 @@ export const skippedStepRefusedTest = Test(
             $id: Now.ID['atf-lifecycle-skip-refused-insert'],
             table: TABLE,
             fieldValues: {
-                traveler: a.user,
                 title: 'ATF lifecycle request',
                 artist: 'ATF Act',
                 purpose: 'promo',
@@ -355,25 +354,23 @@ export const skippedStepRefusedTest = Test(
             },
         })
         atf.server.impersonate({ $id: Now.ID['atf-lifecycle-skip-refused-imp-admin'], user: ad.user })
-        atf.server.recordUpdate({
-            $id: Now.ID['atf-lifecycle-skip-refused-draft-to-approved'],
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-lifecycle-skip-refused-open'],
             table: TABLE,
             recordId: rec.record_id,
-            fieldValues: { state: 'approved' },
-            assert: 'record_not_updated',
         })
-        atf.server.recordUpdate({
-            $id: Now.ID['atf-lifecycle-skip-refused-draft-to-rejected'],
+        atf.form.uiActionVisibility({
+            $id: Now.ID['atf-lifecycle-skip-refused-buttons'],
             table: TABLE,
-            recordId: rec.record_id,
-            fieldValues: { state: 'rejected' },
-            assert: 'record_not_updated',
+            notVisible: [
+                Now.ref('sys_ui_action', 'travel-request-approve-action'),
+                Now.ref('sys_ui_action', 'travel-request-reject-action'),
+            ],
         })
-        atf.server.recordValidation({
-            $id: Now.ID['atf-lifecycle-skip-refused-still-draft'],
+        atf.form.fieldStateValidation({
+            $id: Now.ID['atf-lifecycle-skip-refused-readonly'],
             table: TABLE,
-            recordId: rec.record_id,
-            fieldValues: 'state=draft',
+            readOnly: ['state'],
         })
     }
 )

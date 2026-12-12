@@ -31,8 +31,6 @@ export function enforceTransition(
         // aren't typed. It's cast through `any` here; the runtime API is documented in `explain state-model-guide`.
         const model = new (global as any).STTRMModel(modelGr)
         const result = model.evaluateTransition(previousState, current)
-        // TEMPORARY DIAGNOSTIC (remove once the state-model enforcement is confirmed): states only, no personal data.
-        gs.info(`Travel Request state check: ${previousState} -> ${currentState}, available=${result.transition_available}`)
         if (!result.transition_available) {
             blockTransition(
                 current,
