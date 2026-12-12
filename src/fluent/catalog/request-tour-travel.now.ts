@@ -7,13 +7,10 @@ import {
     CheckboxVariable,
     ReferenceVariable,
 } from '@servicenow/sdk/core'
-import { tourTravelCategory, travelTopic } from './catalog-taxonomy.now'
+import { SERVICE_CATALOG, tourTravelCategory, travelTopic } from './catalog-taxonomy.now'
 import { travelerUsersCriteria } from './traveler-user-criteria.now'
 import { prepareOrder } from '../../server/catalog/prepare-order'
 import { submitCreatedRequest } from '../../server/catalog/submit-created-request'
-
-// The out-of-box Service Catalog (sys_id from `now-sdk query sc_catalog`; see decisions.md).
-const SERVICE_CATALOG = 'e0d08b13c3330100c8b837659bba8fb4'
 
 // "Request Tour Travel": an Employee Center record producer that creates a Travel Request (spec User Story 2).
 // One variable per form field, mapped to the table field (data-model.md "Catalog variables"). It does NOT map

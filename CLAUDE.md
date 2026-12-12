@@ -127,6 +127,27 @@ Process (also in constitution v1.2.0, Principle V): after the Foundational phase
 and a smoke test before building the user stories. In feature 001 nothing ran until all code was written, so
 every integration problem surfaced at once.
 
+## Dashboard and catalog notes (feature 002)
+
+- **Record producer scripts** (`script`, `postInsertScript`) are typed with the SDK's own minimal `GlideRecord`
+  (no `setValue`/`update`), not `@servicenow/glide`'s. Accept `{ isValidRecord(): boolean }` and cast once to the
+  Glide type inside (see `src/server/catalog/`). Pre-insert scripts must not call `update()`, `insert()` or
+  `setAbortAction()`.
+- **Catalog UI policies** must reference variables as `item.variables.name` directly. A local alias
+  (`const v = item.variables`) makes the SDK report duplicate `variableName`.
+- **`topic` records need a `taxonomy`**; `user_criteria.role` needs `Now.ref('sys_user_role', { name })`, not a
+  `Role` object; set `active: true` on user criteria explicitly (Record applies no defaults).
+- **Dashboards**: `single-score` needs `showZero: true` or an empty count reads "No score"; list `columns` is one
+  comma-separated string; always `ORDERBY<field>`. A role permission takes `Now.ref('sys_user_role', { name })`.
+- **Menu link to a Platform Analytics dashboard**: a DIRECT module with
+  `/now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/<dashboard sys_id>`. The platform's own
+  modules use exactly this; the sys_id comes from `keys.ts` and can't be interpolated.
+- **Catalog ATF steps** take variables as `IO:<variable sys_id>=<value>^...^EQ`. The variable sys_ids are in
+  `keys.ts` (stable). Read them from there, not from `dist/`: a failed build clears `dist/`.
+- **Shell**: in zsh a command stored in a variable (`Q="npx ..."; $Q ...`) is not word-split. Use a function.
+- **Unattended runs**: judgment calls go in the feature's `decisions.md`; browser-runner ATF runs and manual smoke
+  checks are left for the owner; the implementation PR is not merged.
+
 ## Spec Kit workflow
 
 Spec Kit v1.5.0 is installed for the Claude integration. Skills are in `.claude/skills/speckit-*`; templates and

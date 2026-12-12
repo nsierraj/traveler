@@ -8,8 +8,11 @@ It's a ServiceNow scoped application (`x_2344505_traveler`), built in source wit
 [ServiceNow SDK](https://docs.servicenow.com/csh?topicname=servicenow-sdk-landing.html) and its
 TypeScript-based Fluent language.
 
-> **Status:** feature 001 (tour travel requests) is implemented and builds cleanly. It hasn't been deployed or
-> tested on an instance yet: the ATF suite "Traveler Regression" is written but unrun.
+> **Status:**
+> - **Feature 001** (tour travel requests): complete, deployed to the dev instance, ATF suite passing 31 of 31.
+> - **Feature 002** (coordinator dashboard and Employee Center item): implemented, built and deployed to the dev
+>   instance, but its tests have **not been run** and several behaviors are unproved. See
+>   `specs/002-coordinator-dashboard-catalog-item/decisions.md` and the verification register in its `research.md`.
 
 ## What it does
 
@@ -29,10 +32,16 @@ TypeScript-based Fluent language.
   - Coordinators see all requests.
   - App admins manage everything.
   - Everything runs on app-scoped roles; nothing depends on the platform administrator role.
-- **Demo data:** seven sample requests for fictional acts, with matching demo users.
+- **Demo data:** twelve sample requests for fictional acts, with matching demo users, across every state.
+- **Coordinator dashboard (feature 002):** a Platform Analytics dashboard for coordinators and admins with counts by
+  state, the requests awaiting a decision, trips departing in the next 90 days and open international trips. It is
+  read-only and opens from the Tour Travel menu.
+- **Employee Center item (feature 002):** "Request Tour Travel" lets employees with the Traveler user role order a
+  request from the catalog; it ends up Submitted. It follows every rule the request form follows.
 
-The full requirements are in [`PRD.md`](PRD.md). The detailed specification is in
-[`specs/001-tour-travel-requests/spec.md`](specs/001-tour-travel-requests/spec.md).
+The full requirements are in [`PRD.md`](PRD.md). The detailed specifications are in
+[`specs/001-tour-travel-requests/spec.md`](specs/001-tour-travel-requests/spec.md) and
+[`specs/002-coordinator-dashboard-catalog-item/spec.md`](specs/002-coordinator-dashboard-catalog-item/spec.md).
 
 ## Prerequisites
 

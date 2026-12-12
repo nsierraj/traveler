@@ -1613,6 +1613,26 @@ declare global {
                         table: 'sys_user_has_role'
                         id: '87e46c41c86f49098c8b76f4013fe84d'
                     }
+                    'demo-state-request-atlanta': {
+                        table: 'x_2344505_traveler_request'
+                        id: 'dd433c3e41d543599eeca0992dd0f3ad'
+                    }
+                    'demo-state-request-boston': {
+                        table: 'x_2344505_traveler_request'
+                        id: '76e063f47fd04937948681ab43385531'
+                    }
+                    'demo-state-request-denver': {
+                        table: 'x_2344505_traveler_request'
+                        id: '1924cdaa2071438c931d50093e09f5a2'
+                    }
+                    'demo-state-request-miami': {
+                        table: 'x_2344505_traveler_request'
+                        id: '7fe6c3ff374f432ab2470bbf2b3d4880'
+                    }
+                    'demo-state-request-portland': {
+                        table: 'x_2344505_traveler_request'
+                        id: 'a0c8833f19ef414ab723b4e9e333f4e6'
+                    }
                     'demo-user-major-outage': {
                         table: 'sys_user'
                         id: '30b8d8e2fc56483b925cf5d6210c263c'

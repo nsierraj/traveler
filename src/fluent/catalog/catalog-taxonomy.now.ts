@@ -4,7 +4,7 @@ import { Record } from '@servicenow/sdk/core'
 // are all IT-oriented, so this feature adds its own (research.md R5).
 // The Service Catalog's sys_id is an out-of-box value returned by `now-sdk query sc_catalog`
 // (recorded in specs/002-coordinator-dashboard-catalog-item/decisions.md).
-const SERVICE_CATALOG = 'e0d08b13c3330100c8b837659bba8fb4'
+export const SERVICE_CATALOG = 'e0d08b13c3330100c8b837659bba8fb4'
 // The one Employee Center taxonomy on the instance, "Employee" (also from `now-sdk query taxonomy`); the existing
 // topics all belong to it.
 const EMPLOYEE_TAXONOMY = '1f5d5a40c3203010069aec4b7d40dd93'

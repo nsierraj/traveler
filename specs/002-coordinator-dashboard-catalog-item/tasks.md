@@ -253,7 +253,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
 
 ### Implementation for User Story 4
 
-- [ ] T027 [US4] Create `src/fluent/demo/demo-requests-states.now.ts`: five `Record()` requests on
+- [X] T027 [US4] Create `src/fluent/demo/demo-requests-states.now.ts`: five `Record()` requests on
   `x_2344505_traveler_request` with `installMethod: 'demo'`, from data-model.md "Demo data" (two Submitted, two
   Approved, one Rejected), using the existing demo users from `src/fluent/demo/demo-users.now.ts` as Traveler and
   submitter. Each sets `submitted_by`, `state_model` (`Now.ref('sttrm_model', 'travel-request-lifecycle')`) and
@@ -261,7 +261,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
   tour-related purposes; no value the clearing rule would blank). Dates are fixed and illustrative.
   Citations: `Travel Request.state`, `.title`, `.artist`, `.traveler`, `.submitted_by`, `.purpose`,
   `.departure_date`, `.return_date`, `.transportation` (data-model.md).
-- [ ] T028 [US4] Run `npm run build`: zero errors. Commit `keys.ts`.
+- [X] T028 [US4] Run `npm run build`: zero errors. Commit `keys.ts`.
 
 **Checkpoint**: after the next deploy, T016's data checks pass (SC-006).
 
@@ -269,13 +269,13 @@ request, the awaiting list isn't empty and the 90-day list has entries.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T029 Make sure every new test is registered in `src/fluent/tests/suite.now.ts` (it already imports feature
+- [X] T029 Make sure every new test is registered in `src/fluent/tests/suite.now.ts` (it already imports feature
   001's), then `npm run build`.
-- [ ] T030 [P] Audit `src/server/` and `src/fluent/`: no log calls with personal data; no hard-coded sys_ids
+- [X] T030 [P] Audit `src/server/` and `src/fluent/`: no log calls with personal data; no hard-coded sys_ids
   except the queried Service Catalog ID (documented in `decisions.md`); no suppression directives; dependency
   versions unchanged; no feature 001 file changed beyond `application-menu.now.ts` and `suite.now.ts`. Fix
   anything found (Principles II, III, V).
-- [ ] T031 [P] Update `README.md` (what the app now includes) and `CLAUDE.md` (any new SDK or catalog/dashboard
+- [X] T031 [P] Update `README.md` (what the app now includes) and `CLAUDE.md` (any new SDK or catalog/dashboard
   gotchas found while building: record them as they're learned, not from memory of the docs).
 - [ ] T032 Final `npm run build` (zero errors) and commit `src/fluent/generated/keys.ts`.
 - [ ] T033 **Final deploy** to the dev instance (delegated; log in `decisions.md`), then verify read-only with
