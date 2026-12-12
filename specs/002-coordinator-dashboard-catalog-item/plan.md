@@ -59,7 +59,7 @@ list queries on every open.
 - Public repository: no instance URLs or credentials.
 
 **Scale/Scope**: about 10 to 100 users. Size: 1 dashboard (7 widgets), 1 module, 1 record producer with 18
-variables and 5 UI policies, 1 user criteria, 1 category, 1 topic, 5 demo requests, about 14 ATF tests.
+variables and 5 UI policies, 1 user criteria, 1 category, 1 topic, 5 demo requests, about 20 ATF tests.
 
 ## Constitution Check
 

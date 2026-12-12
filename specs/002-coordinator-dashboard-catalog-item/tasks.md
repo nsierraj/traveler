@@ -54,7 +54,7 @@ catalog item) → US3 (P2, access) → US4 (P3, demo data).
 
 - [ ] T001 Confirm the baseline on branch `002-coordinator-dashboard-catalog-item-impl`: `git status` is clean,
   `npm run build` passes, and `@types/servicenow/` exists (run `npm run types` if missing).
-- [ ] T002 Create the decision log `specs/002-coordinator-dashboard-catalog-item/decisions.md` with columns
+- [X] T002 Create the decision log `specs/002-coordinator-dashboard-catalog-item/decisions.md` with columns
   Date | Decision | Why | How to revisit. Seed it with the delegation note: the owner is away, authorised an
   unattended run (merging PR #10 of the plan, deploys to the dev instance, judgment calls), and the
   implementation PR is left open for review.
@@ -113,7 +113,7 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   existing Tour Travel menu, visible to the coordinator role only. How a module opens a Platform Analytics
   dashboard is unverified (V3): try the documented route, and log the choice and result in `decisions.md`.
   Depends on T009.
-- [ ] T011 [P] Write the checkpoint ATF tests, one set per access role, in
+- [ ] T011 [P] Write the checkpoint ATF tests (references the item by its `Now.ID` key, so it only builds after T008), one set per access role, in
   `src/fluent/tests/catalog-item.now.ts` (create it):
   - **Traveler user**: opens the item (`openRecordProducer` / `setVariableValue` / `submitRecordProducer`; try the
     portal-appropriate step family and note which works), orders a valid car-rental request, then a
@@ -156,6 +156,7 @@ counts and lists match the Travel Requests list, and a listed request opens.
     record, and the awaiting-decision query and the 90-day-window query each return at least one record
     (the data behind SC-006, W6 and W7).
   - A coordinator opens a Submitted request from the list's data (`openExistingRecord`).
+  - **Depends on T027** (the demo data) to pass when run; write it now, run it after Phase 6 is deployed.
 
 ### Implementation for User Story 1
 
@@ -285,7 +286,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
   follow-up branch.
 - [ ] T035 [DEFERRED-TO-OWNER] Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006), including the
   verification-register rows that only a person can clear: V1 (dashboard zero scores and date window), V3 (module
-  opens the dashboard), V7 (item found in Employee Center), V10 (per-policy show/hide).
+  opens the dashboard), V7 (item found in Employee Center), V10 (per-policy show/hide); and that after a refused order the employee keeps what they typed (spec edge case).
 - [ ] T036 Finish `decisions.md` (every judgment call, every deploy, every unverified item and what depends on
   it), commit, push, and open the implementation pull request. Do NOT merge it: it is left for the owner's
   review.
