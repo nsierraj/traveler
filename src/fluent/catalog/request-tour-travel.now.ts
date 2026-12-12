@@ -18,7 +18,7 @@ const SERVICE_CATALOG = 'e0d08b13c3330100c8b837659bba8fb4'
 // "Request Tour Travel": an Employee Center record producer that creates a Travel Request (spec User Story 2).
 // One variable per form field, mapped to the table field (data-model.md "Catalog variables"). It does NOT map
 // state, submitted_by or state_model: the table's insert rules set them, so a forged value can't reach the record.
-// The remaining variables and the five catalog UI policies are added after the early checkpoint (tasks T020, T021).
+// All 18 variables are here; the five catalog UI policies are in request-tour-travel-ui-policies.now.ts.
 export const requestTourTravel = CatalogItemRecordProducer({
     $id: Now.ID['request-tour-travel'],
     name: 'Request Tour Travel',
@@ -127,6 +127,47 @@ export const requestTourTravel = CatalogItemRecordProducer({
             mapToField: true,
             field: 'business_justification',
             order: 1100,
+        }),
+        tour_name: SingleLineTextVariable({
+            question: 'Tour name',
+            mapToField: true,
+            field: 'tour_name',
+            order: 450,
+        }),
+        show_date: DateVariable({
+            question: 'Show date',
+            mapToField: true,
+            field: 'show_date',
+            order: 460,
+        }),
+        flight_class: SelectBoxVariable({
+            question: 'Flight class',
+            mapToField: true,
+            field: 'flight_class',
+            choices: {
+                economy: { label: 'Economy', sequence: 100 },
+                premium_economy: { label: 'Premium Economy', sequence: 200 },
+                business: { label: 'Business', sequence: 300 },
+            },
+            order: 850,
+        }),
+        mileage_estimate: SingleLineTextVariable({
+            question: 'Mileage estimate',
+            mapToField: true,
+            field: 'mileage_estimate',
+            order: 950,
+        }),
+        passport_expiration: DateVariable({
+            question: 'Passport expiration date',
+            mapToField: true,
+            field: 'passport_expiration',
+            order: 1010,
+        }),
+        visa_required: CheckboxVariable({
+            question: 'Visa required',
+            mapToField: true,
+            field: 'visa_required',
+            order: 1020,
         }),
         // Plain amount; converted into the currency column by prepareOrder (verification register V6).
         estimated_cost: SingleLineTextVariable({

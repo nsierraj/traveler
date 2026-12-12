@@ -183,7 +183,7 @@ request with the right values exists and is visible to the user.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T019 [US2] ATF tests in `src/fluent/tests/catalog-item.now.ts` (contracts/catalog-item.md "Required
+- [X] T019 [US2] ATF tests in `src/fluent/tests/catalog-item.now.ts` (contracts/catalog-item.md "Required
   tests"), each fully spelled out (no helpers):
   - orders for each transportation type (flight with class, car rental with size, personal vehicle with
     mileage), each asserting `state=submitted`, `submitted_by` = the user, values as entered
@@ -193,23 +193,23 @@ request with the right values exists and is visible to the user.
     name; international with no passport date; negative mileage; passport expiring before return; show date
     outside the trip
   - an order with a stale value for a field that doesn't apply is stored blank
-  - an order supplying a forged State or Submitted by: ignored (State ends `submitted` via the lifecycle;
-    submitter is the orderer)
+  - ~~an order supplying a forged State or Submitted by~~: not testable through the catalog, because the item never maps
+    those fields (by design); the insert rules that ignore forged values are covered by feature 001's tests
   Runs after T011 in the same file.
 
 ### Implementation for User Story 2
 
-- [ ] T020 [US2] Add the remaining variables to `src/fluent/catalog/request-tour-travel.now.ts`, each mapped to
+- [X] T020 [US2] Add the remaining variables to `src/fluent/catalog/request-tour-travel.now.ts`, each mapped to
   its field and using the stored choice values: `flight_class` (`Travel Request.flight_class`), `mileage_estimate`
   (`Travel Request.mileage_estimate`, whole number), `tour_name` (`Travel Request.tour_name`), `show_date`
   (`Travel Request.show_date`), `passport_expiration` (`Travel Request.passport_expiration`) and `visa_required`
   (`Travel Request.visa_required`). Depends on T008.
-- [ ] T021 [P] [US2] Create the five catalog UI policies C1 to C5 in
+- [X] T021 [P] [US2] Create the five catalog UI policies C1 to C5 in
   `src/fluent/catalog/request-tour-travel-ui-policies.now.ts` (read `cataloguipolicy-api`): each controls only
   its own variables, reverses when its condition is false (`reverseIfFalse`), applies on the catalog item view,
   and is exactly as in data-model.md "Catalog UI policies". Reference the item by its exported variable.
   Depends on T020.
-- [ ] T022 [US2] Run `npm run build` over `src/fluent/` and `src/server/`: zero errors. Commit `keys.ts`.
+- [X] T022 [US2] Run `npm run build` over `src/fluent/` and `src/server/`: zero errors. Commit `keys.ts`.
 
 **Checkpoint**: after the next deploy, T019 passes (SC-003). The show/hide behavior (V10) is a manual check.
 
@@ -225,20 +225,20 @@ points and confirm each sees only what they should.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T023 [P] [US3] ATF tests in `src/fluent/tests/catalog-item.now.ts` (after T019): a second Traveler user
+- [X] T023 [P] [US3] ATF tests in `src/fluent/tests/catalog-item.now.ts` (after T019): a second Traveler user
   cannot see a request created from the item, while the named Traveler can read it but not edit it; a coordinator
   approves a request created from the item and the submitter cannot approve their own; a user with no app role
   is refused (reinforcing T011).
-- [ ] T024 [P] [US3] Extend `src/fluent/tests/dashboard.now.ts` (after T012): the four-role visibility test covers
+- [X] T024 [P] [US3] Extend `src/fluent/tests/dashboard.now.ts` (after T012): the four-role visibility test covers
   all of coordinator, app admin, Traveler user (denied) and no-role user (denied).
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Review (no new code expected) that `src/fluent/dashboards/coordinator-dashboard.now.ts` grants
+- [X] T025 [US3] Review (no new code expected) that `src/fluent/dashboards/coordinator-dashboard.now.ts` grants
   read only to the coordinator role with no write or share, and that
   `src/fluent/catalog/request-tour-travel.now.ts` uses `availableFor` only (no `roles`). Fix anything found, and
   note the review in `decisions.md`.
-- [ ] T026 [US3] Run `npm run build`: zero errors.
+- [X] T026 [US3] Run `npm run build`: zero errors.
 
 **Checkpoint**: after the next deploy, T023 and T024 pass (SC-004).
 
