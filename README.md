@@ -8,7 +8,8 @@ It's a ServiceNow scoped application (`x_2344505_traveler`), built in source wit
 [ServiceNow SDK](https://docs.servicenow.com/csh?topicname=servicenow-sdk-landing.html) and its
 TypeScript-based Fluent language.
 
-> **Status:** requirements and specification stage. No application code has been written yet.
+> **Status:** feature 001 (tour travel requests) is implemented and builds cleanly. It hasn't been deployed or
+> tested on an instance yet: the ATF suite "Traveler Regression" is written but unrun.
 
 ## What it does
 
@@ -85,7 +86,7 @@ commands in Claude Code:
 | [`PRD.md`](PRD.md) | Product requirements |
 | `specs/NNN-feature-name/` | Spec, plan and tasks for each feature |
 | [`CLAUDE.md`](CLAUDE.md) | Guidance for Claude Code working in this repo |
-| `src/fluent/`, `src/server/` | Application source: Fluent metadata and server modules (not created yet) |
+| `src/fluent/`, `src/server/` | Application source: Fluent metadata (`.now.ts`) and TypeScript server modules |
 
 ## Contributing
 

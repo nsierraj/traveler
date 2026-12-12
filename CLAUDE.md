@@ -6,8 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Traveler** is a ServiceNow scoped application (`x_2344505_traveler`, see `now.config.json`) built with the
 ServiceNow SDK / Fluent. Artists and crew at Glide Records Music, an independent record label, use it to submit
-travel requests for tour dates. The project is at the scaffold stage: there is no `src/` yet. Features are
-developed through Spec Kit (see below).
+travel requests for tour dates. Feature 001 (`specs/001-tour-travel-requests/`) is implemented and builds, but
+hasn't been deployed or tested on an instance. Features are developed through Spec Kit (see below).
 
 **Read `.specify/memory/constitution.md` before making changes.** It is the binding rule set for this repo. It
 covers Fluent conventions, record identity and deletion, privacy and ACLs, tour-anchored request rules, the build
@@ -47,7 +47,7 @@ Start with `developing-apps-guide`, `module-guide`, `now-id-guide` and `keys-fil
 `explain fluent-language --list` to see the cross-cutting constructs (`Now.include`, `Now.ref`, `Now.del`,
 `$override`, data helpers).
 
-## Architecture (Fluent app layout, once scaffolded)
+## Architecture (Fluent app layout)
 
 - `src/fluent/**/*.now.ts`: declarative metadata such as `Table`, `Acl`, `Role`, `BusinessRule` and `Record`,
   imported from `@servicenow/sdk/core`. Group files by artifact type in kebab-case folders. `Now.*` and the
@@ -75,6 +75,30 @@ Start with `developing-apps-guide`, `module-guide`, `now-id-guide` and `keys-fil
 
 Don't change the pinned versions of `@servicenow/sdk` or `@servicenow/glide` unless the user asks. New
 dependencies may be added.
+
+## Fluent/SDK gotchas learned the hard way
+
+- **`tsconfigPath` in `now.config.json`** points the build at `src/server/tsconfig.json`. Without it the build
+  can't see `@types/servicenow/` and imports such as `@servicenow/glide/global` fail to resolve.
+- **`@types/servicenow/` is gitignored and instance-generated.** Run `npm run types` after cloning or after
+  referencing a new Script Include; it needs `now-sdk auth` credentials.
+- **`.now.ts` files can't contain helper functions, shorthand properties (`{ traveler }`) or dynamic
+  `Now.ID[...]` keys** (template strings resolve to `Symbol(Now.UNRESOLVED)`). Spell values out in full.
+  The ATF test files are long for that reason.
+- **Apostrophes in generated string literals** (e.g. "user's") must be escaped, or the build fails with
+  confusing `ShorthandPropertyAssignment` errors.
+- **`keys.ts` accumulates**: renaming a `Now.ID` key leaves the old entry marked `deleted: true`. If it was
+  never installed anywhere, remove that entry by hand in the same change, or a delete record ships. Entries in
+  the composite list are build-managed; leave them.
+- **The build drops column-level `min`**, so numeric bounds are enforced in the validation business rule.
+- **State model**: transitions are enforced by a before-update rule that calls `global.STTRMModel`, whose
+  generated types are an empty class, hence the documented `as any` cast in
+  `src/server/state-model/enforce-transition.ts`. The state model only governs *updates*; creation is forced to
+  Draft by the insert rule.
+- **Business rules don't run when package/demo records install**, so demo records set `submitted_by` and
+  `state_model` themselves.
+- **ATF**: tests reference UI actions by name (`'Submit'`), create and impersonate their own users, and are run
+  only after an owner-approved deploy.
 
 ## Spec Kit workflow
 

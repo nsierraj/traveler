@@ -18,7 +18,7 @@ standalone table, `x_2344505_traveler_request`. It relies on platform features w
 | Conditional mandatory fields | **Data Policies** |
 | Show/hide on the form | **UI Policies** |
 | Cross-field date checks and clearing non-applicable values | Two `before` **Business Rules**, with logic in TypeScript modules |
-| Access | Three app roles, explicit **ACLs** and a **Security Data Filter** for row-level privacy |
+| Access | Three app roles, explicit record and field **ACLs** (no data filter; see research R11) |
 | Actions | **UI Actions** for Submit, Approve and Reject |
 | Layout and navigation | A four-section **Form** and an **Application Menu** |
 | Demo data | Seven requests and three made-up users |
@@ -63,7 +63,7 @@ performance targets beyond SC-001 and SC-004, which measure task time, not laten
 **Scale/Scope**:
 - Users: an independent label with roughly 10–100 users.
 - Volume: up to a few thousand requests a year.
-- Size: 1 table, 3 roles, 8 ACLs (6 record, 2 field), 1 data filter, 5 UI policies, 5 data
+- Size: 1 table, 3 roles, 13 ACLs (6 record, 2 specific field, 5 wildcard field), 5 UI policies, 5 data
   policies, 5 business rules, 1 state model, 3 UI actions, 1 menu, about 30 ATF tests.
 
 ## Constitution Check
@@ -96,7 +96,7 @@ specs/001-tour-travel-requests/
 ├── data-model.md        # Phase 1: table, choices, validation, state transitions
 ├── quickstart.md        # Phase 1: build/deploy/test and smoke checks
 ├── contracts/
-│   ├── access-control.md   # Roles, ACL matrix, data filter
+│   ├── access-control.md   # Roles, ACL matrix
 │   ├── lifecycle.md        # UI actions, state model, refused changes
 │   └── form-behavior.md    # Form layout, UI and data policies, navigation
 ├── checklists/
@@ -121,9 +121,7 @@ src/
 │   ├── roles/
 │   │   └── roles.now.ts                 # user, coordinator, admin
 │   ├── acls/
-│   │   └── travel-request-acls.now.ts   # A1–A8
-│   ├── security/
-│   │   └── travel-request-data-filter.now.ts  # Security attribute + data filter
+│   │   └── travel-request-acls.now.ts   # A1–A13
 │   ├── forms/
 │   │   └── travel-request-form.now.ts   # 4 sections, default view
 │   ├── ui-policies/
