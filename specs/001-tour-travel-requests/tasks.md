@@ -451,7 +451,7 @@ with `submitted_by` and `state_model` populated.
 
   Fix anything found (constitution Principles II, III and V).
 - [X] T048 Run `npm run build` (the `package.json` build script; zero errors) and commit `src/fluent/generated/keys.ts`.
-- [ ] T049 **With explicit project-owner approval only**:
+- [X] T049 **With explicit project-owner approval only**:
   - Run `npm run deploy`.
   - Run `npx @servicenow/sdk cicd testsuite --help`, then run the suite:
     `npx @servicenow/sdk cicd testsuite run --test-suite-name "Traveler Regression" -o json`.
@@ -462,6 +462,9 @@ with `submitted_by` and `state_model` populated.
     the instance has ATF off (`sn_atf.schedule.enabled` and `sn_atf.runner.enabled` are `false`), so the CI
     run is refused. The owner chose not to have those instance settings changed. They will run the suite from
     the instance UI with the Client Test Runner open and share results, then tick this task.
+  - *Result (2026-12-12)*: run from the instance UI after three fix rounds. Passing: 4 → 18 → 30 → **31 of 31**.
+    Fixes along the way: field-level `*` ACLs, removal of the row filter, required-when rules also enforced in
+    the validation rule, real UI action references in click steps, and a corrected skip-state test.
 - [ ] T050 Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006) and record the results in
   the PR description.
 - [X] T051 [P] Update the README status line in `README.md` and the scaffold note in `CLAUDE.md` now that
