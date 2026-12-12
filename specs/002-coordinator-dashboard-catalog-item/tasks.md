@@ -277,8 +277,8 @@ request, the awaiting list isn't empty and the 90-day list has entries.
   anything found (Principles II, III, V).
 - [X] T031 [P] Update `README.md` (what the app now includes) and `CLAUDE.md` (any new SDK or catalog/dashboard
   gotchas found while building: record them as they're learned, not from memory of the docs).
-- [ ] T032 Final `npm run build` (zero errors) and commit `src/fluent/generated/keys.ts`.
-- [ ] T033 **Final deploy** to the dev instance (delegated; log in `decisions.md`), then verify read-only with
+- [X] T032 Final `npm run build` (zero errors) and commit `src/fluent/generated/keys.ts`.
+- [X] T033 **Final deploy** to the dev instance (delegated; log in `decisions.md`), then verify read-only with
   `now-sdk query`: demo requests exist in all four states, the item has all 18 variables and 5 policies, the
   dashboard has 7 widgets, and the new tests and suite membership are installed.
 - [ ] T034 [DEFERRED-TO-OWNER] Run the whole "Traveler Regression" suite from the instance UI with the Client Test
