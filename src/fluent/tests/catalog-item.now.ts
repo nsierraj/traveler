@@ -310,9 +310,10 @@ export const orderForSomeoneElseTest = Test(
 export const orderStaleValueTest = Test(
     {
         $id: Now.ID['atf-catalog-order-stale'],
-        name: 'Request Tour Travel: a value for a field that does not apply is stored blank',
-        description: 'A flight class on a car-rental order is cleared on save',
+        name: 'Request Tour Travel: a value for a field that does not apply is stored blank (INACTIVE)',
+        description: 'Inactive: the catalog form hides Flight class once Car Rental is chosen, so the step that sets it would fail in the browser. The clearing rule is a table rule that feature 001 tests; kept (not deleted) because it was already installed',
         failOnServerError: false,
+        active: false,
     },
     (atf) => {
         atf.server.createUser({
@@ -341,7 +342,7 @@ export const refusedFlightNoClassTest = Test(
     {
         $id: Now.ID['atf-catalog-refuse-flight'],
         name: 'Request Tour Travel: a flight with no class is refused',
-        description: 'Required-when rule (V3) holds on the catalog path',
+        description: 'Required-when rule (V3): the catalog form stops it in the browser, nothing is created. The server rule itself is proven by feature 001\'s validation tests',
         failOnServerError: false,
     },
     (atf) => {
@@ -357,7 +358,7 @@ export const refusedFlightNoClassTest = Test(
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
             variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused flight^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=flight^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
         })
-        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-flight-order-submit'] })
+        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-flight-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
             $id: Now.ID['atf-catalog-refuse-flight-none-created'],
             table: TABLE,
@@ -371,7 +372,7 @@ export const refusedTourNoTourNameTest = Test(
     {
         $id: Now.ID['atf-catalog-refuse-tour'],
         name: 'Request Tour Travel: a tour leg with no tour name or show date is refused',
-        description: 'Required-when rule (V2a) holds on the catalog path',
+        description: 'Required-when rule (V2a): the catalog form stops it in the browser, nothing is created. The server rule itself is proven by feature 001\'s validation tests',
         failOnServerError: false,
     },
     (atf) => {
@@ -387,7 +388,7 @@ export const refusedTourNoTourNameTest = Test(
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
             variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused tour^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
         })
-        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-tour-order-submit'] })
+        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-tour-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
             $id: Now.ID['atf-catalog-refuse-tour-none-created'],
             table: TABLE,
@@ -401,7 +402,7 @@ export const refusedInternationalNoPassportTest = Test(
     {
         $id: Now.ID['atf-catalog-refuse-passport'],
         name: 'Request Tour Travel: an international trip with no passport date is refused',
-        description: 'Required-when rule (V4a) holds on the catalog path',
+        description: 'Required-when rule (V4a): the catalog form stops it in the browser, nothing is created. The server rule itself is proven by feature 001\'s validation tests',
         failOnServerError: false,
     },
     (atf) => {
@@ -417,7 +418,7 @@ export const refusedInternationalNoPassportTest = Test(
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
             variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused passport^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^EQ',
         })
-        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-passport-order-submit'] })
+        atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-passport-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
             $id: Now.ID['atf-catalog-refuse-passport-none-created'],
             table: TABLE,

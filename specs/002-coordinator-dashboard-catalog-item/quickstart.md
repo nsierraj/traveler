@@ -58,7 +58,7 @@ tests in both contracts' "Required tests" tables.
 | 2 | Time yourself: open the dashboard and open the first awaiting request | Under 30 seconds | SC-001 |
 | 3 | Compare each score with the Travel Requests list filtered by that state | They match exactly | SC-005 |
 | 4 | Filter to a state with no requests (or use an empty instance) | The score shows 0; the list shows an empty message; no error | FR-007 |
-| 5 | As a Traveler user (no coordinator role), try to open the dashboard | You can't | SC-004 |
+| 5 | As a Traveler user (no coordinator role), look for the module **and** open the dashboard's direct URL (`/now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/<dashboard sys_id>`) | The module isn't there, and the URL shows no dashboard and no counts. If the score widgets still count rows the user couldn't read in a list, the permission isn't stopping them (V2): report it | SC-004 |
 | 6 | As an app admin, open the dashboard | It works | US3 #2 |
 | 7 | As a Traveler user, open Employee Center and find **Request Tour Travel** | It's there | V7, US2 #1 |
 | 8 | Order a domestic request; time it | Created and Submitted in under 3 minutes; confirmation links to it | SC-002 |

@@ -11,9 +11,13 @@ import { gs, GlideRecord } from '@servicenow/glide'
 export function submitCreatedRequest(producer: unknown, current: { isValidRecord(): boolean }) {
     const request = current as unknown as GlideRecord<'x_2344505_traveler_request'>
 
-    // An insert aborted by a business rule leaves nothing to submit.
+    // An insert aborted by a business rule leaves nothing to submit. A new GlideRecord usually has its sys_id assigned
+    // before the insert, so a non-empty id is not proof the record was saved: re-read it from the database. Calling
+    // update() on a record that was never saved could try another insert and show the user a second error.
     const sysId = request.getUniqueValue()
     if (!sysId) return
+    const saved = new GlideRecord('x_2344505_traveler_request')
+    if (!saved.get(sysId)) return
 
     try {
         request.setValue('state', 'submitted')

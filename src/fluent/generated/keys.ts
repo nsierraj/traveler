@@ -577,26 +577,32 @@ declare global {
                     'atf-catalog-order-stale': {
                         table: 'sys_atf_test'
                         id: '02e0c03703d14eecb4aea9f512e9abae'
+                        deleted: false
                     }
                     'atf-catalog-order-stale-order-open': {
                         table: 'sys_atf_step'
                         id: '306c8eb6e106429dbcfc67cb9e18f0ab'
+                        deleted: false
                     }
                     'atf-catalog-order-stale-order-submit': {
                         table: 'sys_atf_step'
                         id: '200fbed1f2454876b2a36e5d769337e0'
+                        deleted: false
                     }
                     'atf-catalog-order-stale-order-vars': {
                         table: 'sys_atf_step'
                         id: '179a1e64897146b1aefbf0417a7615c8'
+                        deleted: false
                     }
                     'atf-catalog-order-stale-user': {
                         table: 'sys_atf_step'
                         id: 'f264d2e24a8f4abf985e106c488a7bc8'
+                        deleted: false
                     }
                     'atf-catalog-order-stale-validate': {
                         table: 'sys_atf_step'
                         id: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
+                        deleted: false
                     }
                     'atf-catalog-order-tour-leg': {
                         table: 'sys_atf_test'
@@ -2062,6 +2068,7 @@ declare global {
                     {
                         table: 'sys_atf_test_suite_test'
                         id: '015eb99c8b374e74a26ed9296e7180a1'
+                        deleted: false
                         key: {
                             test_suite: '15e0c26ba1a641809fd894ac87c0f077'
                             test: '02e0c03703d14eecb4aea9f512e9abae'
@@ -2588,6 +2595,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '0a60536ab3d9472d8e7ad58a3b3b236c'
+                        deleted: false
                         key: {
                             document_key: '179a1e64897146b1aefbf0417a7615c8'
                             variable: '346eea25c3b2220076173b0ac3d3ae8b'
@@ -3573,6 +3581,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '1d1d04ebe3b14ea78494425c9ca09892'
+                        deleted: false
                         key: {
                             document_key: '200fbed1f2454876b2a36e5d769337e0'
                             variable: 'ffaf5469c332220076173b0ac3d3aea9'
@@ -3631,6 +3640,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '1e2094d844474af9ad4c5582d6d24338'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: '1778a7480f20101091d0f00c97767e03'
@@ -3750,6 +3760,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '1f70490b13c6482086df19b5acc49294'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: '8c07aba5ff6033008d3f5d9ad53bf13b'
@@ -6219,6 +6230,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '455d80044ea04626be57f7b4c7dd428a'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: '98c44875ffa033008d3f5d9ad53bf1fa'
@@ -8213,6 +8225,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '63fd5b49195f460db2c9338c42ca587d'
+                        deleted: false
                         key: {
                             document_key: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             variable: 'ff6e125353a0220002c6435723dc3442'
@@ -9492,6 +9505,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '74c9e3d70aa4445daf76f32f0b88f6f0'
+                        deleted: false
                         key: {
                             document_key: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             variable: '6aad5a575360220002c6435723dc34b0'
@@ -9583,6 +9597,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '7627dac99e7046bcafd3b0c1bb7b2757'
+                        deleted: false
                         key: {
                             document_key: '306c8eb6e106429dbcfc67cb9e18f0ab'
                             variable: 'a9145b43c300320076173b0ac3d3ae0e'
@@ -9834,6 +9849,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '7a79e788dce544e6a7ef4d4bd360e768'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: 'b27b2b29ff6033008d3f5d9ad53bf164'
@@ -10951,6 +10967,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '89a95ea5e937481b95d559dea92b5252'
+                        deleted: false
                         key: {
                             id: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             table: 'var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d'
@@ -11169,6 +11186,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '8d77675e49f346bd999c33d89a07e68b'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: 'ff06ab840f20101091d0f00c97767e6d'
@@ -11424,6 +11442,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '928b2519478748f5a1f474fa66c46344'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
@@ -12127,6 +12146,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: '9de104fdccec45a185a0ef749c75e477'
+                        deleted: false
                         key: {
                             document_key: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             variable: 'cbddfa135320220002c6435723dc3415'
@@ -12393,6 +12413,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: 'a16e248f93cb4ee2a7c21722c3e86fc5'
+                        deleted: false
                         key: {
                             document_key: '179a1e64897146b1aefbf0417a7615c8'
                             variable: '571e6a25c3b2220076173b0ac3d3ae46'
@@ -12425,6 +12446,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: 'a21052d93d4947279d0b1cfee0ea99d1'
+                        deleted: false
                         key: {
                             document_key: 'f264d2e24a8f4abf985e106c488a7bc8'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
@@ -14368,6 +14390,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: 'c3c011b8447049a3926e5f5147bdd7ab'
+                        deleted: false
                         key: {
                             document_key: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             variable: '52ed1e5b5360220002c6435723dc3421'
@@ -16814,6 +16837,7 @@ declare global {
                     {
                         table: 'sys_variable_value'
                         id: 'eee8c78642f1401e830fb6b8468b1bc0'
+                        deleted: false
                         key: {
                             document_key: 'ef5c6cfb9d9444d7b7ef9a4321006d3c'
                             variable: '67400008676003007ba405225685efa4'
