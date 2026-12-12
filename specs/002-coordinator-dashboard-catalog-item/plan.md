@@ -131,4 +131,8 @@ tree; ATF tests are Fluent metadata that run on the instance.
 
 ## Complexity Tracking
 
-No Constitution Check violations, so there is nothing to justify.
+One deviation, found by `/speckit-analyze` (2026-12-12) and justified here.
+
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| Principle V (early smoke test; verify doc-only behavior before relying on it): the Foundational checkpoint's smoke test and the manual checks V1, V3, V7 are **not run before Phase 3 begins** in the unattended run | The owner is away for the day, delegated an unattended run, and the ATF catalog tests and dashboard checks need a browser Client Test Runner and a person. The checkpoint deploy still happens (dev instance) and its structural results are verified read-only | Stopping at the checkpoint until the owner returns would lose the whole day. **Mitigations:** every doc-only behavior stays labelled unverified in `decisions.md`; the checkpoint tests are written and run first thing when the owner returns; the implementation PR is **not merged** until they pass; later phases only add what the checkpoint skeleton already proved structurally |
