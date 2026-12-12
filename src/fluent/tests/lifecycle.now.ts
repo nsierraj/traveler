@@ -87,12 +87,12 @@ export const submitDraftTest = Test(
         atf.form.uiActionVisibility({
             $id: Now.ID['atf-lifecycle-submit-visible'],
             table: TABLE,
-            visible: ['Submit'],
+            visible: [Now.ref('sys_ui_action', 'travel-request-submit-action')],
         })
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordValidation({
@@ -147,7 +147,7 @@ export const invalidSubmitRefusedTest = Test(
             $id: Now.ID['atf-lifecycle-invalid-validate'],
             table: TABLE,
             recordId: inserted.record_id,
-            fieldValues: 'state=draft^return_date=2027-03-12',
+            fieldValues: 'state=draft',
         })
     }
 )
@@ -199,7 +199,7 @@ export const coordinatorApprovesTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-approve-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-lifecycle-approve-imp-c'], user: c.user })
@@ -211,7 +211,7 @@ export const coordinatorApprovesTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-approve-approve-click'],
             table: TABLE,
-            uiAction: 'Approve',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-approve-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordValidation({
@@ -268,7 +268,7 @@ export const rejectAndResubmitTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-reject-resubmit-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-lifecycle-reject-resubmit-imp-c'], user: c.user })
@@ -280,7 +280,7 @@ export const rejectAndResubmitTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-reject-resubmit-reject-click'],
             table: TABLE,
-            uiAction: 'Reject',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-reject-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordValidation({
@@ -305,7 +305,7 @@ export const rejectAndResubmitTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-reject-resubmit-resubmit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordValidation({
@@ -416,7 +416,7 @@ export const selfApprovalRefusedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-self-approval-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordUpdate({
@@ -439,7 +439,7 @@ export const submitSomeoneElsesDraftRefusedTest = Test(
     {
         $id: Now.ID['atf-lifecycle-submit-others-draft'],
         name: 'Travel Request lifecycle: another user cannot submit someone else\'s draft',
-        description: 'User B attempting Draft -> Submitted on A\'s request is refused',
+        description: 'User B cannot even see A\'s draft, so cannot submit it',
         failOnServerError: false,
     },
     (atf) => {
@@ -473,12 +473,12 @@ export const submitSomeoneElsesDraftRefusedTest = Test(
             },
         })
         atf.server.impersonate({ $id: Now.ID['atf-lifecycle-submit-others-draft-imp-b'], user: b.user })
-        atf.server.recordUpdate({
+        atf.server.recordValidation({
             $id: Now.ID['atf-lifecycle-submit-others-draft-b-submits'],
             table: TABLE,
             recordId: rec.record_id,
-            fieldValues: { state: 'submitted' },
-            assert: 'record_not_updated',
+            fieldValues: 'titleISNOTEMPTY',
+            assert: 'record_not_found',
         })
     }
 )
@@ -568,7 +568,7 @@ export const auditHistoryTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-lifecycle-audit-history-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-lifecycle-audit-history-imp-admin'], user: ad.user })

@@ -242,7 +242,7 @@ export const ownRequestsOnlyListTest = Test(
             },
         })
         atf.server.impersonate({ $id: Now.ID['atf-list-impersonate-main'], user: mainUser.user })
-        atf.applicationNavigator.navigateToModule({ $id: Now.ID['atf-list-navigate'], module: 'Travel Requests' })
+        atf.applicationNavigator.navigateToModule({ $id: Now.ID['atf-list-navigate'], module: Now.ref('sys_app_module', 'travel-requests-module') })
         atf.list.recordPresentInList({
             $id: Now.ID['atf-list-mine-present'],
             table: TABLE,

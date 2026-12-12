@@ -195,7 +195,7 @@ export const submitterBlockedWhenSubmittedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-access-edit-submitted-a-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.recordUpdate({
@@ -253,7 +253,7 @@ export const submitterBlockedWhenApprovedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-access-edit-approved-a-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-access-edit-approved-imp-c'], user: c.user })
@@ -265,7 +265,7 @@ export const submitterBlockedWhenApprovedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-access-edit-approved-c-approve-click'],
             table: TABLE,
-            uiAction: 'Approve',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-approve-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-access-edit-approved-imp-a'], user: a.user })
@@ -324,7 +324,7 @@ export const submitterEditsRejectedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-access-edit-rejected-a-submit-click'],
             table: TABLE,
-            uiAction: 'Submit',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-access-edit-rejected-imp-c'], user: c.user })
@@ -336,7 +336,7 @@ export const submitterEditsRejectedTest = Test(
         atf.form.clickUIAction({
             $id: Now.ID['atf-access-edit-rejected-c-reject-click'],
             table: TABLE,
-            uiAction: 'Reject',
+            uiAction: Now.ref('sys_ui_action', 'travel-request-reject-action'),
             assert: 'form_submitted_to_server',
         })
         atf.server.impersonate({ $id: Now.ID['atf-access-edit-rejected-imp-a'], user: a.user })
@@ -562,7 +562,7 @@ export const ownershipFieldsLockedTest = Test(
     {
         $id: Now.ID['atf-access-ownership-locked'],
         name: 'Travel Request access: submitter cannot change submitted_by or state_model',
-        description: 'On their own Draft, A cannot reassign ownership or blank the state model',
+        description: 'On their own Draft, A\'s attempts to reassign ownership or blank the state model have no effect',
         failOnServerError: false,
     },
     (atf) => {
@@ -600,14 +600,20 @@ export const ownershipFieldsLockedTest = Test(
             table: TABLE,
             recordId: rec.record_id,
             fieldValues: { submitted_by: b.user },
-            assert: 'record_not_updated',
+            assert: 'record_successfully_updated',
         })
         atf.server.recordUpdate({
             $id: Now.ID['atf-access-ownership-locked-a-cannot-blank-model'],
             table: TABLE,
             recordId: rec.record_id,
             fieldValues: { state_model: '' },
-            assert: 'record_not_updated',
+            assert: 'record_successfully_updated',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-access-ownership-locked-unchanged'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: `submitted_by=${a.user}^state_modelISNOTEMPTY`,
         })
     }
 )
