@@ -151,7 +151,7 @@ counts and lists match the Travel Requests list, and a listed request opens.
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T016 [P] [US1] ATF tests in `src/fluent/tests/dashboard.now.ts` (contracts/dashboard.md "Required tests"):
+- [X] T016 [P] [US1] ATF tests in `src/fluent/tests/dashboard.now.ts` (contracts/dashboard.md "Required tests"):
   - With demo data, as a coordinator, a `recordQuery` for each of the four states returns at least one
     record, and the awaiting-decision query and the 90-day-window query each return at least one record
     (the data behind SC-006, W6 and W7).
@@ -160,14 +160,14 @@ counts and lists match the Travel Requests list, and a listed request opens.
 
 ### Implementation for User Story 1
 
-- [ ] T017 [US1] Complete `src/fluent/dashboards/coordinator-dashboard.now.ts`: add W1 (Draft), W3 (Approved),
+- [X] T017 [US1] Complete `src/fluent/dashboards/coordinator-dashboard.now.ts`: add W1 (Draft), W3 (Approved),
   W4 (Rejected) and W5 (open international trips: `international=true^stateINdraft,submitted`) as
   `single-score` widgets with `showZero: true`, and W6 (awaiting a decision: `list-simple`,
   `state=submitted^ORDERBYdeparture_date`, limit 10, `columns` as ONE comma-separated string: title, artist,
   traveler, destination_city, departure_date), giving W7 the same columns. Lay out the five scores across the
   top and the two lists below on the 48-column grid. Never use bare `ORDERBY`. Shows no passport value,
   justification or cost (FR-017). Depends on T009.
-- [ ] T018 [US1] Run `npm run build` over `src/fluent/` and `src/server/`: zero errors. Commit `keys.ts`.
+- [X] T018 [US1] Run `npm run build` over `src/fluent/` and `src/server/`: zero errors. Commit `keys.ts`.
 
 **Checkpoint**: after the next deploy, T016 passes and US1's independent test succeeds (manual part deferred).
 

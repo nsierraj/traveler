@@ -1,8 +1,9 @@
 import { Dashboard } from '@servicenow/sdk/core'
 
 // Tour Travel Coordinator Dashboard (spec User Story 1; contracts/dashboard.md). Read-only: it never changes a
-// request. The grid is 48 columns wide, so widths and x positions are authored in real 48-column units.
-// This is the skeleton built before the early checkpoint (W2 and W7); the remaining widgets are added in task T017.
+// request, and it shows no passport value, justification or cost (FR-017). The grid is 48 columns wide, so widths and
+// x positions are authored in real 48-column units. Lists use a flat list-simple widget with `columns` as ONE
+// comma-separated string and a field-qualified ORDERBY (never a bare ORDERBY).
 const TABLE = 'x_2344505_traveler_request'
 
 export const coordinatorDashboard = Dashboard({
@@ -24,7 +25,30 @@ export const coordinatorDashboard = Dashboard({
             $id: Now.ID['coordinator-dashboard-overview'],
             name: 'Overview',
             widgets: [
-                // W2: number of requests awaiting a decision. showZero so an empty state reads 0, not "No score".
+                // Top row: five scores. showZero so a state with no requests reads 0, not "No score" (FR-001, FR-007).
+                {
+                    $id: Now.ID['coordinator-dashboard-w1-draft'],
+                    name: 'Draft',
+                    component: 'single-score',
+                    componentProps: {
+                        headerTitle: 'Draft',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: TABLE,
+                                filterQuery: 'state=draft',
+                                id: 'ds_1',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_1', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                    height: 7,
+                    width: 10,
+                    position: { x: 0, y: 0 },
+                },
                 {
                     $id: Now.ID['coordinator-dashboard-w2-awaiting'],
                     name: 'Awaiting decision',
@@ -45,10 +69,99 @@ export const coordinatorDashboard = Dashboard({
                         metrics: [{ dataSource: 'ds_1', aggregateFunction: 'COUNT', axisId: 'primary' }],
                     },
                     height: 7,
-                    width: 12,
-                    position: { x: 0, y: 0 },
+                    width: 10,
+                    position: { x: 10, y: 0 },
                 },
-                // W7: approved trips departing within the next 90 days, soonest first.
+                {
+                    $id: Now.ID['coordinator-dashboard-w3-approved'],
+                    name: 'Approved',
+                    component: 'single-score',
+                    componentProps: {
+                        headerTitle: 'Approved',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: TABLE,
+                                filterQuery: 'state=approved',
+                                id: 'ds_1',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_1', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                    height: 7,
+                    width: 10,
+                    position: { x: 20, y: 0 },
+                },
+                {
+                    $id: Now.ID['coordinator-dashboard-w4-rejected'],
+                    name: 'Rejected',
+                    component: 'single-score',
+                    componentProps: {
+                        headerTitle: 'Rejected',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: TABLE,
+                                filterQuery: 'state=rejected',
+                                id: 'ds_1',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_1', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                    height: 7,
+                    width: 9,
+                    position: { x: 30, y: 0 },
+                },
+                {
+                    $id: Now.ID['coordinator-dashboard-w5-international'],
+                    name: 'Open international trips',
+                    component: 'single-score',
+                    componentProps: {
+                        headerTitle: 'Open international trips',
+                        showHeader: true,
+                        showBorder: true,
+                        showZero: true,
+                        dataSources: [
+                            {
+                                sourceType: 'table',
+                                tableOrViewName: TABLE,
+                                filterQuery: 'international=true^stateINdraft,submitted',
+                                id: 'ds_1',
+                            },
+                        ],
+                        metrics: [{ dataSource: 'ds_1', aggregateFunction: 'COUNT', axisId: 'primary' }],
+                    },
+                    height: 7,
+                    width: 9,
+                    position: { x: 39, y: 0 },
+                },
+                // W6: requests awaiting a decision, soonest departure first, 10 rows (FR-002). No date filter, so a request
+                // that has already departed still shows and isn't forgotten.
+                {
+                    $id: Now.ID['coordinator-dashboard-w6-awaiting-list'],
+                    name: 'Awaiting a decision',
+                    component: 'list-simple',
+                    componentProps: {
+                        listTitle: 'Awaiting a decision',
+                        table: TABLE,
+                        query: 'state=submitted^ORDERBYdeparture_date',
+                        fixedQuery: '',
+                        columns: 'title,artist,traveler,destination_city,departure_date',
+                        limit: 10,
+                        maxColumns: 5,
+                        showBorder: true,
+                    },
+                    height: 14,
+                    width: 48,
+                    position: { x: 0, y: 7 },
+                },
+                // W7: approved trips departing today through the next 90 days, soonest first (FR-003).
                 {
                     $id: Now.ID['coordinator-dashboard-w7-upcoming'],
                     name: 'Departing in the next 90 days',
@@ -65,7 +178,7 @@ export const coordinatorDashboard = Dashboard({
                     },
                     height: 14,
                     width: 48,
-                    position: { x: 0, y: 7 },
+                    position: { x: 0, y: 21 },
                 },
             ],
         },

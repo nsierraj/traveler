@@ -4,7 +4,7 @@ import { createdRequestDefaultsTest, submitDraftTest, invalidSubmitRefusedTest, 
 import { validationRulesRefuseTest, validationEdgeCasesAcceptedTest, dataPoliciesRefuseTest, clearingTest } from './validation.now'
 import { crossUserVisibilityTest, travelerReadOnlyTest, submitterEditsDraftTest, submitterBlockedWhenSubmittedTest, submitterBlockedWhenApprovedTest, submitterEditsRejectedTest, noRoleUserTest, coordinatorReadsAllTest, adminFullAccessTest, spoofedSubmitterTest, ownershipFieldsLockedTest, travelerWithoutRoleTest } from './access-control.now'
 import { orderValidCarRentalTest, orderWithCostTest, refusedOrderCreatesNothingTest, roleHolderSeesItemTest, noRoleCannotSeeItemTest } from './catalog-item.now'
-import { dashboardReadableByRoleTest } from './dashboard.now'
+import { dashboardReadableByRoleTest, dashboardDataTest, openAwaitingRequestTest } from './dashboard.now'
 
 // "Traveler Regression": every ATF test for this app, grouped by area (features 001 and 002). Run it from the
 // instance UI with the Client Test Runner open (needs `sn_atf.runner.enabled`); the CI command additionally needs
@@ -51,5 +51,7 @@ export const travelerRegressionSuite = TestSuite({
         roleHolderSeesItemTest,
         noRoleCannotSeeItemTest,
         dashboardReadableByRoleTest,
+        dashboardDataTest,
+        openAwaitingRequestTest,
     ],
 })
