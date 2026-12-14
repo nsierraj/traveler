@@ -59,3 +59,22 @@ together when the owner returns.
 - **Fix:** the Visa action sets no `mandatory` (built as `ignore`), so the checkbox stays optional both ways.
   Lesson for CLAUDE.md: with `reverseIfFalse`, never write `mandatory: false` on an action; leave it out.
 - **Not yet redeployed.** Waiting for the owner's approval.
+
+## Third checkpoint run (2026-12-14): tests 1 and 2 pass; test 3 reshaped
+
+- **Proved by tests 1 and 2:** a valid order creates a request that ends up Submitted with a submitter and state model
+  (V5, V9), and a plain cost amount is stored in the currency column (V6). The new Draft is submitted by the post-insert
+  script as designed.
+- **Test 3 failed at the submit step**, with "Target record was not generated. Record producer submission was
+  unsuccessful". That is the app doing the right thing: the table rule refused the order and nothing was created.
+  The owner confirmed it by hand: the page showed "Return date must be on or after the departure date." (V4 partly
+  proved, by eye). ATF reports a refused insert as a failed submit step, and the step's only assert options are
+  "submitted to server" and "cancelled in the browser", so a server-side refusal can't be expressed in a catalog test.
+- **Decision:** the four tests that depend on a server refusal (return before departure, negative mileage, passport too
+  early, show date outside the trip) are now **inactive**, with the reason in their names and descriptions. They are
+  kept, not deleted (Principle II). The same rules are proved by feature 001's validation tests on the table, and by
+  the manual check in quickstart row 11. The three client-blocked refusal tests are unchanged.
+- **Open item for the owner:** after a refusal the user also sees a blue "Record not found" banner, because the item
+  redirects to the created record (`redirectUrl: 'generatedRecord'`) and there isn't one. Cosmetic, but confusing. A
+  fix is to redirect somewhere that exists on failure; not done, because it needs a decision on where.
+- Not yet redeployed (the changes are tests only).

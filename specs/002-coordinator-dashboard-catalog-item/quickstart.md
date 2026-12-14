@@ -64,7 +64,7 @@ tests in both contracts' "Required tests" tables.
 | 8 | Order a domestic request; time it | Created and Submitted in under 3 minutes; confirmation links to it | SC-002 |
 | 9 | Repeat with International trip checked | Under 4 minutes; passport date required | SC-002 |
 | 10 | Cycle Transportation, International and Purpose | Only the applicable variables show and are required (policies C1 to C5) | V10 |
-| 11 | Order with Return before Departure | Refused with a message naming the rule; no request created | SC-003 |
+| 11 | Order with Return before Departure | Refused with a message naming the rule; no request created. Seen on the 2026-12-14 dev check: "Return date must be on or after the departure date.", plus an unwanted blue "Record not found" banner (see decisions.md). The same check for negative mileage, a too-early passport and a show date outside the trip is manual, because the four server-refusal ATF tests are inactive | SC-003 |
 | 12 | As a user with no app role, look in Employee Center | The item isn't there | US2 #8 |
 
 ## 5. Clean up
