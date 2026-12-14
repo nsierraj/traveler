@@ -93,3 +93,15 @@ together when the owner returns.
 - **Needs a manual look (quickstart row 10):** that each select now starts on a blank choice and that Transportation
   is still required.
 - Not yet redeployed.
+
+## Final ATF state (2026-12-14, after the five fixes above)
+
+- **Full "Traveler Regression" suite: 48 of 48 active tests passed; 5 are inactive** (the stale-value test and the
+  four server-refusal order tests, reasons above). 53 installed in all.
+- **Proved by tests:** the order path end to end (V5, V9), the currency write (V6), user-criteria visibility for a
+  Traveler user and for a user with no role (V8), the dashboard permission (V2, via the read stand-in), and the
+  client-side required rules after the select-box fix.
+- **Still to do by hand (quickstart section 4):** V1 dashboard rendering, zero scores and date window; V3 the module
+  opens the dashboard; V7 the item shows in Employee Center (ATF used the standard catalog UI); V10 the policies
+  show and hide as designed in a real form; the server-refusal checks (row 11); and the "Record not found" banner
+  decision.

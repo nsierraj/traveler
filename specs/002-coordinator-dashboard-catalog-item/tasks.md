@@ -136,6 +136,8 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   Center) need a browser Client Test Runner and a person. **Unattended variant**: continue into Phase 3 on the
   strength of T014's structural verification, and record in `decisions.md` that V1 to V9 are NOT yet proved and
   which later tasks depend on each. Any failure the owner finds is fixed in a follow-up.
+  **Status 2026-12-14:** the checkpoint ATF tests now pass (V4 to V6, V8, V9, and the dashboard role check). Still open
+  by hand: V1 (dashboard zero scores and date window), V3 (module opens the dashboard), V7 (item in Employee Center).
 
 **Checkpoint**: skeleton built, deployed and structurally verified. User stories may begin.
 
@@ -281,7 +283,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
 - [X] T033 **Final deploy** to the dev instance (delegated; log in `decisions.md`), then verify read-only with
   `now-sdk query`: demo requests exist in all four states, the item has all 18 variables and 5 policies, the
   dashboard has 7 widgets, and the new tests and suite membership are installed.
-- [ ] T034 [DEFERRED-TO-OWNER] Run the whole "Traveler Regression" suite from the instance UI with the Client Test
+- [X] T034 [DEFERRED-TO-OWNER; done 2026-12-14: 48 of 48 active tests passed, 5 inactive] Run the whole "Traveler Regression" suite from the instance UI with the Client Test
   Runner open (needs `sn_atf.runner.enabled`). Every test must pass (quickstart.md §3). Failures are fixed on a
   follow-up branch.
 - [ ] T035 [DEFERRED-TO-OWNER] Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006), including the
