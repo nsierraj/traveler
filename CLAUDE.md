@@ -142,6 +142,10 @@ every integration problem surfaced at once.
 - **Menu link to a Platform Analytics dashboard**: a DIRECT module with
   `/now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/<dashboard sys_id>`. The platform's own
   modules use exactly this; the sys_id comes from `keys.ts` and can't be interpolated.
+- **Dashboard list widgets**: use the component **sys_id** `2b1c080881e05dc63b917044290b233f` ("List - Simple") for
+  `list-simple`, not the kebab name. The name is stored as plain text and the dashboard fails with "Unknown error
+  occurred" (`syslog`: `PAR_METADATA_SERVICE: Failed to build toolbox entry`). After a deploy, compare each widget's
+  stored `component` with the working ones. A list also needs height: 14 grid units collapsed the rows, 22 works.
 - **Catalog ATF steps** take variables as `IO:<variable sys_id>=<value>^...^EQ`. The variable sys_ids are in
   `keys.ts` (stable). Read them from there, not from `dist/`: a failed build clears `dist/`.
 - **Catalog UI policies with `reverseIfFalse`**: never write `mandatory: false` on an action. The reverse of "not

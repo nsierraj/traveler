@@ -166,3 +166,11 @@ together when the owner returns.
   column filter row is hidden (it only adds clutter on a read-only dashboard). Sorting stays.
 - Not yet redeployed. If the rows still do not show at this height, the cause is not layout and the next step is to
   capture the widget's data request in the browser's network tab.
+
+- **PROVED by the owner (2026-12-14):** after the height change, both lists show their rows, with request titles as
+  links: Awaiting a decision lists Santana (Suwanee), Querystring (Denver) and The Rollbacks (Portland), sorted by
+  departure date; Departing in the next 90 days lists Major Outage (Miami) and Querystring (Boston). The five scores
+  read 9, 3, 2, 1 and 3. So W1 to W7, the date window (V1), the module opening the dashboard (V3) and the
+  100-percent-coordinator read are proved. Still open on the dashboard: the Traveler-user check (quickstart row 5, V2).
+- **What actually fixed the lists:** the component sys_id (the error), then the extra height (the missing rows). The
+  full-props change was not needed, but is harmless and stays.
