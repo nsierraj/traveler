@@ -153,3 +153,16 @@ together when the owner returns.
 - Lesson for CLAUDE.md: after deploying a dashboard, compare the stored `component` of each widget; a widget that
   still holds its kebab name instead of an id will not render. Check `syslog` for `PAR_METADATA_SERVICE`.
 - Not yet redeployed.
+
+## Dashboard check, third look (2026-12-14): lists load, but no rows show
+
+- **Proved:** with the component sys_id, both lists build and the counts are right (Awaiting 3, Departing 2). The
+  error log is clean. (V1 largely cleared: scores, lists and zero-safe scores render.)
+- **Problem:** the request rows between the filter row and the paging line do not show.
+- **Likely cause (not proved):** each list widget is 14 grid units (about 430 px) tall, and its title, count, header,
+  filter row and paging controls already fill that, so the row area collapses; the second list's "View all" link is
+  clipped too. The SDK docs say list height should be sized to the expected visible rows.
+- **Fix:** both lists are now 22 units tall (room for the 10-row limit), the second list moves down to match, and the
+  column filter row is hidden (it only adds clutter on a read-only dashboard). Sorting stays.
+- Not yet redeployed. If the rows still do not show at this height, the cause is not layout and the next step is to
+  capture the widget's data request in the browser's network tab.
