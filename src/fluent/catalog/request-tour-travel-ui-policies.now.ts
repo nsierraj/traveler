@@ -39,7 +39,9 @@ export const mileagePolicy = CatalogUiPolicy({
     actions: [{ variableName: requestTourTravel.variables.mileage_estimate, visible: true, mandatory: true }],
 })
 
-// C4: International trip -> Passport expiration date (required) and Visa required (optional)
+// C4: International trip -> Passport expiration date (required) and Visa required (optional).
+// Visa required sets no `mandatory` on purpose: with reverseIfFalse, `mandatory: false` is reversed to "mandatory" when the
+// trip is not international, which made the hidden checkbox block every domestic order.
 export const internationalPolicy = CatalogUiPolicy({
     $id: Now.ID['rtt-ui-policy-international'],
     shortDescription: 'Show passport and visa variables for international trips',
@@ -49,7 +51,7 @@ export const internationalPolicy = CatalogUiPolicy({
     reverseIfFalse: true,
     actions: [
         { variableName: requestTourTravel.variables.passport_expiration, visible: true, mandatory: true },
-        { variableName: requestTourTravel.variables.visa_required, visible: true, mandatory: false },
+        { variableName: requestTourTravel.variables.visa_required, visible: true },
     ],
 })
 

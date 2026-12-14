@@ -47,3 +47,15 @@ together when the owner returns.
 - **Still open:** if the orders still fail after this, the default value is not the cause. Whether the default really
   fills in for a person in a real browser is a manual smoke check (quickstart section 4).
 - **Not yet redeployed.** Waiting for the owner's approval.
+
+## Second checkpoint run (2026-12-14): a real bug in the item, found by test 1
+
+- **Traveler hypothesis confirmed:** with Traveler set, the form showed it filled in and moved on.
+- **New failure:** "The following mandatory fields are not filled in: Visa required" on an ordinary (domestic) order.
+- **Cause (a bug in the item, not the test):** policy C4 had `mandatory: false` on the Visa required action, with
+  `reverseIfFalse: true`. The reverse of "not mandatory" is "mandatory", so for any trip that was not international
+  the (hidden) Visa checkbox became required and blocked the order. **Every domestic order would have been refused**
+  for real users too.
+- **Fix:** the Visa action sets no `mandatory` (built as `ignore`), so the checkbox stays optional both ways.
+  Lesson for CLAUDE.md: with `reverseIfFalse`, never write `mandatory: false` on an action; leave it out.
+- **Not yet redeployed.** Waiting for the owner's approval.
