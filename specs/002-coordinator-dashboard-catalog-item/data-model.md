@@ -38,7 +38,7 @@ One variable per field. The variable's choice values MUST be the stored values b
 | 15 | `passport_expiration` | Date | When international | `passport_expiration` | Shown by policy P4 |
 | 16 | `visa_required` | Checkbox | | `visa_required` | Shown by policy P4 |
 | 17 | `business_justification` | Multi-line text | Yes | `business_justification` | |
-| 18 | `estimated_cost` | Single-line text (amount) | | `estimated_cost` | Currency column; conversion in the post-insert script (research R7, V6) |
+| 18 | `estimated_cost` | Single-line text (amount) | | `estimated_cost` | Currency column; conversion in the pre-insert script `prepareOrder` (research R7, V6) |
 
 The producer does **not** map `state`, `submitted_by` or `state_model`. The table's insert rules set them
 (feature 001), so a forged value can't reach the record (spec User Story 3, scenario 4).

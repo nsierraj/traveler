@@ -58,13 +58,13 @@ tests in both contracts' "Required tests" tables.
 | 2 | Time yourself: open the dashboard and open the first awaiting request | Under 30 seconds | SC-001 |
 | 3 | Compare each score with the Travel Requests list filtered by that state | They match exactly | SC-005 |
 | 4 | Filter to a state with no requests (or use an empty instance) | The score shows 0; the list shows an empty message; no error | FR-007 |
-| 5 | As a Traveler user (no coordinator role), try to open the dashboard | You can't | SC-004 |
+| 5 | As a Traveler user (no coordinator role), look for the module **and** open the dashboard's direct URL (`/now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/<dashboard sys_id>`) | The module isn't there, and the URL shows no dashboard and no counts. If the score widgets still count rows the user couldn't read in a list, the permission isn't stopping them (V2): report it | SC-004 |
 | 6 | As an app admin, open the dashboard | It works | US3 #2 |
 | 7 | As a Traveler user, open Employee Center and find **Request Tour Travel** | It's there | V7, US2 #1 |
 | 8 | Order a domestic request; time it | Created and Submitted in under 3 minutes; confirmation links to it | SC-002 |
 | 9 | Repeat with International trip checked | Under 4 minutes; passport date required | SC-002 |
 | 10 | Cycle Transportation, International and Purpose | Only the applicable variables show and are required (policies C1 to C5) | V10 |
-| 11 | Order with Return before Departure | Refused with a message naming the rule; no request created | SC-003 |
+| 11 | Order with Return before Departure | Refused with a message naming the rule; no request created. Seen on the 2026-12-14 dev check: "Return date must be on or after the departure date.", plus an unwanted blue "Record not found" banner (see decisions.md). After the redirect change, the user should land back on the order form instead, with the refusal message on top; report what you see. The same check for negative mileage, a too-early passport and a show date outside the trip is manual, because the four server-refusal ATF tests are inactive | SC-003 |
 | 12 | As a user with no app role, look in Employee Center | The item isn't there | US2 #8 |
 
 ## 5. Clean up

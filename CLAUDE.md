@@ -127,6 +127,43 @@ Process (also in constitution v1.2.0, Principle V): after the Foundational phase
 and a smoke test before building the user stories. In feature 001 nothing ran until all code was written, so
 every integration problem surfaced at once.
 
+## Dashboard and catalog notes (feature 002)
+
+- **Record producer scripts** (`script`, `postInsertScript`) are typed with the SDK's own minimal `GlideRecord`
+  (no `setValue`/`update`), not `@servicenow/glide`'s. Accept `{ isValidRecord(): boolean }` and cast once to the
+  Glide type inside (see `src/server/catalog/`). Pre-insert scripts must not call `update()`, `insert()` or
+  `setAbortAction()`.
+- **Catalog UI policies** must reference variables as `item.variables.name` directly. A local alias
+  (`const v = item.variables`) makes the SDK report duplicate `variableName`.
+- **`topic` records need a `taxonomy`**; `user_criteria.role` needs `Now.ref('sys_user_role', { name })`, not a
+  `Role` object; set `active: true` on user criteria explicitly (Record applies no defaults).
+- **Dashboards**: `single-score` needs `showZero: true` or an empty count reads "No score"; list `columns` is one
+  comma-separated string; always `ORDERBY<field>`. A role permission takes `Now.ref('sys_user_role', { name })`.
+- **Menu link to a Platform Analytics dashboard**: a DIRECT module with
+  `/now/platform-analytics-workspace/dashboards/params/edit/false/sys-id/<dashboard sys_id>`. The platform's own
+  modules use exactly this; the sys_id comes from `keys.ts` and can't be interpolated.
+- **Dashboard list widgets**: use the component **sys_id** `2b1c080881e05dc63b917044290b233f` ("List - Simple") for
+  `list-simple`, not the kebab name. The name is stored as plain text and the dashboard fails with "Unknown error
+  occurred" (`syslog`: `PAR_METADATA_SERVICE: Failed to build toolbox entry`). After a deploy, compare each widget's
+  stored `component` with the working ones. A list also needs height: 14 grid units collapsed the rows, 22 works.
+- **Catalog ATF steps** take variables as `IO:<variable sys_id>=<value>^...^EQ`. The variable sys_ids are in
+  `keys.ts` (stable). Read them from there, not from `dist/`: a failed build clears `dist/`.
+- **Catalog UI policies with `reverseIfFalse`**: never write `mandatory: false` on an action. The reverse of "not
+  mandatory" is "mandatory", so the hidden variable blocked every order. Omit `mandatory` (built as `ignore`).
+- **Select box variables** pre-select their first choice unless `includeNone: true`, so a "required" select never
+  prompts. Set it on every select that should start blank.
+- **Reference variable defaults** (`javascript:gs.getUserID()`) are not resolved by the ATF Client Test Runner; tests set
+  the value from the created user (`${orderer.user}`).
+- **A refused insert shows as a failed submit step in ATF** ("Target record was not generated"); there is no assert for
+  it, so server-side refusals are manual checks. Only client-blocked refusals can use
+  `form_submission_cancelled_in_browser`.
+- **Record producer redirect**: by default it goes to the generated record, which does not exist after a refusal
+  ("Record not found"). Setting `producer.redirect` and `producer.portal_redirect` from the post-insert script works
+  (proved), and the post-insert script does run on a refused insert, so it must re-read the record before using it.
+- **Shell**: in zsh a command stored in a variable (`Q="npx ..."; $Q ...`) is not word-split. Use a function.
+- **Unattended runs**: judgment calls go in the feature's `decisions.md`; browser-runner ATF runs and manual smoke
+  checks are left for the owner; the implementation PR is not merged.
+
 ## Spec Kit workflow
 
 Spec Kit v1.5.0 is installed for the Claude integration. Skills are in `.claude/skills/speckit-*`; templates and

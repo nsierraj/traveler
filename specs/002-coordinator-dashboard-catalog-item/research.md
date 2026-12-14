@@ -118,8 +118,8 @@ Sources:
   variable for Traveler, defaulting to the person ordering.
 - **Notable choices**:
   - **Estimated total cost** is a single-line text variable. The catalog has no currency variable, and the
-    target column is a currency column. How a plain number is written to it is unverified (R11); the producer
-    script handles the conversion.
+    target column is a currency column. How a plain number is written to it is unverified (R11); the pre-insert
+    producer script (`prepareOrder`) handles the conversion.
   - **Choice values** are duplicated from the table's choice lists (the stored values must match exactly).
     A test orders the item with every transportation option to prove they match.
 - **Rationale**: same rules, same behavior as the form (FR-010), using the catalog's own mechanisms.
