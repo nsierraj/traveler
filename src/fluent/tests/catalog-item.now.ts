@@ -20,7 +20,7 @@ export const orderValidCarRentalTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-car-rental-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -30,7 +30,7 @@ export const orderValidCarRentalTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-car-rental-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-car-rental-order-submit'] })
         atf.server.recordValidation({
@@ -50,7 +50,7 @@ export const orderWithCostTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-cost-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -60,7 +60,7 @@ export const orderWithCostTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-cost-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog cost order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:63bac4d7b56f4753913bf310e51784f5=1250^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog cost order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:63bac4d7b56f4753913bf310e51784f5=1250^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-cost-order-submit'] })
         atf.server.recordValidation({
@@ -80,7 +80,7 @@ export const refusedOrderCreatesNothingTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-refused-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -90,7 +90,7 @@ export const refusedOrderCreatesNothingTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-refused-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-12^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-10^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused order^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-12^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-10^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-refused-order-submit'] })
         atf.server.recordQuery({
@@ -158,7 +158,7 @@ export const orderFlightTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-flight-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -168,7 +168,7 @@ export const orderFlightTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-flight-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog flight^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=flight^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:9f20a6b5faa24dd58096300da2e2c227=business^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog flight^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=flight^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:9f20a6b5faa24dd58096300da2e2c227=business^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-flight-order-submit'] })
         atf.server.recordValidation({
@@ -188,7 +188,7 @@ export const orderPersonalVehicleTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-vehicle-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -198,7 +198,7 @@ export const orderPersonalVehicleTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-vehicle-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog vehicle^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=personal_vehicle^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:310397850a20458eaba2e08cc3eb9538=1200^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog vehicle^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=personal_vehicle^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:310397850a20458eaba2e08cc3eb9538=1200^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-vehicle-order-submit'] })
         atf.server.recordValidation({
@@ -218,7 +218,7 @@ export const orderTourLegTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-tour-leg-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -228,7 +228,7 @@ export const orderTourLegTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-tour-leg-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog tour leg^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:36101c492b654cdda64d964b42a5dcd4=ATF Tour^IO:f7441a97a6fc41d096c54cc4c450b764=2027-03-11^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog tour leg^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:36101c492b654cdda64d964b42a5dcd4=ATF Tour^IO:f7441a97a6fc41d096c54cc4c450b764=2027-03-11^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-tour-leg-order-submit'] })
         atf.server.recordValidation({
@@ -248,7 +248,7 @@ export const orderInternationalTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-international-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -258,7 +258,7 @@ export const orderInternationalTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-international-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog international^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^IO:8efb8f3f2948422692851beda03e1f36=2030-01-01^IO:26ce2e8d30f64705a6ea0b20c00b5099=true^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog international^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^IO:8efb8f3f2948422692851beda03e1f36=2030-01-01^IO:26ce2e8d30f64705a6ea0b20c00b5099=true^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-international-order-submit'] })
         atf.server.recordValidation({
@@ -316,7 +316,7 @@ export const orderStaleValueTest = Test(
         active: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-order-stale-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -326,7 +326,7 @@ export const orderStaleValueTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-order-stale-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog stale^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:9f20a6b5faa24dd58096300da2e2c227=economy^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF catalog stale^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:9f20a6b5faa24dd58096300da2e2c227=economy^EQ`,
         })
         const placed = atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-order-stale-order-submit'] })
         atf.server.recordValidation({
@@ -346,7 +346,7 @@ export const refusedFlightNoClassTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-flight-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -356,7 +356,7 @@ export const refusedFlightNoClassTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-flight-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused flight^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=flight^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused flight^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=flight^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-flight-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
@@ -376,7 +376,7 @@ export const refusedTourNoTourNameTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-tour-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -386,7 +386,7 @@ export const refusedTourNoTourNameTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-tour-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused tour^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused tour^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-tour-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
@@ -406,7 +406,7 @@ export const refusedInternationalNoPassportTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-passport-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -416,7 +416,7 @@ export const refusedInternationalNoPassportTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-passport-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused passport^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused passport^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-passport-order-submit'], assert: 'form_submission_cancelled_in_browser' })
         atf.server.recordQuery({
@@ -436,7 +436,7 @@ export const refusedNegativeMileageTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-mileage-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -446,7 +446,7 @@ export const refusedNegativeMileageTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-mileage-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused mileage^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=personal_vehicle^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:310397850a20458eaba2e08cc3eb9538=-5^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused mileage^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=personal_vehicle^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:310397850a20458eaba2e08cc3eb9538=-5^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-mileage-order-submit'] })
         atf.server.recordQuery({
@@ -466,7 +466,7 @@ export const refusedPassportTooEarlyTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-passport-early-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -476,7 +476,7 @@ export const refusedPassportTooEarlyTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-passport-early-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused early passport^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^IO:8efb8f3f2948422692851beda03e1f36=2027-03-11^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused early passport^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=promo^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:4e0da83c240342f49bd50900672e63a4=true^IO:8efb8f3f2948422692851beda03e1f36=2027-03-11^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-passport-early-order-submit'] })
         atf.server.recordQuery({
@@ -496,7 +496,7 @@ export const refusedShowDateOutsideTripTest = Test(
         failOnServerError: false,
     },
     (atf) => {
-        atf.server.createUser({
+        const orderer = atf.server.createUser({
             $id: Now.ID['atf-catalog-refuse-show-date-user'],
             firstName: 'Orderer',
             lastName: 'Tester',
@@ -506,7 +506,7 @@ export const refusedShowDateOutsideTripTest = Test(
         atf.catalog.setVariableValue({
             $id: Now.ID['atf-catalog-refuse-show-date-order-vars'],
             catalogItem: Now.ref('sc_cat_item_producer', 'request-tour-travel'),
-            variableValues: 'IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused show date^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:36101c492b654cdda64d964b42a5dcd4=ATF Tour^IO:f7441a97a6fc41d096c54cc4c450b764=2027-03-13^EQ',
+            variableValues: `IO:48ba04ee60ed4a228f1f97d7e91e15c5=${orderer.user}^IO:9b3e0ef7cfa54e70b65e82f41a43d6da=ATF refused show date^IO:1bae610529a444d2bc7351810331596b=ATF Act^IO:0283a00023214e72b17c260fc11c9f52=tour_leg^IO:b6e9f320a5154fb5a55a4caba6b77f21=Nashville^IO:f08d3e683094426b98a620236054851f=2027-03-10^IO:fc514bd73bb745a496b00d8bf54e13a2=2027-03-12^IO:24cd8fc75bb3452f9a0a27f1e41d93b9=car_rental^IO:2f9d9d34ee3e45a7b7f317bd52de9985=mid_size^IO:41540d0873ee412e969358d9c9ddb5ad=Automated catalog test^IO:36101c492b654cdda64d964b42a5dcd4=ATF Tour^IO:f7441a97a6fc41d096c54cc4c450b764=2027-03-13^EQ`,
         })
         atf.catalog.submitRecordProducer({ $id: Now.ID['atf-catalog-refuse-show-date-order-submit'] })
         atf.server.recordQuery({

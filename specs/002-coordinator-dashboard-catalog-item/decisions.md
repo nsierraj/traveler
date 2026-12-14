@@ -31,3 +31,19 @@ together when the owner returns.
 | 2026-12-12 | **Not done, on purpose:** the implementation PR is not merged; no instance-wide settings changed; nothing installed was deleted; no `now-sdk exec` scripts were run | Outside the delegation | n/a |
 | 2026-12-12 | **Review fixes applied before handing over** (from an independent review of the unattended work). (1) The three refusal tests whose empty variable a catalog UI policy makes mandatory on the client (flight with no class, tour leg with no tour name, international with no passport date) now assert `form_submission_cancelled_in_browser`, because the form stops them in the browser before the server sees them; the server rule itself is proven by feature 001's validation tests. (2) `orderStaleValueTest` is kept but **set inactive** (`active: false`) with the reason in its description: the form hides Flight class once Car Rental is chosen, so setting it would fail in the browser, and clearing is a table rule feature 001 already tests. It was kept, not deleted, because deleting an installed definition needs the owner's confirmation (Principle II). (3) `submitCreatedRequest` now re-reads the record from the database before submitting, because a new GlideRecord usually has its sys_id before the insert, so a non-empty id doesn't prove the insert wasn't aborted. (4) Quickstart row 5 now also opens the dashboard's direct URL as a Traveler user | Found by review; each would have failed or misled on the first run | Revert the commit if you disagree |
 | 2026-12-12 | **Redeployed after the review fixes** (delegated). Rollback link id: `5635d972c30dd3105f1c3132b4013127`. Read-only check: 53 ATF tests installed. So there have been **three deploys** this run (checkpoint `1aa2ddbe…`, final `cb14d5f2…`, after review fixes `5635d972…`), all to the dev instance; nothing instance-wide was changed | The owner tests the fixed code | Any of them can be rolled back from `sys_rollback_context` |
+
+## First checkpoint run (2026-12-14): tests 1-3 failed, 4-6 passed
+
+- **Result:** the three order tests (valid order, order with cost, return-before-departure) all failed at the
+  `submitRecordProducer` step with "Cannot submit producer". No request was created. The item-visibility tests (4, 5)
+  and the dashboard role-access test (6) passed, so V8 (criteria) and V2 (dashboard permission, as checked by the
+  stand-in) are now proved.
+- **Diagnosis (a hypothesis, not proved):** every test set all the required variables except **Traveler**, which is
+  required and defaults to `javascript:gs.getUserID()`. The Client Test Runner most likely does not resolve that
+  default, so the form's own required check blocks the submit. The client log held nothing more specific.
+- **Fix:** each order now sets Traveler to the ordering user (`${orderer.user}`, which the build turns into a step
+  reference). Tests that name another Traveler are unchanged. This changes the tests only; the item's behavior is
+  unchanged.
+- **Still open:** if the orders still fail after this, the default value is not the cause. Whether the default really
+  fills in for a person in a real browser is a manual smoke check (quickstart section 4).
+- **Not yet redeployed.** Waiting for the owner's approval.
