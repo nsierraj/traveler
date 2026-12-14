@@ -125,3 +125,16 @@ together when the owner returns.
   refusal message and no "Record not found" banner, and a valid order still links to the created request. So the
   post-insert script does run on a refused insert, and the redirect properties work from it. The Employee Center page
   id was accepted by the platform in that test.
+
+## Dashboard check (2026-12-14): scores correct, both lists showed "Unknown error occurred"
+
+- **Proved by the owner's screenshot:** the five scores read 9, 3, 2, 1 and 3, matching the instance (V1 partly: the
+  scores and the zero-safe setting; the module opens the dashboard, V3).
+- **Failure:** W6 and W7 (the `list-simple` widgets) showed "Unknown error occurred".
+- **Likely cause (not proved):** the SDK docs say the install fills in a partial `componentProps`, but the stored
+  widget props hold only the keys I wrote, while the platform's own list-simple widgets carry about 30 more
+  (`highlightContent`, `groupByField`, the `hide*` toggles, `maxCharLimit` and others). A list that expects
+  `highlightContent.patterns` and finds nothing would fail like this. The score widgets worked with partial props.
+- **Fix:** both lists now spell out the full set of keys, copied from platform widgets. Links stay on (to open a
+  request), inline editing and the row selector are off (the dashboard is read-only).
+- Not yet redeployed.
