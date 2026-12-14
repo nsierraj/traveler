@@ -177,3 +177,14 @@ together when the owner returns.
 
 - **PROVED by the owner (2026-12-14), quickstart row 5 (V2, SC-004):** as a Traveler user with no coordinator role the
   module is not shown and the direct URL shows no dashboard and no counts. The role permission is enough.
+
+## Final: Employee Center checks (2026-12-14), quickstart section 4 rows 7 to 12 all passed
+
+- Rows 7 to 12 were done by the owner in Employee Center and all passed: the item shows for a Traveler user (V7) and
+  not for a user with no app role (V8, now proved in the real portal as well as by ATF); timed domestic and
+  international orders; the policies show and hide fields as designed (V10), with each select starting blank;
+  the refusals, including the redirect back to the order form.
+- **Verification register V1 to V10: all cleared.** Feature 002 is complete: T015 and T035 are done, 36 of 36 tasks.
+- Nothing is deferred. Housekeeping outside this feature, for the owner: the ATF properties are still enabled on the
+  dev instance; the owner's two "SC-001" Draft requests are still there; `@types/servicenow/` is gitignored although
+  the SDK docs say to commit it.

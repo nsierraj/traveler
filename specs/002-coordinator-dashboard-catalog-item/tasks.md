@@ -131,13 +131,12 @@ the full dashboard and full variable set are built (constitution v1.2.0, Princip
   a role permission row; the module exists; the record producer, its category, topic and audience criteria
   exist and are active; the two modules and the three new tests are installed. Clears the structural parts of
   V2, V7, V8.
-- [ ] T015 **CHECKPOINT decision** [DEFERRED-TO-OWNER for the run itself]: the checkpoint ATF tests and the manual
+- [X] T015 **CHECKPOINT decision** [DEFERRED-TO-OWNER for the run itself]: the checkpoint ATF tests and the manual
   smoke (V1 dashboard date window and zero scores; V3 module opens the dashboard; V7 item visible in Employee
   Center) need a browser Client Test Runner and a person. **Unattended variant**: continue into Phase 3 on the
   strength of T014's structural verification, and record in `decisions.md` that V1 to V9 are NOT yet proved and
   which later tasks depend on each. Any failure the owner finds is fixed in a follow-up.
-  **Status 2026-12-14:** the checkpoint ATF tests now pass (V4 to V6, V8, V9, and the dashboard role check). Still open
-  by hand: V1 (dashboard zero scores and date window), V3 (module opens the dashboard), V7 (item in Employee Center).
+  **Status 2026-12-14:** the checkpoint ATF tests now pass (V4 to V6, V8, V9, and the dashboard role check). All three were cleared by hand on 2026-12-14 (see decisions.md).
 
 **Checkpoint**: skeleton built, deployed and structurally verified. User stories may begin.
 
@@ -286,7 +285,7 @@ request, the awaiting list isn't empty and the 90-day list has entries.
 - [X] T034 [DEFERRED-TO-OWNER; done 2026-12-14: 48 of 48 active tests passed, 5 inactive] Run the whole "Traveler Regression" suite from the instance UI with the Client Test
   Runner open (needs `sn_atf.runner.enabled`). Every test must pass (quickstart.md §3). Failures are fixed on a
   follow-up branch.
-- [ ] T035 [DEFERRED-TO-OWNER] Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006), including the
+- [X] T035 [DEFERRED-TO-OWNER; done 2026-12-14, all rows passed] Run the manual smoke checks in quickstart.md §4 (SC-001 to SC-006), including the
   verification-register rows that only a person can clear: V1 (dashboard zero scores and date window), V3 (module
   opens the dashboard), V7 (item found in Employee Center), V10 (per-policy show/hide); and that after a refused order the employee keeps what they typed (spec edge case).
 - [X] T036 Finish `decisions.md` (every judgment call, every deploy, every unverified item and what depends on
