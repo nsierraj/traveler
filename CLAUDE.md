@@ -144,6 +144,18 @@ every integration problem surfaced at once.
   modules use exactly this; the sys_id comes from `keys.ts` and can't be interpolated.
 - **Catalog ATF steps** take variables as `IO:<variable sys_id>=<value>^...^EQ`. The variable sys_ids are in
   `keys.ts` (stable). Read them from there, not from `dist/`: a failed build clears `dist/`.
+- **Catalog UI policies with `reverseIfFalse`**: never write `mandatory: false` on an action. The reverse of "not
+  mandatory" is "mandatory", so the hidden variable blocked every order. Omit `mandatory` (built as `ignore`).
+- **Select box variables** pre-select their first choice unless `includeNone: true`, so a "required" select never
+  prompts. Set it on every select that should start blank.
+- **Reference variable defaults** (`javascript:gs.getUserID()`) are not resolved by the ATF Client Test Runner; tests set
+  the value from the created user (`${orderer.user}`).
+- **A refused insert shows as a failed submit step in ATF** ("Target record was not generated"); there is no assert for
+  it, so server-side refusals are manual checks. Only client-blocked refusals can use
+  `form_submission_cancelled_in_browser`.
+- **Record producer redirect**: by default it goes to the generated record, which does not exist after a refusal
+  ("Record not found"). Setting `producer.redirect` and `producer.portal_redirect` from the post-insert script works
+  (proved), and the post-insert script does run on a refused insert, so it must re-read the record before using it.
 - **Shell**: in zsh a command stored in a variable (`Q="npx ..."; $Q ...`) is not word-split. Use a function.
 - **Unattended runs**: judgment calls go in the feature's `decisions.md`; browser-runner ATF runs and manual smoke
   checks are left for the owner; the implementation PR is not merged.

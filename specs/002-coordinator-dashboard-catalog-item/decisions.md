@@ -120,3 +120,8 @@ together when the owner returns.
   script instead (it would need to keep the success link) or leaving the banner.
 - The item's sys_id is written into the module as a constant, because a `.ts` module can't read `keys.ts` keys. It is
   the stable id of key `request-tour-travel`; if that key is ever renamed this redirect breaks.
+
+- **PROVED by the owner (2026-12-14):** after the redeploy, a refused order lands back on the order form with the
+  refusal message and no "Record not found" banner, and a valid order still links to the created request. So the
+  post-insert script does run on a refused insert, and the redirect properties work from it. The Employee Center page
+  id was accepted by the platform in that test.
