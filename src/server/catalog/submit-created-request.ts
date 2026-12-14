@@ -17,7 +17,10 @@ export function submitCreatedRequest(producer: unknown, current: { isValidRecord
     const sysId = request.getUniqueValue()
     if (!sysId) return
     const saved = new GlideRecord('x_2344505_traveler_request')
-    if (!saved.get(sysId)) return
+    if (!saved.get(sysId)) {
+        returnToOrderForm(producer)
+        return
+    }
 
     try {
         request.setValue('state', 'submitted')
@@ -26,10 +29,23 @@ export function submitCreatedRequest(producer: unknown, current: { isValidRecord
             return
         }
         discardDraft(sysId)
+        returnToOrderForm(producer)
     } catch (e) {
         gs.error(`Tour travel order could not be submitted: ${e}`)
         discardDraft(sysId)
+        returnToOrderForm(producer)
     }
+}
+
+// The producer redirects to the generated record by default, which shows "Record not found" after a refused order.
+// Send the user back to the order form instead (the refusal message is already on the page). The Service Portal /
+// Employee Center link is relative so it stays in the portal the user is in. The id is the item's stable sys_id
+// (key 'request-tour-travel' in src/fluent/generated/keys.ts). Not provable with ATF; checked by hand (quickstart row 11).
+const ORDER_FORM_ID = '28f167cede9247d6b2855fca96866333'
+function returnToOrderForm(producer: unknown) {
+    const target = producer as { redirect?: string; portal_redirect?: string }
+    target.redirect = `com.glideapp.servicecatalog_cat_item_view.do?sysparm_id=${ORDER_FORM_ID}`
+    target.portal_redirect = `?id=sc_cat_item&sys_id=${ORDER_FORM_ID}`
 }
 
 function discardDraft(sysId: string) {

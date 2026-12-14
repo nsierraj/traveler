@@ -105,3 +105,18 @@ together when the owner returns.
   opens the dashboard; V7 the item shows in Employee Center (ATF used the standard catalog UI); V10 the policies
   show and hide as designed in a real form; the server-refusal checks (row 11); and the "Record not found" banner
   decision.
+
+## "Record not found" banner after a refused order (2026-12-14)
+
+- **Owner's choice:** send the user back to the order form, not to a list and not "leave as is".
+- **Change:** in `src/server/catalog/submit-created-request.ts`, when the new request was not saved (a rule refused the
+  insert) or the submit step failed and the Draft was deleted, the script sets `producer.redirect` (standard UI) and
+  `producer.portal_redirect` (Service Portal / Employee Center, relative link) to the order form. A successful order
+  still redirects to the created request (FR-013). The redirect properties are from the ServiceNow docs, which show
+  them set in the producer's script; the docs do not say whether they also work from the post-insert script.
+- **UNPROVED, and ATF can't see it:** (1) the post-insert script may not run at all when the insert is refused, in
+  which case the banner stays; (2) the Employee Center page id `sc_cat_item` is from memory of the platform's standard
+  portals. Check by hand (quickstart row 11). If it fails, the next options are setting the redirect in the pre-insert
+  script instead (it would need to keep the success link) or leaving the banner.
+- The item's sys_id is written into the module as a constant, because a `.ts` module can't read `keys.ts` keys. It is
+  the stable id of key `request-tour-travel`; if that key is ever renamed this redirect breaks.
