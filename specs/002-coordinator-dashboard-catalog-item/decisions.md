@@ -174,3 +174,6 @@ together when the owner returns.
   100-percent-coordinator read are proved. Still open on the dashboard: the Traveler-user check (quickstart row 5, V2).
 - **What actually fixed the lists:** the component sys_id (the error), then the extra height (the missing rows). The
   full-props change was not needed, but is harmless and stays.
+
+- **PROVED by the owner (2026-12-14), quickstart row 5 (V2, SC-004):** as a Traveler user with no coordinator role the
+  module is not shown and the direct URL shows no dashboard and no counts. The role permission is enough.
