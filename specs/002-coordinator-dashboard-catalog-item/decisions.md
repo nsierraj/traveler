@@ -78,3 +78,18 @@ together when the owner returns.
   redirects to the created record (`redirectUrl: 'generatedRecord'`) and there isn't one. Cosmetic, but confusing. A
   fix is to redirect somewhere that exists on failure; not done, because it needs a decision on where.
 - Not yet redeployed (the changes are tests only).
+
+## Full suite run (2026-12-14): 47 of 48 passed; the failure was a real item bug
+
+- **Failure:** "a flight with no class is refused". The test expects the form to stop the order in the browser; the form
+  let it through ("Can successfully submit producer").
+- **Cause (confirmed on the instance):** the four Select box variables (Purpose, Transportation, Rental car size,
+  Flight class) were built with `include_none = false`, so the form silently pre-selects the first choice. A required
+  "Flight class" is therefore never empty (it is already "Economy"), and Purpose starts on "Tour Leg" and
+  Transportation on "Flight" without the user choosing. The required rules still held on the server, but the form did
+  not prompt for them, and a rushed user could order the wrong trip type without noticing.
+  The tour and passport refusal tests passed because those variables are text and date, which have no pre-selection.
+- **Fix:** `includeNone: true` on the four select boxes, so each starts blank and the required rules prompt.
+- **Needs a manual look (quickstart row 10):** that each select now starts on a blank choice and that Transportation
+  is still required.
+- Not yet redeployed.

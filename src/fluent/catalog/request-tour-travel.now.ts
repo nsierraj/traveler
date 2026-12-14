@@ -57,6 +57,7 @@ export const requestTourTravel = CatalogItemRecordProducer({
         }),
         purpose: SelectBoxVariable({
             question: 'Purpose',
+            includeNone: true,
             mapToField: true,
             field: 'purpose',
             choices: {
@@ -90,6 +91,7 @@ export const requestTourTravel = CatalogItemRecordProducer({
         }),
         transportation: SelectBoxVariable({
             question: 'Transportation',
+            includeNone: true,
             mandatory: true,
             mapToField: true,
             field: 'transportation',
@@ -102,6 +104,7 @@ export const requestTourTravel = CatalogItemRecordProducer({
         }),
         rental_car_size: SelectBoxVariable({
             question: 'Rental car size',
+            includeNone: true,
             mapToField: true,
             field: 'rental_car_size',
             choices: {
@@ -139,6 +142,7 @@ export const requestTourTravel = CatalogItemRecordProducer({
         }),
         flight_class: SelectBoxVariable({
             question: 'Flight class',
+            includeNone: true,
             mapToField: true,
             field: 'flight_class',
             choices: {
