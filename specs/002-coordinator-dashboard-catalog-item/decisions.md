@@ -138,3 +138,18 @@ together when the owner returns.
 - **Fix:** both lists now spell out the full set of keys, copied from platform widgets. Links stay on (to open a
   request), inline editing and the row selector are off (the dashboard is read-only).
 - Not yet redeployed.
+
+## Dashboard check, second look (2026-12-14): the full props were NOT the cause
+
+- The redeploy with the full props changed nothing: both lists still showed "Unknown error occurred". My earlier
+  diagnosis was wrong. I stopped guessing and read the instance error log instead.
+- **Evidence:** `PAR_METADATA_SERVICE: Failed to build toolbox entry for outstanding macroponent list-simple`, logged
+  each time the dashboard opened. On the instance, the five score widgets store the component's **sys_id**
+  (`d24d53f6...`), but the two lists stored the **literal text `list-simple`**. The SDK docs say a kebab-case name is
+  accepted; for `list-simple` it is not resolved to the component, so the dashboard cannot build the widget.
+- **Fix:** both lists now use the sys_id of the platform's "List - Simple" component (`2b1c0808...`), the same value
+  the platform's own list widgets store. The full props from the earlier fix stay: they match the platform's widgets
+  and do no harm, but they were not the fix.
+- Lesson for CLAUDE.md: after deploying a dashboard, compare the stored `component` of each widget; a widget that
+  still holds its kebab name instead of an id will not render. Check `syslog` for `PAR_METADATA_SERVICE`.
+- Not yet redeployed.

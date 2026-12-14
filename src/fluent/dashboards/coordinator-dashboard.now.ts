@@ -146,7 +146,9 @@ export const coordinatorDashboard = Dashboard({
                 {
                     $id: Now.ID['coordinator-dashboard-w6-awaiting-list'],
                     name: 'Awaiting a decision',
-                    component: 'list-simple',
+                    // The sys_id of the platform's "List - Simple" component. The name 'list-simple' is stored as plain text and the
+                    // dashboard cannot resolve it (lists showed "Unknown error occurred"); the platform's own widgets use this id.
+                    component: '2b1c080881e05dc63b917044290b233f',
                     componentProps: {
                         listTitle: 'Awaiting a decision',
                         table: TABLE,
@@ -194,7 +196,9 @@ export const coordinatorDashboard = Dashboard({
                 {
                     $id: Now.ID['coordinator-dashboard-w7-upcoming'],
                     name: 'Departing in the next 90 days',
-                    component: 'list-simple',
+                    // The sys_id of the platform's "List - Simple" component. The name 'list-simple' is stored as plain text and the
+                    // dashboard cannot resolve it (lists showed "Unknown error occurred"); the platform's own widgets use this id.
+                    component: '2b1c080881e05dc63b917044290b233f',
                     componentProps: {
                         listTitle: 'Departing in the next 90 days',
                         table: TABLE,
