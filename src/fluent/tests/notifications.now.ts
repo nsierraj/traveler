@@ -783,3 +783,386 @@ export const notifyNoAddressTest = Test(
         })
     }
 )
+
+// US2 scenarios 1, 2 and 4.
+export const notifyResubmitTest = Test(
+    {
+        $id: Now.ID['atf-notify-resubmit'],
+        name: 'Traveler email: each submission tells the team, a draft save does not',
+        description: 'Save a draft, submit, reject and resubmit; the team member gets exactly two emails',
+        failOnServerError: false,
+    },
+    (atf) => {
+        const member = atf.server.createUser({
+            $id: Now.ID['atf-notify-resubmit-member-user'],
+            firstName: 'Member',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.member@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-resubmit-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        const submitter = atf.server.createUser({
+            $id: Now.ID['atf-notify-resubmit-submitter-user'],
+            firstName: 'Submitter',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.submitter@example.org' },
+        })
+        const rec = atf.server.recordInsert({
+            $id: Now.ID['atf-notify-resubmit-insert'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF notify resubmit',
+                artist: 'ATF Act',
+                traveler: submitter.user,
+                purpose: 'promo',
+                destination_city: 'Nashville',
+                departure_date: '2031-03-10',
+                return_date: '2031-03-12',
+                transportation: 'car_rental',
+                rental_car_size: 'mid_size',
+                international: true,
+                passport_expiration: '2033-11-23',
+                estimated_cost: '48213.57',
+                business_justification: 'Zebra quartz justification for the mail check',
+            },
+        })
+        // A Draft save tells nobody: the exact count at the end would include an email from this save.
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-notify-resubmit-draft-save'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: { destination_city: 'Knoxville' },
+            assert: 'record_successfully_updated',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-resubmit-submit-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-resubmit-submit'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-resubmit-submitted'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'state=submitted',
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-resubmit-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-needs-review'),
+            table: TABLE,
+            conditions: `instance=${rec.record_id}^recipientsLIKEatf.notify.member@example.org^bodyLIKEKnoxville^EQ`,
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-notify-resubmit-imp-member'], user: member.user })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-resubmit-reject-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-resubmit-reject'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-reject-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-resubmit-rejected'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'state=rejected',
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-notify-resubmit-imp-submitter'], user: submitter.user })
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-notify-resubmit-fix'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: { destination_city: 'Memphis' },
+            assert: 'record_successfully_updated',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-resubmit-again-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-resubmit-again'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-resubmit-resubmitted'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'state=submitted',
+        })
+        // Waits for the second email: only it has the corrected city.
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-resubmit-email-again'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-needs-review'),
+            table: TABLE,
+            conditions: `instance=${rec.record_id}^recipientsLIKEatf.notify.member@example.org^bodyLIKEMemphis^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-resubmit-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var problems = new x_2344505_traveler.TravelerMailChecks().check('ATF notify resubmit', {
+                subject: 'A travel request needs your review',
+                to: ['atf.notify.member@example.org'],
+                times: 2,
+                team: true,
+                unrelated: 'atf.notify.unrelated@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            assertEqual({ name: 'email problems', shouldbe: '', value: problems });
+            return problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)
+
+
+// US2 scenario 5.
+export const notifyJoinTeamTest = Test(
+    {
+        $id: Now.ID['atf-notify-join'],
+        name: 'Traveler email: joining the team gives access and emails',
+        description: 'Add a user to the team; the user gets the email, reads the request and approves it',
+        failOnServerError: false,
+    },
+    (atf) => {
+        const joiner = atf.server.createUser({
+            $id: Now.ID['atf-notify-join-joiner-user'],
+            firstName: 'Joiner',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.joiner@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-join-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        atf.server.recordInsert({
+            $id: Now.ID['atf-notify-join-add'],
+            table: 'sys_user_grmember',
+            fieldValues: { user: joiner.user, group: tourCoordinatorsGroup.$id },
+            enforceSecurity: false,
+        })
+        const submitter = atf.server.createUser({
+            $id: Now.ID['atf-notify-join-submitter-user'],
+            firstName: 'Submitter',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.submitter@example.org' },
+        })
+        const rec = atf.server.recordInsert({
+            $id: Now.ID['atf-notify-join-insert'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF notify joined',
+                artist: 'ATF Act',
+                traveler: submitter.user,
+                purpose: 'promo',
+                destination_city: 'Nashville',
+                departure_date: '2031-03-10',
+                return_date: '2031-03-12',
+                transportation: 'car_rental',
+                rental_car_size: 'mid_size',
+                international: true,
+                passport_expiration: '2033-11-23',
+                estimated_cost: '48213.57',
+                business_justification: 'Zebra quartz justification for the mail check',
+            },
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-join-submit-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-join-submit'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-join-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-needs-review'),
+            table: TABLE,
+            conditions: `instance=${rec.record_id}^recipientsLIKEatf.notify.joiner@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-join-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var problems = new x_2344505_traveler.TravelerMailChecks().check('ATF notify joined', {
+                subject: 'A travel request needs your review',
+                to: ['atf.notify.joiner@example.org'],
+                team: true,
+                unrelated: 'atf.notify.unrelated@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            assertEqual({ name: 'email problems', shouldbe: '', value: problems });
+            return problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        // Added to the team: can read a request of someone else and decide it.
+        atf.server.impersonate({ $id: Now.ID['atf-notify-join-imp'], user: joiner.user })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-join-can-read'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'titleISNOTEMPTY',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-join-approve-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-join-approve'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-approve-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-join-approved'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'state=approved',
+        })
+    }
+)
+
+// US2 scenario 6.
+export const notifyLeaveTeamTest = Test(
+    {
+        $id: Now.ID['atf-notify-leave'],
+        name: 'Traveler email: leaving the team removes access and emails',
+        description: 'Add and remove a user; the user gets no email and cannot read or change the request',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-leave-stayer-user'],
+            firstName: 'Stayer',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.stayer@example.org' },
+            impersonate: false,
+        })
+        const leaver = atf.server.createUser({
+            $id: Now.ID['atf-notify-leave-leaver-user'],
+            firstName: 'Leaver',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.leaver@example.org' },
+            impersonate: false,
+        })
+        // Added and removed before any impersonation, so the runner does both. The app cannot do either.
+        const membership = atf.server.recordInsert({
+            $id: Now.ID['atf-notify-leave-add'],
+            table: 'sys_user_grmember',
+            fieldValues: { user: leaver.user, group: tourCoordinatorsGroup.$id },
+            enforceSecurity: false,
+        })
+        atf.server.recordDelete({
+            $id: Now.ID['atf-notify-leave-remove'],
+            table: 'sys_user_grmember',
+            recordId: membership.record_id,
+            enforceSecurity: false,
+            assert: 'record_successfully_deleted',
+        })
+        const submitter = atf.server.createUser({
+            $id: Now.ID['atf-notify-leave-submitter-user'],
+            firstName: 'Submitter',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.submitter@example.org' },
+        })
+        const rec = atf.server.recordInsert({
+            $id: Now.ID['atf-notify-leave-insert'],
+            table: TABLE,
+            fieldValues: {
+                title: 'ATF notify after leaving',
+                artist: 'ATF Act',
+                traveler: submitter.user,
+                purpose: 'promo',
+                destination_city: 'Nashville',
+                departure_date: '2031-03-10',
+                return_date: '2031-03-12',
+                transportation: 'car_rental',
+                rental_car_size: 'mid_size',
+                international: true,
+                passport_expiration: '2033-11-23',
+                estimated_cost: '48213.57',
+                business_justification: 'Zebra quartz justification for the mail check',
+            },
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-notify-leave-submit-open'],
+            table: TABLE,
+            recordId: rec.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-notify-leave-submit'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-leave-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-needs-review'),
+            table: TABLE,
+            conditions: `instance=${rec.record_id}^recipientsLIKEatf.notify.stayer@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-leave-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var problems = new x_2344505_traveler.TravelerMailChecks().check('ATF notify after leaving', {
+                subject: 'A travel request needs your review',
+                to: ['atf.notify.stayer@example.org'],
+                team: true,
+                unrelated: 'atf.notify.leaver@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            assertEqual({ name: 'email problems', shouldbe: '', value: problems });
+            return problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        // Removed from the team: no longer reads or changes a request of someone else.
+        atf.server.impersonate({ $id: Now.ID['atf-notify-leave-imp'], user: leaver.user })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-leave-cannot-read'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: 'titleISNOTEMPTY',
+            assert: 'record_not_found',
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-leave-cannot-change'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var has = gs.hasRole('x_2344505_traveler.coordinator');
+            assertEqual({ name: 'former member has the coordinator role', shouldbe: false, value: has });
+            return !has;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)

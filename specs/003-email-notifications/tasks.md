@@ -154,13 +154,13 @@ gets one email per decision.
 **Independent Test**: submit as a traveler; each member gets one email and nobody else does. Reject and
 resubmit; they are told again.
 
-- [ ] T020 [US2] Add tests to `src/fluent/tests/notifications.now.ts` for spec US2 scenarios 1, 2, 4, 5 and 6:
+- [X] T020 [US2] Add tests to `src/fluent/tests/notifications.now.ts` for spec US2 scenarios 1, 2, 4, 5 and 6:
   resubmission notifies again, a Draft save does not, a user added to the team gains read access and emails,
   and a removed member (delete the `sys_user_grmember` row) loses both. Include the content check and the recipient check.
-- [ ] T021 [US2] Extend the T014 catalog order test in `src/fluent/tests/notifications.now.ts` for spec US2
+- [X] T021 [US2] Extend the T014 catalog order test in `src/fluent/tests/notifications.now.ts` for spec US2
   scenario 3: an Employee Center order produces Needs review. Include the content check and the recipient
   check.
-- [ ] T022 [US2] Correct the Needs review definition in
+- [X] T022 [US2] Correct the Needs review definition in
   `src/fluent/notifications/travel-request-notifications.now.ts` for anything T020 and T021 show, and add the
   tests to `src/fluent/tests/suite.now.ts`.
 
