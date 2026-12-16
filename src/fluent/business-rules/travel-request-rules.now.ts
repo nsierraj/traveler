@@ -4,6 +4,7 @@ import { assignModel } from '../../server/state-model/assign-model'
 import { enforceTransition } from '../../server/state-model/enforce-transition'
 import { clearInapplicableFields } from '../../server/travel-request/clear-inapplicable-fields'
 import { validateTravelRequest } from '../../server/travel-request/validate-travel-request'
+import { resetMarkers } from '../../server/notifications/reset-markers'
 
 const TABLE = 'x_2344505_traveler_request'
 
@@ -41,6 +42,19 @@ export const enforceStateTransitions = BusinessRule({
     order: 50,
     script: enforceTransition,
     description: 'Blocks state changes the Travel Request Lifecycle state model does not allow',
+})
+
+// Update: each submission starts the reminder and escalation markers again (order 70).
+export const resetNotificationMarkers = BusinessRule({
+    $id: Now.ID['travel-request-reset-notification-markers'],
+    name: 'Travel Request: Reset notification markers',
+    table: TABLE,
+    when: 'before',
+    action: ['update'],
+    filterCondition: 'stateCHANGESTOsubmitted^EQ',
+    order: 70,
+    script: resetMarkers,
+    description: 'Clears the reminder and escalation markers when a request is submitted or resubmitted',
 })
 
 // Insert and update: blank inapplicable values first (order 100), then validate (order 200) so the

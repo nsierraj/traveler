@@ -112,5 +112,8 @@ export const x_2344505_traveler_request = Table({
             label: 'State model',
             referenceTable: 'sttrm_model',
         }),
+        // Send-once markers for the daily checks (specs/003-email-notifications/data-model.md).
+        reminder_sent_for: DateColumn({ label: 'Reminder sent for' }),
+        escalation_sent: BooleanColumn({ label: 'Escalation sent', default: false }),
     },
 })
