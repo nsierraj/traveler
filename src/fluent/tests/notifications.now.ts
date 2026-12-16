@@ -6,6 +6,10 @@ import { tourCoordinatorsGroup } from '../groups/tour-coordinators.now'
 // reserved example.org addresses. Every request is international with a distinctive justification, passport
 // date 2033-11-23 and cost 48213.57, so TravelerMailChecks can show none of them reach an email. Each test
 // runs the ATF email step first and then checks every email of the request.
+//
+// A request for someone else is inserted with the submitter as traveler and then updated: the ATF Record Insert
+// step refuses an international request that names another traveler, although the form accepts it
+// (specs/003-email-notifications/decisions.md).
 const TABLE = 'x_2344505_traveler_request'
 
 // Foundational smoke test: the team membership gives the role and receives "needs review", including a member
@@ -324,7 +328,7 @@ export const notifyApprovedTest = Test(
             fieldValues: { email: 'atf.notify.traveler@example.org' },
             impersonate: false,
         })
-        atf.server.createUser({
+        const submitter = atf.server.createUser({
             $id: Now.ID['atf-notify-approved-submitter-user'],
             firstName: 'Submitter',
             lastName: 'Tester',
@@ -337,7 +341,7 @@ export const notifyApprovedTest = Test(
             fieldValues: {
                 title: 'ATF notify approved',
                 artist: 'ATF Act',
-                traveler: traveler.user,
+                traveler: submitter.user,
                 purpose: 'promo',
                 destination_city: 'Nashville',
                 departure_date: '2031-03-10',
@@ -349,6 +353,19 @@ export const notifyApprovedTest = Test(
                 estimated_cost: '48213.57',
                 business_justification: 'Zebra quartz justification for the mail check',
             },
+        })
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-notify-approved-set-traveler'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: { traveler: traveler.user },
+            assert: 'record_successfully_updated',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-approved-stored'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: `traveler=${traveler.user}^international=true^passport_expirationISNOTEMPTY^departure_dateISNOTEMPTY`,
         })
         atf.form.openExistingRecord({
             $id: Now.ID['atf-notify-approved-submit-open'],
@@ -444,7 +461,7 @@ export const notifyRejectedTest = Test(
             fieldValues: { email: 'atf.notify.traveler@example.org' },
             impersonate: false,
         })
-        atf.server.createUser({
+        const submitter = atf.server.createUser({
             $id: Now.ID['atf-notify-rejected-submitter-user'],
             firstName: 'Submitter',
             lastName: 'Tester',
@@ -457,7 +474,7 @@ export const notifyRejectedTest = Test(
             fieldValues: {
                 title: 'ATF notify rejected',
                 artist: 'ATF Act',
-                traveler: traveler.user,
+                traveler: submitter.user,
                 purpose: 'promo',
                 destination_city: 'Nashville',
                 departure_date: '2031-03-10',
@@ -469,6 +486,19 @@ export const notifyRejectedTest = Test(
                 estimated_cost: '48213.57',
                 business_justification: 'Zebra quartz justification for the mail check',
             },
+        })
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-notify-rejected-set-traveler'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: { traveler: traveler.user },
+            assert: 'record_successfully_updated',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-rejected-stored'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: `traveler=${traveler.user}^international=true^passport_expirationISNOTEMPTY^departure_dateISNOTEMPTY`,
         })
         atf.form.openExistingRecord({
             $id: Now.ID['atf-notify-rejected-submit-open'],
@@ -661,7 +691,7 @@ export const notifyNoAddressTest = Test(
             lastName: 'Tester',
             impersonate: false,
         })
-        atf.server.createUser({
+        const submitter = atf.server.createUser({
             $id: Now.ID['atf-notify-no-address-submitter-user'],
             firstName: 'Submitter',
             lastName: 'Tester',
@@ -674,7 +704,7 @@ export const notifyNoAddressTest = Test(
             fieldValues: {
                 title: 'ATF notify no address',
                 artist: 'ATF Act',
-                traveler: traveler.user,
+                traveler: submitter.user,
                 purpose: 'promo',
                 destination_city: 'Nashville',
                 departure_date: '2031-03-10',
@@ -686,6 +716,19 @@ export const notifyNoAddressTest = Test(
                 estimated_cost: '48213.57',
                 business_justification: 'Zebra quartz justification for the mail check',
             },
+        })
+        atf.server.recordUpdate({
+            $id: Now.ID['atf-notify-no-address-set-traveler'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: { traveler: traveler.user },
+            assert: 'record_successfully_updated',
+        })
+        atf.server.recordValidation({
+            $id: Now.ID['atf-notify-no-address-stored'],
+            table: TABLE,
+            recordId: rec.record_id,
+            fieldValues: `traveler=${traveler.user}^international=true^passport_expirationISNOTEMPTY^departure_dateISNOTEMPTY`,
         })
         atf.form.openExistingRecord({
             $id: Now.ID['atf-notify-no-address-submit-open'],

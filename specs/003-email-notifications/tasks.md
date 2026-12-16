@@ -44,6 +44,11 @@ US3 (P2, reminder) → US4 (P2, escalation) → US5 (P3, preferences).
 - **Recipient check** (SC-005, constitution V): create an unrelated user with an email address. For each
   notification under test, `recipients`, `copied` and `blind_copied` together hold exactly the expected
   addresses, and the unrelated user appears in no row.
+- For a request whose traveler is not the signed-in user, insert it with the signed-in user as traveler, then
+  `recordUpdate` the traveler while it is Draft, then check the stored values (see `decisions.md`). ATF Record
+  Insert refuses the international one-step version.
+- Add each new email test to both suites in `src/fluent/tests/suite.now.ts`: "Traveler Regression" and
+  "Traveler Email Notifications".
 - Both checks are in the `TravelerMailChecks` Script Include (`src/fluent/script-includes/mail-checks.js`):
   `check(title, { subject, to, times, team, unrelated })` and `count(title, subject)`.
 
@@ -135,7 +140,7 @@ gets one email per decision.
   `generationType: 'engine'`, `onRecordUpdate: true`, conditions `stateCHANGESTOapproved^EQ` and
   `stateCHANGESTOrejected^EQ`, `recipientFields: ['submitted_by', 'traveler']`, not mandatory. Add the tests
   to `src/fluent/tests/suite.now.ts`.
-- [ ] T019 [US1] [OWNER] `npm run build`, ask the owner to approve `npm run deploy`, run the notification
+- [X] T019 [US1] [OWNER] `npm run build`, ask the owner to approve `npm run deploy`, run the notification
   tests, and record the results in `specs/003-email-notifications/decisions.md`.
 
 **Checkpoint**: decision emails work on their own.

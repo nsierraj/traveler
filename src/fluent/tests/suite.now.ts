@@ -78,3 +78,21 @@ export const travelerRegressionSuite = TestSuite({
         notifyNoAddressTest,
     ],
 })
+
+// "Traveler Email Notifications": only the feature 003 email tests, for a quicker run while working on emails.
+// The same tests stay in "Traveler Regression". These send real email when outbound email is on.
+export const travelerEmailSuite = TestSuite({
+    $id: Now.ID['traveler-email-suite'],
+    name: 'Traveler Email Notifications',
+    description: 'Email notification tests only: recipients, content, links and triggers',
+    tests: [
+        notifyTeamMemberTest,
+        notifyCatalogOrderTest,
+        notifyReminderEventTest,
+        notifyDailyChecksRunTest,
+        notifyApprovedTest,
+        notifyRejectedTest,
+        notifySelfTravelTest,
+        notifyNoAddressTest,
+    ],
+})
