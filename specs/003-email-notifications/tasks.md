@@ -220,10 +220,10 @@ it and run again; none.
 
 **Independent Test**: turn off Approved for one user; they get nothing and the other recipient still does.
 
-- [ ] T029 [US5] Check all five notifications in
+- [X] T029 [US5] Check all five notifications in
   `src/fluent/notifications/travel-request-notifications.now.ts` against the "Can turn off" column of
   `contracts/notifications.md`, and that each uses the "Traveler" category.
-- [ ] T030 [US5] Find how the instance stores a user's notification opt-out (read-only query). If ATF can
+- [X] T030 [US5] Find how the instance stores a user's notification opt-out (read-only query). If ATF can
   create it, add opt-out tests to `src/fluent/tests/notifications.now.ts` and the suite. If not, record in
   `decisions.md` that T033 covers it by hand.
 

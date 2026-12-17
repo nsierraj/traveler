@@ -33,6 +33,6 @@ Test users need an email address at `example.org`. Coordinator test users are ad
 | Order from Employee Center | "needs review" generated |
 | Read each subject and body | matches [contracts/notifications.md](contracts/notifications.md) |
 | Open the link as a coordinator and as a user with no role | opens; refused |
-| User turns off decision emails; coordinator tries to turn off theirs | honored; not possible |
+| A user who has already received an Approved email opens Notification Preferences, finds Approved under "Traveler", switches it off and then back on; a coordinator tries the same with Needs review | Approved is listed and can be switched off and on; Needs review cannot be switched off |
 | Demo install | no email generated |
 | Real delivery (optional) | see [email-setup.md](email-setup.md) |

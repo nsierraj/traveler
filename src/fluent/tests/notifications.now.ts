@@ -1845,3 +1845,205 @@ export const notifyEscalateAgainTest = Test(
         })
     }
 )
+
+// US5: the preference row is written the way the platform stores an opt-out (notification filter "Unsubscribe").
+// This proves the email engine honours it; finding the switch in the preferences screen is a manual check.
+export const notifyOptOutTest = Test(
+    {
+        $id: Now.ID['atf-notify-optout'],
+        name: 'Traveler email: a decision email can be turned off and a coordinator email cannot',
+        description: 'The traveler turns off approvals and gets none; a coordinator opt-out does not stick',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-optout-traveler-user'],
+            firstName: 'Traveler',
+            lastName: 'Tester',
+            fieldValues: { email: 'atf.notify.traveler@example.org' },
+            impersonate: false,
+        })
+        const member = atf.server.createUser({
+            $id: Now.ID['atf-notify-optout-member-user'],
+            firstName: 'Member',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.member@example.org' },
+            impersonate: false,
+        })
+        const submitter = atf.server.createUser({
+            $id: Now.ID['atf-notify-optout-admin-user'],
+            firstName: 'Admin',
+            lastName: 'Tester',
+            roles: [travelerAdminRole],
+            fieldValues: { email: 'atf.notify.admin@example.org' },
+        })
+        const decided = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-optout-setup'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            function find(table, query) {
+                var record = new GlideRecord(table);
+                record.addEncodedQuery(query);
+                record.orderByDesc('sys_created_on');
+                record.query();
+                return record.next() ? record : null;
+            }
+            var traveler = find('sys_user', 'email=atf.notify.traveler@example.org');
+            var member = find('sys_user', 'email=atf.notify.member@example.org');
+            var filter = find('notification_filter', 'name=Unsubscribe');
+            expect('users and filter found', true, !!(traveler && member && filter));
+            if (!ok) {
+                return false;
+            }
+            // Turns one notification off for one user, then reads back what the platform kept.
+            function turnOff(user, notificationName) {
+                var notification = find('sysevent_email_action', 'name=' + notificationName);
+                var device = find('cmn_notif_device', 'user=' + user.getUniqueValue() + '^type=Email');
+                if (!notification || !device) {
+                    return 'notification or email device not found';
+                }
+                var query = 'user=' + user.getUniqueValue() + '^notification=' + notification.getUniqueValue()
+                    + '^device=' + device.getUniqueValue();
+                var row = find('cmn_notif_message', query);
+                if (row) {
+                    row.setValue('notification_filter', filter.getUniqueValue());
+                    row.update();
+                } else {
+                    row = new GlideRecord('cmn_notif_message');
+                    row.initialize();
+                    row.setValue('user', user.getUniqueValue());
+                    row.setValue('notification', notification.getUniqueValue());
+                    row.setValue('device', device.getUniqueValue());
+                    row.setValue('notification_filter', filter.getUniqueValue());
+                    row.insert();
+                }
+                var stored = find('cmn_notif_message', query);
+                if (!stored) {
+                    return 'no preference row';
+                }
+                return stored.getValue('notification_filter') == filter.getUniqueValue() ? 'off' : 'on';
+            }
+            expect('traveler: approval email', 'off', turnOff(traveler, 'Traveler: Approved'));
+            expect('coordinator: needs review email', 'on', turnOff(member, 'Traveler: Needs review'));
+
+            var request = new GlideRecord('x_2344505_traveler_request');
+            request.initialize();
+            request.setValue('title', 'ATF opt out decided');
+            request.setValue('artist', 'ATF Act');
+            request.setValue('traveler', traveler.getUniqueValue());
+            request.setValue('purpose', 'promo');
+            request.setValue('destination_city', 'Nashville');
+            request.setValue('departure_date', '2031-03-10');
+            request.setValue('return_date', '2031-03-12');
+            request.setValue('transportation', 'car_rental');
+            request.setValue('rental_car_size', 'mid_size');
+            request.setValue('international', true);
+            request.setValue('passport_expiration', '2033-11-23');
+            request.setValue('estimated_cost', '48213.57');
+            request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+            var id = request.insert();
+            request.get(id);
+            request.setValue('state', 'submitted');
+            request.update();
+            request.get(id);
+            expect('first request state', 'submitted', request.getValue('state'));
+            outputs.table = 'x_2344505_traveler_request';
+            outputs.record_id = id;
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-notify-optout-imp-member'], user: member.user })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-optout-approve'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var request = new GlideRecord('x_2344505_traveler_request');
+            request.addQuery('title', 'ATF opt out decided');
+            request.query();
+            request.next();
+            var id = request.getUniqueValue();
+            request.setValue('state', 'approved');
+            request.update();
+            request.get(id);
+            assertEqual({ name: 'first request state', shouldbe: 'approved', value: request.getValue('state') });
+            return request.getValue('state') === 'approved';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-notify-optout-imp-admin'], user: submitter.user })
+        // A second submission after the approval: its email shows the approval event has been handled, so
+        // the missing traveler email above is a real absence.
+        const waiting = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-optout-second'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var traveler = new GlideRecord('sys_user');
+            traveler.addQuery('email', 'atf.notify.traveler@example.org');
+            traveler.orderByDesc('sys_created_on');
+            traveler.query();
+            traveler.next();
+            var request = new GlideRecord('x_2344505_traveler_request');
+            request.initialize();
+            request.setValue('title', 'ATF opt out waiting');
+            request.setValue('artist', 'ATF Act');
+            request.setValue('traveler', traveler.getUniqueValue());
+            request.setValue('purpose', 'promo');
+            request.setValue('destination_city', 'Nashville');
+            request.setValue('departure_date', '2031-04-10');
+            request.setValue('return_date', '2031-04-12');
+            request.setValue('transportation', 'car_rental');
+            request.setValue('rental_car_size', 'mid_size');
+            request.setValue('international', true);
+            request.setValue('passport_expiration', '2033-11-23');
+            request.setValue('estimated_cost', '48213.57');
+            request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+            var id = request.insert();
+            request.get(id);
+            request.setValue('state', 'submitted');
+            request.update();
+            request.get(id);
+            assertEqual({ name: 'second request state', shouldbe: 'submitted', value: request.getValue('state') });
+            outputs.table = 'x_2344505_traveler_request';
+            outputs.record_id = id;
+            return request.getValue('state') === 'submitted';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-optout-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-approved'),
+            table: TABLE,
+            conditions: `instance=${decided.record_id}^recipientsLIKEatf.notify.admin@example.org^EQ`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-optout-sentinel'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-needs-review'),
+            table: TABLE,
+            conditions: `instance=${waiting.record_id}^recipientsLIKEatf.notify.member@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-optout-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var checks = new x_2344505_traveler.TravelerMailChecks();
+            // "unrelated" is the traveler who turned approvals off: they must be on no email of either request.
+            var approval = checks.check('ATF opt out decided', {
+                subject: 'A travel request was approved',
+                to: ['atf.notify.admin@example.org'],
+                unrelated: 'atf.notify.traveler@example.org',
+            });
+            var review = checks.check('ATF opt out decided', {
+                subject: 'A travel request needs your review',
+                to: ['atf.notify.member@example.org'],
+                team: true,
+                unrelated: 'atf.notify.traveler@example.org',
+            });
+            var problems = [approval, review].join(' ').trim();
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            assertEqual({ name: 'approval email problems', shouldbe: '', value: approval });
+            assertEqual({ name: 'coordinator email problems', shouldbe: '', value: review });
+            return problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)
