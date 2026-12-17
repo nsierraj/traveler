@@ -4,7 +4,8 @@
 
 - `npm run build` passes and `keys.ts` is committed.
 - Owner approval to deploy. ATF enabled (`sn_atf.runner.enabled`).
-- Sending may stay off. Check results in **System Logs > Emails**.
+- Check results in **System Logs > Emails**. The tests were run with sending on, so emails really go out;
+  they have not been tried with sending off.
 
 ## Setup
 
@@ -24,6 +25,7 @@ Test users need an email address at `example.org`. Coordinator test users are ad
 | Save as draft, or save without a state change | no email |
 | Daily checks run twice (2031 dates) | one reminder, one escalation |
 | Draft, rejected, or departed requests | neither |
+| Traveler turns off Approved; a coordinator tries to turn off "needs review" | traveler gets none, submitter does; coordinator still gets it |
 | Existing 001 and 002 tests | still pass |
 
 ## Manual

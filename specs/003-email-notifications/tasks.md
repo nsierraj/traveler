@@ -233,7 +233,7 @@ it and run again; none.
 
 ## Phase 8: Polish and verification
 
-- [ ] T031 [P] Update `CLAUDE.md` with the lessons proved here (group role grant, wrapper path, how ATF
+- [X] T031 [P] Update `CLAUDE.md` with the lessons proved here (group role grant, wrapper path, how ATF
   asserts email), and `specs/003-email-notifications/quickstart.md` if a step changed.
 - [ ] T032 [OWNER] `npm run build`, approved `npm run deploy`, then run the whole "Traveler Regression" suite,
   including the 001 and 002 tests.

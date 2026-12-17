@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Traveler** is a ServiceNow scoped application (`x_2344505_traveler`, see `now.config.json`) built with the
 ServiceNow SDK / Fluent. Artists and crew at Glide Records Music, an independent record label, use it to submit
-travel requests for tour dates. Feature 001 (`specs/001-tour-travel-requests/`) is implemented and builds, but
-hasn't been deployed or tested on an instance. Features are developed through Spec Kit (see below).
+travel requests for tour dates. Features 001 (travel requests), 002 (catalog item and dashboard) and 003 (email
+notifications) are built and deployed to a development instance; each `specs/<feature>/decisions.md` says what was
+tested. Features are developed through Spec Kit (see below).
 
 **Read `.specify/memory/constitution.md` before making changes.** It is the binding rule set for this repo. It
 covers Fluent conventions, record identity and deletion, privacy and ACLs, tour-anchored request rules, the build
@@ -163,6 +164,51 @@ every integration problem surfaced at once.
 - **Shell**: in zsh a command stored in a variable (`Q="npx ..."; $Q ...`) is not word-split. Use a function.
 - **Unattended runs**: judgment calls go in the feature's `decisions.md`; browser-runner ATF runs and manual smoke
   checks are left for the owner; the implementation PR is not merged.
+
+## Email notification notes (feature 003)
+
+- **Email recipients take users and groups, not roles.** `Tour Coordinators` (`src/fluent/groups/`) is a `Record` on
+  `sys_user_group` plus one on `sys_group_has_role` with `inherits: true`, so membership grants and removes the
+  coordinator role. Members are added on the instance, never in source.
+- **Coordinator emails are `mandatory` with `forceDelivery`**: a member with notifications disabled still receives
+  them. Decision emails and the reminder can be turned off.
+- **Subjects are fixed text** with no record values. Links come from a mail script that uses
+  `gs.getProperty('glide.servlet.uri')`; in `messageHtml` write it as `\${mail_script:<name>}`.
+- **Queuing an event from the app needs a `CrossScopePrivilege`** on event management. The instance granted access
+  on first use and kept none of it, so it is declared in `src/fluent/events/`. Don't declare test-only reads.
+- **Daily job**: save the "already sent" marker, read it back, and only then queue the event, so a refused save
+  can't repeat an email every day. Older rows may hold no value in a new column, so check it in the loop.
+- **Script Includes load a server module by its versioned path**
+  (`x_2344505_traveler/traveler/0.0.1/src/server/...ts`). A version bump in `package.json` means updating
+  `daily-checks.js`.
+- **Opting out** is a `cmn_notif_message` row (user, notification, email device) whose `notification_filter` is the
+  record named "Unsubscribe". The platform clears that filter on mandatory notifications. Rows appeared with the
+  first email of each kind. Don't set `subscribable: true`: it lets users subscribe to other people's requests.
+
+Testing email with ATF:
+
+- **Test emails are really sent and survive rollback.** Every email wait filters on `instance=<record sys_id>`
+  and the recipient, or an old email satisfies it. Proved with sending on, not off.
+- **Assert content, recipients and absence in a server script** that reads `sys_email` (`TravelerMailChecks`).
+  Before asserting that something was not sent, wait for an email queued later.
+- `sysevent` is not readable from the app, so assert markers and emails, not queued events.
+- **A server script step must return false when an assertion fails**; collect them in an `ok` variable.
+- A script step passes a record to later steps through `outputs.table` and `outputs.record_id`.
+- **ATF Record Insert refused an international request naming another traveler** (the form accepts it; cause
+  unknown). Insert for the signed-in user, then update the traveler.
+- ATF Record Update on a record the user can't read fails with "Unable to find record"; it does not satisfy
+  `record_not_updated`.
+- A group variable in `fieldValues` builds as `[object Object]`; use `.$id`.
+- A form test that stalls until timeout may be a hidden or stuck Client Test Runner window (suspected, not
+  proven). Rerun it alone.
+
+Querying the instance:
+
+- Date filters in encoded queries appear to use the querying user's time zone, while returned values are UTC. A
+  UTC time in a filter can silently return nothing.
+- Step results link to their run through `sys_atf_test_result_item.test_result`.
+- Before a deploy, check `sys_update_xml` for direct changes to the app since the last one, and confirm that the
+  same query without the date filter returns rows.
 
 ## Spec Kit workflow
 
