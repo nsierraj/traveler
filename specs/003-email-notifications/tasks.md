@@ -174,11 +174,11 @@ resubmit; they are told again.
 
 **Independent Test**: run the checks twice for an Approved request departing in 3 days; one reminder.
 
-- [ ] T023 [US3] Add tests to `src/fluent/tests/notifications.now.ts`, calling the wrapper with 2031 dates:
+- [X] T023 [US3] Add tests to `src/fluent/tests/notifications.now.ts`, calling the wrapper with 2031 dates:
   one reminder after two runs; none for Draft, Submitted or Rejected, or for departure in 2 or 4 days; a
   second reminder only after an admin changes the departure date. Reach Approved by updating, not inserting
   (`contracts/daily-checks.md`). Include the content check and the recipient check. Assert that the daily run creates no new Needs review, Approved or Rejected email.
-- [ ] T024 [US3] Implement the reminder check in `src/server/notifications/daily-checks.ts` per
+- [X] T024 [US3] Implement the reminder check in `src/server/notifications/daily-checks.ts` per
   `contracts/daily-checks.md`. Declare the `CrossScopePrivilege` for `Glide API: event management` (execute),
   which `gs.eventQueue` needs (see `decisions.md`). Set
   `data-model.md` `Travel Request.reminder_sent_for` with a normal `update()`, and queue `trip.reminder` only

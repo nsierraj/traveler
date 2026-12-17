@@ -1,4 +1,4 @@
-import { Record } from '@servicenow/sdk/core'
+import { Record, CrossScopePrivilege } from '@servicenow/sdk/core'
 
 // Events the daily checks queue (src/server/notifications/daily-checks.ts). Each sends one notification.
 export const tripReminderEvent = Record({
@@ -23,4 +23,14 @@ export const reviewOverdueEvent = Record({
         description: 'A submitted request is still undecided close to departure',
         fired_by: 'Traveler daily travel request checks',
     },
+})
+
+// The daily checks queue events, which is a platform API outside this scope.
+export const queueEventsPrivilege = CrossScopePrivilege({
+    $id: Now.ID['privilege-event-management'],
+    operation: 'execute',
+    status: 'allowed',
+    targetName: 'Glide API: event management',
+    targetScope: 'global',
+    targetType: 'scriptable',
 })

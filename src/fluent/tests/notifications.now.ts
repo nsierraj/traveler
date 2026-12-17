@@ -1166,3 +1166,328 @@ export const notifyLeaveTeamTest = Test(
         })
     }
 )
+
+// US3 scenarios 1, 2 and 3.
+export const notifyReminderTest = Test(
+    {
+        $id: Now.ID['atf-notify-reminder'],
+        name: 'Traveler email: an approved trip gets one reminder three days before',
+        description: 'Run the checks twice; only the approved trip departing in three days is reminded, once',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-reminder-traveler-user'],
+            firstName: 'Traveler',
+            lastName: 'Tester',
+            fieldValues: { email: 'atf.notify.traveler@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-reminder-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-reminder-member-user'],
+            firstName: 'Member',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.member@example.org' },
+            impersonate: false,
+        })
+        // An app admin may both submit and approve, so the scripts below can reach every state.
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-reminder-admin-user'],
+            firstName: 'Admin',
+            lastName: 'Tester',
+            roles: [travelerAdminRole],
+            fieldValues: { email: 'atf.notify.admin@example.org' },
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-reminder-setup'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var table = 'x_2344505_traveler_request';
+            var traveler = new GlideRecord('sys_user');
+            traveler.addQuery('email', 'atf.notify.traveler@example.org');
+            traveler.orderByDesc('sys_created_on');
+            traveler.query();
+            traveler.next();
+            // Stop here on a wrong lookup, or the requests would name someone else.
+            expect('traveler found', 'atf.notify.traveler@example.org', traveler.getValue('email'));
+            if (!ok) {
+                return false;
+            }
+            function create(title, departure, states) {
+                var request = new GlideRecord(table);
+                request.initialize();
+                request.setValue('title', title);
+                request.setValue('artist', 'ATF Act');
+                request.setValue('traveler', traveler.getUniqueValue());
+                request.setValue('purpose', 'promo');
+                request.setValue('destination_city', 'Nashville');
+                request.setValue('departure_date', departure);
+                request.setValue('return_date', '2031-03-24');
+                request.setValue('transportation', 'car_rental');
+                request.setValue('rental_car_size', 'mid_size');
+                request.setValue('international', true);
+                request.setValue('passport_expiration', '2033-11-23');
+                request.setValue('estimated_cost', '48213.57');
+                request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+                var id = request.insert();
+                for (var i = 0; i < states.length; i++) {
+                    request.get(id);
+                    request.setValue('state', states[i]);
+                    request.update();
+                }
+                request.get(id);
+                expect(title + ' state', states.length ? states[states.length - 1] : 'draft', request.getValue('state'));
+                return id;
+            }
+            create('ATF reminder due', '2031-03-10', ['submitted', 'approved']);
+            create('ATF reminder draft', '2031-03-10', []);
+            create('ATF reminder submitted', '2031-03-10', ['submitted']);
+            create('ATF reminder rejected', '2031-03-10', ['submitted', 'rejected']);
+            create('ATF reminder two days', '2031-03-09', ['submitted', 'approved']);
+            create('ATF reminder four days', '2031-03-11', ['submitted', 'approved']);
+            create('ATF reminder last', '2031-03-20', ['submitted', 'approved']);
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        const run = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-reminder-run'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            checks.run('2031-03-07');
+            checks.run('2031-03-07');
+            function marker(title) {
+                var request = new GlideRecord('x_2344505_traveler_request');
+                request.addQuery('title', title);
+                request.query();
+                request.next();
+                return request.getValue('reminder_sent_for') || 'none';
+            }
+            expect('due: marker', '2031-03-10', marker('ATF reminder due'));
+            expect('draft: marker', 'none', marker('ATF reminder draft'));
+            expect('submitted: marker', 'none', marker('ATF reminder submitted'));
+            expect('rejected: marker', 'none', marker('ATF reminder rejected'));
+            expect('two days: marker', 'none', marker('ATF reminder two days'));
+            expect('four days: marker', 'none', marker('ATF reminder four days'));
+            // Queue one more reminder. Once its email exists, every earlier event has been handled.
+            checks.run('2031-03-17');
+            expect('last: marker', '2031-03-20', marker('ATF reminder last'));
+            var last = new GlideRecord('x_2344505_traveler_request');
+            last.addQuery('title', 'ATF reminder last');
+            last.query();
+            last.next();
+            outputs.table = 'x_2344505_traveler_request';
+            outputs.record_id = last.getUniqueValue();
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-reminder-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-trip-reminder'),
+            table: TABLE,
+            conditions: `instance=${run.record_id}^recipientsLIKEatf.notify.traveler@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-reminder-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerMailChecks();
+            var problems = checks.check('ATF reminder due', {
+                subject: 'Reminder: your trip is coming up',
+                to: ['atf.notify.traveler@example.org'],
+                unrelated: 'atf.notify.unrelated@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            expect('email problems', '', problems);
+            var others = ['draft', 'submitted', 'rejected', 'two days', 'four days'];
+            for (var i = 0; i < others.length; i++) {
+                expect(others[i] + ': reminder emails', 0, checks.count('ATF reminder ' + others[i], 'Reminder: your trip is coming up'));
+            }
+            // The daily run saves the request. That save must not send any other email again.
+            expect('needs review emails', 1, checks.count('ATF reminder due', 'A travel request needs your review'));
+            expect('approved emails', 1, checks.count('ATF reminder due', 'A travel request was approved'));
+            expect('rejected emails', 0, checks.count('ATF reminder due', 'A travel request was rejected'));
+            return ok && problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)
+
+// US3 edge case: departure date changed on an approved request.
+export const notifyReminderMovedTest = Test(
+    {
+        $id: Now.ID['atf-notify-moved'],
+        name: 'Traveler email: a changed departure date gets a new reminder',
+        description: 'Move an approved trip after its reminder; the new date is reminded once',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-moved-traveler-user'],
+            firstName: 'Traveler',
+            lastName: 'Tester',
+            fieldValues: { email: 'atf.notify.traveler@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-moved-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-moved-admin-user'],
+            firstName: 'Admin',
+            lastName: 'Tester',
+            roles: [travelerAdminRole],
+            fieldValues: { email: 'atf.notify.admin@example.org' },
+        })
+        const setup = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-moved-setup'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var table = 'x_2344505_traveler_request';
+            var traveler = new GlideRecord('sys_user');
+            traveler.addQuery('email', 'atf.notify.traveler@example.org');
+            traveler.orderByDesc('sys_created_on');
+            traveler.query();
+            traveler.next();
+            // Stop here on a wrong lookup, or the requests would name someone else.
+            expect('traveler found', 'atf.notify.traveler@example.org', traveler.getValue('email'));
+            if (!ok) {
+                return false;
+            }
+            function create(title, departure, states) {
+                var request = new GlideRecord(table);
+                request.initialize();
+                request.setValue('title', title);
+                request.setValue('artist', 'ATF Act');
+                request.setValue('traveler', traveler.getUniqueValue());
+                request.setValue('purpose', 'promo');
+                request.setValue('destination_city', 'Nashville');
+                request.setValue('departure_date', departure);
+                request.setValue('return_date', '2031-03-24');
+                request.setValue('transportation', 'car_rental');
+                request.setValue('rental_car_size', 'mid_size');
+                request.setValue('international', true);
+                request.setValue('passport_expiration', '2033-11-23');
+                request.setValue('estimated_cost', '48213.57');
+                request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+                var id = request.insert();
+                for (var i = 0; i < states.length; i++) {
+                    request.get(id);
+                    request.setValue('state', states[i]);
+                    request.update();
+                }
+                request.get(id);
+                expect(title + ' state', states.length ? states[states.length - 1] : 'draft', request.getValue('state'));
+                return id;
+            }
+            outputs.table = table;
+            outputs.record_id = create('ATF reminder moved', '2031-03-10', ['submitted', 'approved']);
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            checks.run('2031-03-07');
+            checks.run('2031-03-07');
+            function marker(title) {
+                var request = new GlideRecord('x_2344505_traveler_request');
+                request.addQuery('title', title);
+                request.query();
+                request.next();
+                return request.getValue('reminder_sent_for') || 'none';
+            }
+            expect('first date: marker', '2031-03-10', marker('ATF reminder moved'));
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        // The first email must exist before the trip changes, or both would show the new destination.
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-moved-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-trip-reminder'),
+            table: TABLE,
+            conditions: `instance=${setup.record_id}^recipientsLIKEatf.notify.traveler@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-moved-change'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var request = new GlideRecord('x_2344505_traveler_request');
+            request.addQuery('title', 'ATF reminder moved');
+            request.query();
+            request.next();
+            request.setValue('departure_date', '2031-03-12');
+            request.setValue('destination_city', 'Memphis');
+            request.update();
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            function marker(title) {
+                var request = new GlideRecord('x_2344505_traveler_request');
+                request.addQuery('title', title);
+                request.query();
+                request.next();
+                return request.getValue('reminder_sent_for') || 'none';
+            }
+            checks.run('2031-03-07');
+            expect('five days before the new date', '2031-03-10', marker('ATF reminder moved'));
+            checks.run('2031-03-09');
+            checks.run('2031-03-09');
+            expect('three days before the new date', '2031-03-12', marker('ATF reminder moved'));
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-moved-email-again'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-trip-reminder'),
+            table: TABLE,
+            conditions: `instance=${setup.record_id}^recipientsLIKEatf.notify.traveler@example.org^bodyLIKEMemphis^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-moved-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var problems = new x_2344505_traveler.TravelerMailChecks().check('ATF reminder moved', {
+                subject: 'Reminder: your trip is coming up',
+                to: ['atf.notify.traveler@example.org'],
+                times: 2,
+                unrelated: 'atf.notify.unrelated@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            expect('email problems', '', problems);
+            return ok && problems === '';
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)

@@ -5,7 +5,7 @@ import { validationRulesRefuseTest, validationEdgeCasesAcceptedTest, dataPolicie
 import { crossUserVisibilityTest, travelerReadOnlyTest, submitterEditsDraftTest, submitterBlockedWhenSubmittedTest, submitterBlockedWhenApprovedTest, submitterEditsRejectedTest, noRoleUserTest, coordinatorReadsAllTest, adminFullAccessTest, spoofedSubmitterTest, ownershipFieldsLockedTest, travelerWithoutRoleTest } from './access-control.now'
 import { orderValidCarRentalTest, orderWithCostTest, refusedOrderCreatesNothingTest, roleHolderSeesItemTest, noRoleCannotSeeItemTest, orderFlightTest, orderPersonalVehicleTest, orderTourLegTest, orderInternationalTest, orderForSomeoneElseTest, orderStaleValueTest, refusedFlightNoClassTest, refusedTourNoTourNameTest, refusedInternationalNoPassportTest, refusedNegativeMileageTest, refusedPassportTooEarlyTest, refusedShowDateOutsideTripTest, createdRequestPrivacyTest, coordinatorApprovesCatalogRequestTest } from './catalog-item.now'
 import { dashboardReadableByRoleTest, dashboardDataTest, openAwaitingRequestTest } from './dashboard.now'
-import { notifyTeamMemberTest, notifyCatalogOrderTest, notifyReminderEventTest, notifyDailyChecksRunTest, notifyApprovedTest, notifyRejectedTest, notifySelfTravelTest, notifyNoAddressTest, notifyResubmitTest, notifyJoinTeamTest, notifyLeaveTeamTest } from './notifications.now'
+import { notifyTeamMemberTest, notifyCatalogOrderTest, notifyReminderEventTest, notifyDailyChecksRunTest, notifyApprovedTest, notifyRejectedTest, notifySelfTravelTest, notifyNoAddressTest, notifyResubmitTest, notifyJoinTeamTest, notifyLeaveTeamTest, notifyReminderTest, notifyReminderMovedTest } from './notifications.now'
 
 // "Traveler Regression": every ATF test for this app, grouped by area (features 001 to 003). Run it from the
 // instance UI with the Client Test Runner open (needs `sn_atf.runner.enabled`); the CI command additionally needs
@@ -79,6 +79,8 @@ export const travelerRegressionSuite = TestSuite({
         notifyResubmitTest,
         notifyJoinTeamTest,
         notifyLeaveTeamTest,
+        notifyReminderTest,
+        notifyReminderMovedTest,
     ],
 })
 
@@ -100,5 +102,7 @@ export const travelerEmailSuite = TestSuite({
         notifyResubmitTest,
         notifyJoinTeamTest,
         notifyLeaveTeamTest,
+        notifyReminderTest,
+        notifyReminderMovedTest,
     ],
 })
