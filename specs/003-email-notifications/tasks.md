@@ -196,18 +196,18 @@ resubmit; they are told again.
 **Independent Test**: run the checks for a Submitted request departing within 7 days; one escalation. Approve
 it and run again; none.
 
-- [ ] T025 [US4] Add tests to `src/fluent/tests/notifications.now.ts`, calling the wrapper with 2031 dates:
+- [X] T025 [US4] Add tests to `src/fluent/tests/notifications.now.ts`, calling the wrapper with 2031 dates:
   departure today and in 7 days escalate; 8 days and past do not; two runs give one; none after a decision;
   reject and resubmit allows one more. Include the content check and the recipient check. Assert that the daily run creates no new Needs review, Approved or Rejected email.
-- [ ] T026 [US4] Add **Still waiting** to `src/fluent/notifications/travel-request-notifications.now.ts`
+- [X] T026 [US4] Add **Still waiting** to `src/fluent/notifications/travel-request-notifications.now.ts`
   (`generationType: 'event'`, `mandatory: true`, `forceDelivery: true`, the group), per
   `contracts/notifications.md`.
-- [ ] T027 [US4] Implement the escalation check in `src/server/notifications/daily-checks.ts` per
+- [X] T027 [US4] Implement the escalation check in `src/server/notifications/daily-checks.ts` per
   `contracts/daily-checks.md`: set
   `data-model.md` `Travel Request.escalation_sent` with a normal `update()`, and queue `review.overdue` only
   if it succeeds. Add the tests to
   `src/fluent/tests/suite.now.ts`.
-- [ ] T028 [US4] [OWNER] `npm run build`, ask the owner to approve `npm run deploy`, run the notification
+- [X] T028 [US4] [OWNER] `npm run build`, ask the owner to approve `npm run deploy`, run the notification
   tests, and record the results in `specs/003-email-notifications/decisions.md`.
 
 **Checkpoint**: the safety net works.

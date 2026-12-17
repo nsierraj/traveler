@@ -1491,3 +1491,357 @@ export const notifyReminderMovedTest = Test(
         })
     }
 )
+
+// US4 scenarios 1, 2 and 3.
+export const notifyEscalateTest = Test(
+    {
+        $id: Now.ID['atf-notify-escalate'],
+        name: 'Traveler email: an undecided request close to departure is escalated once',
+        description: 'Run the checks twice; only submitted requests departing within seven days are escalated, once',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-escalate-traveler-user'],
+            firstName: 'Traveler',
+            lastName: 'Tester',
+            fieldValues: { email: 'atf.notify.traveler@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-escalate-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-escalate-member-user'],
+            firstName: 'Member',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.member@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-escalate-admin-user'],
+            firstName: 'Admin',
+            lastName: 'Tester',
+            roles: [travelerAdminRole],
+            fieldValues: { email: 'atf.notify.admin@example.org' },
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-escalate-setup'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var table = 'x_2344505_traveler_request';
+            var traveler = new GlideRecord('sys_user');
+            traveler.addQuery('email', 'atf.notify.traveler@example.org');
+            traveler.orderByDesc('sys_created_on');
+            traveler.query();
+            traveler.next();
+            // Stop here on a wrong lookup, or the requests would name someone else.
+            expect('traveler found', 'atf.notify.traveler@example.org', traveler.getValue('email'));
+            if (!ok) {
+                return false;
+            }
+            function create(title, departure, states) {
+                var request = new GlideRecord(table);
+                request.initialize();
+                request.setValue('title', title);
+                request.setValue('artist', 'ATF Act');
+                request.setValue('traveler', traveler.getUniqueValue());
+                request.setValue('purpose', 'promo');
+                request.setValue('destination_city', 'Nashville');
+                request.setValue('departure_date', departure);
+                request.setValue('return_date', '2031-03-24');
+                request.setValue('transportation', 'car_rental');
+                request.setValue('rental_car_size', 'mid_size');
+                request.setValue('international', true);
+                request.setValue('passport_expiration', '2033-11-23');
+                request.setValue('estimated_cost', '48213.57');
+                request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+                var id = request.insert();
+                for (var i = 0; i < states.length; i++) {
+                    request.get(id);
+                    request.setValue('state', states[i]);
+                    request.update();
+                }
+                request.get(id);
+                expect(title + ' state', states.length ? states[states.length - 1] : 'draft', request.getValue('state'));
+                return id;
+            }
+            create('ATF escalate today', '2031-03-01', ['submitted']);
+            create('ATF escalate seven', '2031-03-08', ['submitted']);
+            create('ATF escalate eight', '2031-03-09', ['submitted']);
+            create('ATF escalate past', '2031-02-28', ['submitted']);
+            create('ATF escalate draft', '2031-03-05', []);
+            create('ATF escalate approved', '2031-03-05', ['submitted', 'approved']);
+            create('ATF escalate rejected', '2031-03-05', ['submitted', 'rejected']);
+            create('ATF escalate last', '2031-03-22', ['submitted']);
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        const run = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-escalate-run'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            checks.run('2031-03-01');
+            checks.run('2031-03-01');
+            function request(title) {
+                var found = new GlideRecord('x_2344505_traveler_request');
+                found.addQuery('title', title);
+                found.query();
+                found.next();
+                return found;
+            }
+            function escalated(title) {
+                var value = request(title).getValue('escalation_sent');
+                return value == '1' || value == 'true' ? 'yes' : 'no';
+            }
+            expect('today: escalated', 'yes', escalated('ATF escalate today'));
+            expect('seven days: escalated', 'yes', escalated('ATF escalate seven'));
+            expect('eight days: escalated', 'no', escalated('ATF escalate eight'));
+            expect('past: escalated', 'no', escalated('ATF escalate past'));
+            expect('draft: escalated', 'no', escalated('ATF escalate draft'));
+            expect('approved: escalated', 'no', escalated('ATF escalate approved'));
+            expect('rejected: escalated', 'no', escalated('ATF escalate rejected'));
+            // Queue one more escalation. Once its email exists, every earlier event has been handled.
+            checks.run('2031-03-21');
+            expect('last: escalated', 'yes', escalated('ATF escalate last'));
+            outputs.table = 'x_2344505_traveler_request';
+            outputs.record_id = request('ATF escalate last').getUniqueValue();
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-escalate-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-still-waiting'),
+            table: TABLE,
+            conditions: `instance=${run.record_id}^recipientsLIKEatf.notify.member@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-escalate-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerMailChecks();
+            var due = ['today', 'seven'];
+            for (var i = 0; i < due.length; i++) {
+                var problems = checks.check('ATF escalate ' + due[i], {
+                    subject: 'A travel request is still waiting for a decision',
+                    to: ['atf.notify.member@example.org'],
+                    team: true,
+                    unrelated: 'atf.notify.unrelated@example.org',
+                });
+                expect(due[i] + ': email problems', '', problems);
+                // The daily run saves the request. That save must not send any other email again.
+                expect(due[i] + ': needs review emails', 1, checks.count('ATF escalate ' + due[i], 'A travel request needs your review'));
+                expect(due[i] + ': approved emails', 0, checks.count('ATF escalate ' + due[i], 'A travel request was approved'));
+                expect(due[i] + ': rejected emails', 0, checks.count('ATF escalate ' + due[i], 'A travel request was rejected'));
+            }
+            var others = ['eight', 'past', 'draft', 'approved', 'rejected'];
+            for (var j = 0; j < others.length; j++) {
+                expect(others[j] + ': escalation emails', 0, checks.count('ATF escalate ' + others[j], 'A travel request is still waiting for a decision'));
+            }
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)
+
+// US4: reject and resubmit allows one more.
+export const notifyEscalateAgainTest = Test(
+    {
+        $id: Now.ID['atf-notify-again'],
+        name: 'Traveler email: a resubmitted request can be escalated once more',
+        description: 'Escalate, reject, resubmit and run again; a second escalation follows the resubmission',
+        failOnServerError: false,
+    },
+    (atf) => {
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-again-traveler-user'],
+            firstName: 'Traveler',
+            lastName: 'Tester',
+            fieldValues: { email: 'atf.notify.traveler@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-again-unrelated-user'],
+            firstName: 'Unrelated',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+            fieldValues: { email: 'atf.notify.unrelated@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-again-member-user'],
+            firstName: 'Member',
+            lastName: 'Tester',
+            groups: [tourCoordinatorsGroup],
+            fieldValues: { email: 'atf.notify.member@example.org' },
+            impersonate: false,
+        })
+        atf.server.createUser({
+            $id: Now.ID['atf-notify-again-admin-user'],
+            firstName: 'Admin',
+            lastName: 'Tester',
+            roles: [travelerAdminRole],
+            fieldValues: { email: 'atf.notify.admin@example.org' },
+        })
+        const setup = atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-again-setup'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var table = 'x_2344505_traveler_request';
+            var traveler = new GlideRecord('sys_user');
+            traveler.addQuery('email', 'atf.notify.traveler@example.org');
+            traveler.orderByDesc('sys_created_on');
+            traveler.query();
+            traveler.next();
+            // Stop here on a wrong lookup, or the requests would name someone else.
+            expect('traveler found', 'atf.notify.traveler@example.org', traveler.getValue('email'));
+            if (!ok) {
+                return false;
+            }
+            function create(title, departure, states) {
+                var request = new GlideRecord(table);
+                request.initialize();
+                request.setValue('title', title);
+                request.setValue('artist', 'ATF Act');
+                request.setValue('traveler', traveler.getUniqueValue());
+                request.setValue('purpose', 'promo');
+                request.setValue('destination_city', 'Nashville');
+                request.setValue('departure_date', departure);
+                request.setValue('return_date', '2031-03-24');
+                request.setValue('transportation', 'car_rental');
+                request.setValue('rental_car_size', 'mid_size');
+                request.setValue('international', true);
+                request.setValue('passport_expiration', '2033-11-23');
+                request.setValue('estimated_cost', '48213.57');
+                request.setValue('business_justification', 'Zebra quartz justification for the mail check');
+                var id = request.insert();
+                for (var i = 0; i < states.length; i++) {
+                    request.get(id);
+                    request.setValue('state', states[i]);
+                    request.update();
+                }
+                request.get(id);
+                expect(title + ' state', states.length ? states[states.length - 1] : 'draft', request.getValue('state'));
+                return id;
+            }
+            outputs.table = table;
+            outputs.record_id = create('ATF escalate again', '2031-03-05', ['submitted']);
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            checks.run('2031-03-01');
+            checks.run('2031-03-01');
+            function request(title) {
+                var found = new GlideRecord('x_2344505_traveler_request');
+                found.addQuery('title', title);
+                found.query();
+                found.next();
+                return found;
+            }
+            function escalated(title) {
+                var value = request(title).getValue('escalation_sent');
+                return value == '1' || value == 'true' ? 'yes' : 'no';
+            }
+            expect('first submission: escalated', 'yes', escalated('ATF escalate again'));
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        // The first email must exist before the request changes, or both would show the new destination.
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-again-email'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-still-waiting'),
+            table: TABLE,
+            conditions: `instance=${setup.record_id}^recipientsLIKEatf.notify.member@example.org^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-again-change'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerDailyChecks();
+            function request(title) {
+                var found = new GlideRecord('x_2344505_traveler_request');
+                found.addQuery('title', title);
+                found.query();
+                found.next();
+                return found;
+            }
+            function escalated(title) {
+                var value = request(title).getValue('escalation_sent');
+                return value == '1' || value == 'true' ? 'yes' : 'no';
+            }
+            var again = request('ATF escalate again');
+            again.setValue('state', 'rejected');
+            again.update();
+            checks.run('2031-03-02');
+            expect('after the decision: state', 'rejected', request('ATF escalate again').getValue('state'));
+            again = request('ATF escalate again');
+            again.setValue('destination_city', 'Memphis');
+            again.update();
+            again = request('ATF escalate again');
+            again.setValue('state', 'submitted');
+            again.update();
+            expect('resubmitted: state', 'submitted', request('ATF escalate again').getValue('state'));
+            expect('resubmitted: marker cleared', 'no', escalated('ATF escalate again'));
+            checks.run('2031-03-02');
+            checks.run('2031-03-02');
+            expect('second submission: escalated', 'yes', escalated('ATF escalate again'));
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+        atf.email.validateOutboundEmailGeneratedByNotification({
+            $id: Now.ID['atf-notify-again-email-again'],
+            sourceNotification: Now.ref('sysevent_email_action', 'notification-still-waiting'),
+            table: TABLE,
+            conditions: `instance=${setup.record_id}^recipientsLIKEatf.notify.member@example.org^bodyLIKEMemphis^EQ`,
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-notify-again-mail-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var ok = true;
+            function expect(name, wanted, got) {
+                assertEqual({ name: name, shouldbe: wanted, value: got });
+                ok = ok && String(got) === String(wanted);
+            }
+            var checks = new x_2344505_traveler.TravelerMailChecks();
+            var problems = checks.check('ATF escalate again', {
+                subject: 'A travel request is still waiting for a decision',
+                to: ['atf.notify.member@example.org'],
+                times: 2,
+                team: true,
+                unrelated: 'atf.notify.unrelated@example.org',
+            });
+            stepResult.setOutputMessage(problems || 'emails as expected');
+            expect('email problems', '', problems);
+            expect('needs review emails', 2, checks.count('ATF escalate again', 'A travel request needs your review'));
+            expect('rejected emails', 1, checks.count('ATF escalate again', 'A travel request was rejected'));
+            expect('approved emails', 0, checks.count('ATF escalate again', 'A travel request was approved'));
+            return ok;
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)

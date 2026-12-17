@@ -4,10 +4,11 @@ import { gs, GlideDateTime, GlideRecord } from '@servicenow/glide'
 // `today` is a yyyy-MM-dd calendar date in the instance time zone. It is passed in so tests can fix it.
 const TABLE = 'x_2344505_traveler_request'
 const REMINDER_DAYS_BEFORE = 3
+const ESCALATE_DAYS_BEFORE = 7
 
 export function runDailyChecks(today: string) {
     sendTripReminders(today)
-    // The escalation check is added by user story 4.
+    escalateUndecided(today)
 }
 
 export function runScheduledDailyChecks() {
@@ -46,4 +47,34 @@ function sendTripReminders(today: string) {
             gs.error(`Travel Request ${request.getUniqueValue()}: the trip reminder failed: ${e}`)
         }
     }
+}
+
+// One warning for each submission still undecided close to departure. Past departures are left alone. The
+// marker is cleared when the request is submitted again (reset-markers.ts).
+function escalateUndecided(today: string) {
+    const request = new GlideRecord(TABLE)
+    request.addQuery('state', 'submitted')
+    request.addQuery('departure_date', '>=', today)
+    request.addQuery('departure_date', '<=', addDays(today, ESCALATE_DAYS_BEFORE))
+    request.query()
+    while (request.next()) {
+        try {
+            // Checked here, not in the query: a request older than the column may hold no value at all.
+            if (isTrue(request.getValue('escalation_sent'))) continue
+            request.setValue('escalation_sent', true)
+            request.update()
+            const saved = new GlideRecord(TABLE)
+            if (!saved.get(request.getUniqueValue()) || !isTrue(saved.getValue('escalation_sent'))) {
+                gs.error(`Travel Request ${request.getUniqueValue()}: the escalation marker was not saved`)
+                continue
+            }
+            gs.eventQueue('x_2344505_traveler.review.overdue', request)
+        } catch (e) {
+            gs.error(`Travel Request ${request.getUniqueValue()}: the escalation failed: ${e}`)
+        }
+    }
+}
+
+function isTrue(value: string | null) {
+    return value === '1' || value === 'true'
 }

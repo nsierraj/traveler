@@ -124,3 +124,28 @@ export const rejectedNotification = EmailNotification({
 \${mail_script:traveler_request_link}`,
     },
 })
+
+export const stillWaitingNotification = EmailNotification({
+    $id: Now.ID['notification-still-waiting'],
+    table: 'x_2344505_traveler_request',
+    name: 'Traveler: Still waiting',
+    description: 'Warns the coordinators a submitted request is close to departure and undecided',
+    category: travelerNotificationCategory,
+    mandatory: true,
+    triggerConditions: {
+        generationType: 'event',
+        eventName: 'x_2344505_traveler.review.overdue',
+    },
+    recipientDetails: {
+        recipientGroups: [tourCoordinatorsGroup],
+        sendToCreator: true,
+    },
+    emailContent: {
+        contentType: 'text/html',
+        subject: 'A travel request is still waiting for a decision',
+        messageHtml: `<p>A travel request is still waiting for a decision, and departure is close.</p>
+<p>Title: \${title}<br/>Act: \${artist}<br/>Traveler: \${traveler.name}<br/>Destination: \${destination_city}<br/>Departure: \${departure_date}<br/>Return: \${return_date}<br/>State: \${state}</p>
+\${mail_script:traveler_request_link}`,
+        forceDelivery: true,
+    },
+})
