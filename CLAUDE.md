@@ -207,6 +207,9 @@ Querying the instance:
 - Date filters in encoded queries appear to use the querying user's time zone, while returned values are UTC. A
   UTC time in a filter can silently return nothing.
 - Step results link to their run through `sys_atf_test_result_item.test_result`.
+- **A filter on a field the table lacks is silently ignored.** `app_scope` on `syslog_app_scope` and `sys_scope` on
+  `syslog` returned unfiltered rows. Prove a filter with a value that should match nothing. For app errors, query
+  `syslog` with `levelIN1,2` and match `x_2344505` or `Traveler` in `source` and `message` locally.
 - Before a deploy, check `sys_update_xml` for direct changes to the app since the last one, and confirm that the
   same query without the date filter returns rows.
 

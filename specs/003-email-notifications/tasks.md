@@ -235,7 +235,7 @@ it and run again; none.
 
 - [X] T031 [P] Update `CLAUDE.md` with the lessons proved here (group role grant, wrapper path, how ATF
   asserts email), and `specs/003-email-notifications/quickstart.md` if a step changed.
-- [ ] T032 [OWNER] `npm run build`, approved `npm run deploy`, then run the whole "Traveler Regression" suite,
+- [X] T032 [OWNER] `npm run build`, approved `npm run deploy`, then run the whole "Traveler Regression" suite,
   including the 001 and 002 tests.
 - [ ] T033 [OWNER] Do the "Manual" table in `specs/003-email-notifications/quickstart.md` and record the
   results there.
