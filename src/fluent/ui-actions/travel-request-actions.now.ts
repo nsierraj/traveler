@@ -40,6 +40,9 @@ export const approveAction = UiAction({
     order: 200,
     condition: `current.state == 'submitted'`,
     hint: 'Approve this travel request',
+    // Workspace button (feature 004). A coordinator workspace shows the button only with these flags and the two
+    // linking records in travel-request-workspace-actions.now.ts. The script is the same server script.
+    workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
     script: approveRequest,
 })
 
@@ -56,5 +59,8 @@ export const rejectAction = UiAction({
     order: 300,
     condition: `current.state == 'submitted'`,
     hint: 'Reject this travel request so the submitter can fix and resubmit it',
+    // Workspace button (feature 004). A coordinator workspace shows the button only with these flags and the two
+    // linking records in travel-request-workspace-actions.now.ts. The script is the same server script.
+    workspace: { isConfigurableWorkspace: true, showFormButtonV2: true },
     script: rejectRequest,
 })

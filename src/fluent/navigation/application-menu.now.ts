@@ -50,3 +50,24 @@ export const coordinatorDashboardModule = Record({
         order: 200,
     },
 })
+
+// Traveler workspace (feature 004). Opens the coordinator workspace at its landing page. Coordinators only: the
+// travelers' own "Travel Requests" module above is unchanged. On this instance a scoped app's workspace opens at
+// /x/<vendor>/<path>/<landing path> (seen in the browser), so the link uses that address, not /now/<path>, instead of
+// relying on a redirect. It is written out because a link can't interpolate a value (see
+// src/fluent/workspaces/traveler-coordinator/).
+// Order 50 puts it first in the menu for coordinators, who see the travelers' module too (their role contains `user`).
+export const travelerWorkspaceModule = Record({
+    $id: Now.ID['traveler-workspace-module'],
+    table: 'sys_app_module',
+    data: {
+        title: 'Traveler Workspace',
+        application: tourTravelMenu,
+        link_type: 'DIRECT',
+        query: '/x/2344505/traveler-coordinator/home',
+        hint: 'Work travel requests: awaiting decision, upcoming trips and past decisions',
+        roles: ['x_2344505_traveler.coordinator'],
+        active: true,
+        order: 50,
+    },
+})

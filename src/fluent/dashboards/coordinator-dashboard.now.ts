@@ -1,4 +1,5 @@
 import { Dashboard } from '@servicenow/sdk/core'
+import { coordinatorWorkspace } from '../workspaces/traveler-coordinator/workspace.now'
 
 // Tour Travel Coordinator Dashboard (spec User Story 1; contracts/dashboard.md). Read-only: it never changes a
 // request, and it shows no passport value, justification or cost (FR-017). The grid is 48 columns wide, so widths and
@@ -18,6 +19,19 @@ export const coordinatorDashboard = Dashboard({
             canRead: true,
             canWrite: false,
             canShare: false,
+        },
+    ],
+    // Two homes. The SDK adds a Platform Analytics visibility only when none are listed, and the existing menu link
+    // ('Coordinator Dashboard' module) needs it, so it is written out with the id it already has on the instance
+    // (an installed record; a new key would delete it and create a duplicate). The workspace one is new.
+    visibilities: [
+        {
+            $id: 'c0a1c3e5e3c7420da9b655dd2aaf9eed',
+            experience: '08c73d60537101100834ddeeff7b1287',
+        },
+        {
+            $id: Now.ID['coordinator-dashboard-workspace-visibility'],
+            experience: coordinatorWorkspace,
         },
     ],
     tabs: [

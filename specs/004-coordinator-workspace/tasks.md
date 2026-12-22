@@ -29,18 +29,18 @@ owner's approval or a browser run.
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm run build` on the branch as a baseline and confirm it passes before any change.
-- [ ] T002 [P] Confirm `src/fluent/generated/keys.ts` holds the `coordinator-dashboard` key and its sys_id, which the workspace home will use.
+- [X] T001 Run `npm run build` on the branch as a baseline and confirm it passes before any change.
+- [X] T002 [P] Confirm `src/fluent/generated/keys.ts` holds the `coordinator-dashboard` key and its sys_id, which the workspace home will use.
 
 ---
 
 ## Phase 2: Foundational (blocking)
 
-- [ ] T003 Create `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` with a `Workspace` (title "Traveler", path `traveler-coordinator`, landing `home`, tables `x_2344505_traveler_request`), without lists yet.
-- [ ] T004 Add to `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` an `Acl` of type `ux_route`, operation `read`, field `traveler-coordinator.*`, role `x_2344505_traveler.coordinator` (R4). The traveler role must not be listed.
-- [ ] T005 [P] Create `src/fluent/workspaces/traveler-coordinator/applicability.now.ts` with an `Applicability` named "Traveler coordinators" for the coordinator role (R3: no `canvas_user`).
-- [ ] T006 Run `npm run build`; fix any errors before continuing.
-- [ ] T007 [OWNER] Deploy after the Foundational phase (owner-approved; check `sys_update_xml` for direct changes first).
+- [X] T003 Create `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` with a `Workspace` (title "Traveler", path `traveler-coordinator`, landing `home`, tables `x_2344505_traveler_request`), without lists yet.
+- [X] T004 Add to `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` an `Acl` of type `ux_route`, operation `read`, name `now.traveler-coordinator.*`, role `x_2344505_traveler.coordinator` (R4). The traveler role must not be listed.
+- [X] T005 [P] Create `src/fluent/workspaces/traveler-coordinator/applicability.now.ts` with an `Applicability` named "Traveler coordinators" for the coordinator role (R3: no `canvas_user`).
+- [X] T006 Run `npm run build`; fix any errors before continuing.
+- [X] T007 [OWNER] Deploy after the Foundational phase (owner-approved; check `sys_update_xml` for direct changes first).
 - [ ] T008 [OWNER] Checkpoint smoke test (quickstart.md): a coordinator opens the workspace and loads without the canvas role; a traveler is refused. If the canvas role is needed, add it to the coordinator role only and record it in `decisions.md`.
 
 **Checkpoint**: the workspace opens for coordinators and refuses travelers before any list or styling work starts.
@@ -53,18 +53,18 @@ owner's approval or a browser run.
 
 **Independent test**: as a coordinator, open Traveler from the app menu, open Awaiting decision, approve one request and reject another.
 
-- [ ] T009 [US1] Verify R5 before editing: read the dashboard's `par_dashboard` record on the instance (read-only) to confirm a `DashboardVisibility` may point at a `Workspace`; record the result in `decisions.md`. If it cannot, use a plain landing page instead and note it in research.md.
-- [ ] T010 [US1] Add to `src/fluent/dashboards/coordinator-dashboard.now.ts` a `visibilities` entry for the workspace, keeping the existing `permissions` unchanged.
-- [ ] T011 [US1] Add to `src/fluent/workspaces/traveler-coordinator/list-menu.now.ts` (new) a `UxListMenuConfig` with one category and the "Awaiting decision" list: table `x_2344505_traveler_request`, condition `state=submitted`, applicability T005.
-- [ ] T012 [US1] Set the workspace's `listConfig` in `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` to the config from T011.
-- [ ] T013 [US1] Verify R2 before the record view: read `src/fluent/ui-actions/travel-request-actions.now.ts` and `src/fluent/forms/travel-request-form.now.ts` to see which form and conditions the Approve/Reject actions use, and record how they would appear in a workspace record view.
-- [ ] T014 [US1] Create `src/fluent/forms/travel-request-workspace-view.now.ts` with a form view that leaves out `passport_expiration`, `business_justification` and `estimated_cost` (FR-008, contracts/workspace.md "Record view").
-- [ ] T015 [US1] Point the workspace's record page at the view from T014, keeping the Approve and Reject actions visible in Submitted only (contracts/workspace.md "Actions").
-- [ ] T016 [US1] Add to `src/fluent/navigation/application-menu.now.ts` a coordinator-only module opening the workspace (role `x_2344505_traveler.coordinator`); leave the traveler "Travel Requests" module unchanged.
-- [ ] T017 [US1] Create `src/fluent/tests/workspace.now.ts` with an ATF test "Coordinator workspace: a coordinator approves from the queue" (coordinator impersonated, submitted request, approve action, assert `state=approved`).
-- [ ] T018 [US1] Add the test from T017 to `travelerRegressionSuite` in `src/fluent/tests/suite.now.ts`.
-- [ ] T019 [US1] Run `npm run build`; fix errors.
-- [ ] T020 [US1] [OWNER] Deploy after US1 (owner-approved), then run the T017 test in the browser and report the result.
+- [X] T009 [US1] Verify R5 before editing: read the dashboard's `par_dashboard` record on the instance (read-only) to confirm a `DashboardVisibility` may point at a `Workspace`; record the result in `decisions.md`. If it cannot, use a plain landing page instead and note it in research.md.
+- [X] T010 [US1] Add to `src/fluent/dashboards/coordinator-dashboard.now.ts` a `visibilities` entry for the workspace, keeping the existing `permissions` unchanged.
+- [X] T011 [US1] Add to `src/fluent/workspaces/traveler-coordinator/list-menu.now.ts` (new) a `UxListMenuConfig` with one category and the "Awaiting decision" list: table `x_2344505_traveler_request`, condition `state=submitted`, applicability T005.
+- [X] T012 [US1] Set the workspace's `listConfig` in `src/fluent/workspaces/traveler-coordinator/workspace.now.ts` to the config from T011.
+- [X] T013 [US1] Verify R2 before the record view: read `src/fluent/ui-actions/travel-request-actions.now.ts` and `src/fluent/forms/travel-request-form.now.ts` to see which form and conditions the Approve/Reject actions use, and record how they would appear in a workspace record view.
+- [X] T014 [US1] Create `src/fluent/forms/travel-request-workspace-view.now.ts` with a form view that leaves out `passport_expiration`, `business_justification` and `estimated_cost` (FR-008, contracts/workspace.md "Record view").
+- [X] T015 [US1] Point the workspace's record page at the view from T014, keeping the Approve and Reject actions visible in Submitted only (contracts/workspace.md "Actions").
+- [X] T016 [US1] Add to `src/fluent/navigation/application-menu.now.ts` a coordinator-only module opening the workspace (role `x_2344505_traveler.coordinator`); leave the traveler "Travel Requests" module unchanged.
+- [X] T017 [US1] Create `src/fluent/tests/workspace.now.ts` with an ATF test "Coordinator workspace: a coordinator approves from the queue" (coordinator impersonated, submitted request, approve action, assert `state=approved`).
+- [X] T018 [US1] Add the test from T017 to `travelerRegressionSuite` in `src/fluent/tests/suite.now.ts`.
+- [X] T019 [US1] Run `npm run build`; fix errors.
+- [ ] T020 [US1] [OWNER] Deploy after US1 (owner-approved), then run the T017 test in the browser and report the result. Deployed 2026-12-21; the T017 test and the configuration test passed 2026-12-22. The manual workspace checks (list page, menu entry, record view and buttons in the browser) are still open (decisions.md).
 
 ---
 
@@ -74,11 +74,11 @@ owner's approval or a browser run.
 
 **Independent test**: as a traveler with no coordinator role, the workspace is absent from the menu and its address is refused.
 
-- [ ] T021 [US4] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: a traveler is refused" (traveler impersonated, open `/now/traveler-coordinator/home`, assert refused and no request data).
-- [ ] T022 [US4] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: traveler request list still works" (traveler impersonated, own request list loads; this checks that the traveler menu is unchanged).
-- [ ] T023 [US4] Add the two tests from T021 and T022 to `travelerRegressionSuite` in `src/fluent/tests/suite.now.ts`.
-- [ ] T024 [US4] Run `npm run build`; fix errors.
-- [ ] T025 [US4] [OWNER] Deploy after US4 (owner-approved) and run the two tests in the browser.
+- [X] T021 [US4] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: a traveler is refused" (traveler impersonated, open `/now/traveler-coordinator/home`, assert refused and no request data). Built as `workspaceTravelerRefusedTest`: ATF cannot open a page, so it checks the data behind it (see decisions.md); the route refusal itself stays a manual check.
+- [X] T022 [US4] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: traveler request list still works" (traveler impersonated, own request list loads; this checks that the traveler menu is unchanged).
+- [X] T023 [US4] Add the two tests from T021 and T022 to `travelerRegressionSuite` in `src/fluent/tests/suite.now.ts`.
+- [X] T024 [US4] Run `npm run build`; fix errors.
+- [X] T025 [US4] [OWNER] Deploy after US4 (owner-approved) and run the two tests in the browser.
 
 ---
 
