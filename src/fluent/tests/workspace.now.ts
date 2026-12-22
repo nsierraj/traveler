@@ -440,3 +440,203 @@ export const workspaceConfigurationTest = Test(
         })
     }
 )
+
+// US2 (FR-002, scenarios 1 and 2): each list holds the right requests, and "Upcoming approved" puts the nearest
+// departure first. The script reads each list's condition from its own record (sys_ux_list), so it tests the lists as
+// configured, not a copy. It runs the condition with GlideRecordSecure as a coordinator; that proves the membership and
+// that the condition's ORDERBY sorts by departure date. Whether the workspace page honours that order, and the empty
+// message on an empty list, are browser checks (T031).
+// "late" is created before "early" so creation order cannot pass for departure order.
+export const workspaceListsTest = Test(
+    {
+        $id: Now.ID['atf-workspace-lists'],
+        name: 'Coordinator workspace: lists show the right requests in order',
+        description: 'Awaiting decision, Upcoming approved (earliest departure first), Rejected and All each hold the right requests',
+        failOnServerError: false,
+    },
+    (atf) => {
+        const coord = atf.server.createUser({
+            $id: Now.ID['atf-workspace-lists-coord-user'],
+            firstName: 'Coordinator',
+            lastName: 'Tester',
+            roles: [travelerCoordinatorRole],
+            impersonate: false,
+        })
+        const submitter = atf.server.createUser({
+            $id: Now.ID['atf-workspace-lists-submitter-user'],
+            firstName: 'Submitter',
+            lastName: 'Tester',
+            roles: [travelerUserRole],
+        })
+        const late = atf.server.recordInsert({
+            $id: Now.ID['atf-workspace-lists-insert-late'],
+            table: TABLE,
+            fieldValues: {
+                traveler: submitter.user,
+                title: 'ATF workspace lists late',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Chicago',
+                departure_date: '2027-06-20',
+                return_date: '2027-06-22',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated workspace list test',
+            },
+        })
+        const early = atf.server.recordInsert({
+            $id: Now.ID['atf-workspace-lists-insert-early'],
+            table: TABLE,
+            fieldValues: {
+                traveler: submitter.user,
+                title: 'ATF workspace lists early',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Detroit',
+                departure_date: '2027-06-10',
+                return_date: '2027-06-12',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated workspace list test',
+            },
+        })
+        const rejected = atf.server.recordInsert({
+            $id: Now.ID['atf-workspace-lists-insert-rejected'],
+            table: TABLE,
+            fieldValues: {
+                traveler: submitter.user,
+                title: 'ATF workspace lists rejected',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Omaha',
+                departure_date: '2027-06-15',
+                return_date: '2027-06-17',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated workspace list test',
+            },
+        })
+        const waiting = atf.server.recordInsert({
+            $id: Now.ID['atf-workspace-lists-insert-waiting'],
+            table: TABLE,
+            fieldValues: {
+                traveler: submitter.user,
+                title: 'ATF workspace lists waiting',
+                artist: 'ATF Act',
+                purpose: 'promo',
+                destination_city: 'Tulsa',
+                departure_date: '2027-06-25',
+                return_date: '2027-06-27',
+                transportation: 'car_rental',
+                rental_car_size: 'compact',
+                business_justification: 'Automated workspace list test',
+            },
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-submit-open-late'],
+            table: TABLE,
+            recordId: late.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-submit-click-late'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-submit-open-early'],
+            table: TABLE,
+            recordId: early.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-submit-click-early'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-submit-open-rejected'],
+            table: TABLE,
+            recordId: rejected.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-submit-click-rejected'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-submit-open-waiting'],
+            table: TABLE,
+            recordId: waiting.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-submit-click-waiting'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-submit-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.impersonate({ $id: Now.ID['atf-workspace-lists-imp-coord'], user: coord.user })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-decide-open-late'],
+            table: TABLE,
+            recordId: late.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-decide-click-late'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-approve-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-decide-open-early'],
+            table: TABLE,
+            recordId: early.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-decide-click-early'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-approve-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.form.openExistingRecord({
+            $id: Now.ID['atf-workspace-lists-decide-open-rejected'],
+            table: TABLE,
+            recordId: rejected.record_id,
+        })
+        atf.form.clickUIAction({
+            $id: Now.ID['atf-workspace-lists-decide-click-rejected'],
+            table: TABLE,
+            uiAction: Now.ref('sys_ui_action', 'travel-request-reject-action'),
+            assert: 'form_submitted_to_server',
+        })
+        atf.server.runServerSideScript({
+            $id: Now.ID['atf-workspace-lists-check'],
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
+            var TABLE = 'x_2344505_traveler_request';
+            var PREFIX = 'ATF workspace lists ';
+            function condition(title) {
+                var list = new GlideRecordSecure('sys_ux_list');
+                list.addQuery('table', TABLE);
+                list.addQuery('title', title);
+                list.query();
+                return list.next() ? (list.getValue('condition') || '') : null;
+            }
+            function members(title) {
+                var cond = condition(title);
+                if (cond === null) { return 'list not found'; }
+                var gr = new GlideRecordSecure(TABLE);
+                gr.addEncodedQuery('titleSTARTSWITH' + PREFIX + (cond ? '^' + cond : ''));
+                gr.query();
+                var names = [];
+                while (gr.next()) { names.push(gr.getValue('title').substring(PREFIX.length)); }
+                return names.join(',');
+            }
+            assertEqual({ name: 'Awaiting decision', shouldbe: 'waiting', value: members('Awaiting decision') });
+            assertEqual({ name: 'Upcoming approved, earliest departure first', shouldbe: 'early,late', value: members('Upcoming approved') });
+            assertEqual({ name: 'Rejected', shouldbe: 'rejected', value: members('Rejected') });
+            assertEqual({ name: 'All', shouldbe: 'early,late,rejected,waiting', value: members('All').split(',').sort().join(',') });
+        })(outputs, steps, params, stepResult, assertEqual);`,
+        })
+    }
+)

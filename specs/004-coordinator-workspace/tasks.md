@@ -88,12 +88,12 @@ owner's approval or a browser run.
 
 **Independent test**: with approved requests departing on different dates, Upcoming approved lists them earliest first.
 
-- [ ] T026 [US2] Add to the `UxListMenuConfig` in `src/fluent/workspaces/traveler-coordinator/list-menu.now.ts` the "Upcoming approved" list: condition `state=approved^ORDERBYdeparture_date`, applicability T005; no departure date means not upcoming.
-- [ ] T027 [US2] Add the "Rejected" list (condition `state=rejected`) to the same config.
-- [ ] T028 [US2] Add the "All" list (no condition) to the same config.
-- [ ] T029 [US2] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: lists show the right requests in order" covering each list's membership and the departure-date order (contracts/workspace.md "Lists").
-- [ ] T030 [US2] Run `npm run build`; fix errors.
-- [ ] T031 [US2] [OWNER] Deploy after US2 (owner-approved) and run the T029 test in the browser.
+- [X] T026 [US2] Add to the `UxListMenuConfig` in `src/fluent/workspaces/traveler-coordinator/list-menu.now.ts` the "Upcoming approved" list: condition `state=approved^ORDERBYdeparture_date`, applicability T005; no departure date means not upcoming.
+- [X] T027 [US2] Add the "Rejected" list (condition `state=rejected`) to the same config.
+- [X] T028 [US2] Add the "All" list (no condition) to the same config.
+- [X] T029 [US2] Add to `src/fluent/tests/workspace.now.ts` an ATF test "Coordinator workspace: lists show the right requests in order" covering each list's membership and the departure-date order (contracts/workspace.md "Lists").
+- [X] T030 [US2] Run `npm run build`; fix errors.
+- [X] T031 [US2] [OWNER] Deploy after US2 (owner-approved) and run the T029 test in the browser. Deployed and the test passed 2026-12-22; the browser checks (list order on the page, empty message) are still open (decisions.md).
 
 ---
 
