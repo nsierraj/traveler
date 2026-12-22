@@ -10,9 +10,20 @@
   be built. The platform's workspace mechanism is `sys_highlighted_value` with `sys_highlighted_value_condition`, whose
   `color` choices include `gray`, `blue`, `green` and `critical` (there is no `red`). A field style (`sys_ui_style`) may
   still be needed for the standard form and list. T032 must confirm which records cover FR-006 before T033.
-- **To verify (superseded)**: that the `sys_choice` rows can be given a colour from Fluent (a `Record` on `sys_choice` keyed by the
-  existing state choices) without changing the choice values. The instance's `sys_choice` rows for `state` exist and
-  have a `color` field, currently empty. If Fluent cannot set it, fall back to a field style record and note it here.
+- **Resolution (2026-12-22, T032)**: confirmed on the instance that `sys_choice` has no colour column (the earlier
+  "To verify" note saying it had one was wrong and is removed). Built instead:
+  - one `sys_highlighted_value` on `state` (no workspace set, like the platform's own) with four
+    `sys_highlighted_value_condition` rows: Draft `gray`, Submitted `info`, Approved `positive`, Rejected `critical`.
+    These are the platform's named theme colours, so light and dark themes are handled by the platform. The
+    platform's approval states use the same choices.
+  - four `sys_ui_style` rows for the classic list, each with a `themed_style` using `--now-color_alert--<status>-2`
+    tokens (with the light theme's RGB as fallback) and a plain `style` fallback. Token values were read from the
+    instance's theme styles (`sys_ux_style`): in the light "Colors" theme low-2 is grey (117,117,129), info-2 blue
+    (0,121,204), positive-2 green (51,131,11), critical-2 red (228,35,56); the dark themes define darker-background
+    equivalents. Shade 2 was chosen over 0 because 0 is a pale background tint and Polaris draws the style as a dot.
+  - Unknown: the SDK guide says field styles do not colour choice fields on forms, and also that a read-only field's
+    style applies on the form; state is both. Checked in the browser (T035, 2026-12-22): the colours show in the
+    workspace lists, the workspace record page, the classic list and the classic form, so the read-only rule wins.
 
 ## R2: Record view omits three fields
 

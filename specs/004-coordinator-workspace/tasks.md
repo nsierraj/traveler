@@ -103,10 +103,10 @@ owner's approval or a browser run.
 
 **Independent test**: open each list and a request in each state; the colour matches and the text is readable in light and dark themes.
 
-- [ ] T032 [US3] Verify R1 before editing: check in Fluent whether a `Record` on `sys_choice` (the existing `state` choices of `x_2344505_traveler_request`) can set `color` without changing the choice values. Record the result in `decisions.md`. If not, use a field style record and update research.md R1.
-- [ ] T033 [US3] Create `src/fluent/ui-styles/state-colours.now.ts` with the four colours (grey, blue, green, red), each as a design-token name, using the approach verified in T032.
-- [ ] T034 [US3] Run `npm run build`; fix errors.
-- [ ] T035 [US3] [OWNER] Deploy after US3 (owner-approved) and check the colours in list and form, in light and dark themes (quickstart.md "Manual").
+- [X] T032 [US3] Verify R1 before editing: check in Fluent whether a `Record` on `sys_choice` (the existing `state` choices of `x_2344505_traveler_request`) can set `color` without changing the choice values. Record the result in `decisions.md`. If not, use a field style record and update research.md R1.
+- [X] T033 [US3] Create `src/fluent/ui-styles/state-colours.now.ts` with the four colours (grey, blue, green, red), each as a design-token name, using the approach verified in T032.
+- [X] T034 [US3] Run `npm run build`; fix errors.
+- [X] T035 [US3] [OWNER] Deploy after US3 (owner-approved) and check the colours in list and form, in light and dark themes (quickstart.md "Manual").
 
 ---
 

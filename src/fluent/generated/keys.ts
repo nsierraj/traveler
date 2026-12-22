@@ -2967,6 +2967,42 @@ declare global {
                         table: 'sys_module'
                         id: '2dd8aec9872b47ae8ae2a9b8fe46ff89'
                     }
+                    'state-highlight-approved': {
+                        table: 'sys_highlighted_value_condition'
+                        id: 'b5bfb2464b9f4f108056cb9156f78b62'
+                    }
+                    'state-highlight-draft': {
+                        table: 'sys_highlighted_value_condition'
+                        id: 'b4245508ffe24c15b9c75fe71ede64d9'
+                    }
+                    'state-highlight-rejected': {
+                        table: 'sys_highlighted_value_condition'
+                        id: 'e6841bacdbcb491d96f65b903956c8b5'
+                    }
+                    'state-highlight-submitted': {
+                        table: 'sys_highlighted_value_condition'
+                        id: '3f174b04af2b40fab1c1f6a4dcc51e51'
+                    }
+                    'state-highlighted-value': {
+                        table: 'sys_highlighted_value'
+                        id: '07606433d4464f1b933a378a11959020'
+                    }
+                    'state-style-approved': {
+                        table: 'sys_ui_style'
+                        id: 'c55bee7747dc4a48a67cdd5925a6e0c9'
+                    }
+                    'state-style-draft': {
+                        table: 'sys_ui_style'
+                        id: '4af90487c5bd467f9d2665d596960e31'
+                    }
+                    'state-style-rejected': {
+                        table: 'sys_ui_style'
+                        id: '83d265aedfae4f80b7b526ec05d368cb'
+                    }
+                    'state-style-submitted': {
+                        table: 'sys_ui_style'
+                        id: '8ccb3b91b7a34555983774357fa61aaa'
+                    }
                     'tour-travel-category': {
                         table: 'sc_category'
                         id: '22af385121814e7fa2530c59dd11dd1c'
