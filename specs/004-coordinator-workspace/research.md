@@ -52,7 +52,8 @@
   the workspace is therefore not enough: the check must also show that a coordinator sees a list.
 - **Result (2026-12-21, after the second deploy)**: refuted for the lists. As `demo.rollbacks`, with the coordinator role
   and no canvas role, the home page showed (once the `x.` route ACL existed) and the list did not. The coordinator role now
-  contains `canvas_user`, as the plan's fallback says, and for the coordinator role only. Not yet deployed or retested.
+  contains `canvas_user`, as the plan's fallback says, and for the coordinator role only. Deployed; the ATF control
+  step shows a coordinator reads the list records (2026-12-22). The list page itself is a browser check (T020).
 
 ## R4: Access
 
@@ -65,6 +66,9 @@
   ACLs under both `now.<path>.*` and `x.<vendor>.<path>.*`, so a second ACL, `x.2344505.traveler-coordinator.*`, was added.
   Which name the platform checks for this address is not proven. If it is the `x.` one, the first ACL never covered the
   address people use, and travelers may have been able to open it.
+- **Result (2026-12-21)**: the coordinator was refused at the `/x/` address with only the `now.` ACL and let in once
+  the `x.` ACL existed, so the platform checks the `x.` name there. Both ACLs name only the coordinator role. A
+  traveler's refusal in the browser is still to be seen (T008).
 - **Verify**: a traveler opening the route is refused; the app menu entry is hidden for travelers.
 
 ## R5: Dashboard as home page
@@ -77,3 +81,4 @@
   the workspace. A new key for the existing one would have deleted it.
 - **Verify**: the dashboard loads as the workspace home. Feature 002's dashboard is a Platform Analytics dashboard;
   confirm the visibility accepts it (a `par_dashboard` record). If not, use a plain landing page and note it here.
+- **Result (2026-12-21)**: confirmed; the dashboard loads as the workspace home for a coordinator.

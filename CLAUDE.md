@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Traveler** is a ServiceNow scoped application (`x_2344505_traveler`, see `now.config.json`) built with the
 ServiceNow SDK / Fluent. Artists and crew at Glide Records Music, an independent record label, use it to submit
-travel requests for tour dates. Features 001 (travel requests), 002 (catalog item and dashboard) and 003 (email
-notifications) are built and deployed to a development instance; each `specs/<feature>/decisions.md` says what was
-tested. Features are developed through Spec Kit (see below).
+travel requests for tour dates. Features 001 (travel requests), 002 (catalog item and dashboard), 003 (email
+notifications) and 004 (coordinator workspace) are built and deployed to a development instance; each
+`specs/<feature>/decisions.md` says what was tested. Features are developed through Spec Kit (see below).
 
 **Read `.specify/memory/constitution.md` before making changes.** It is the binding rule set for this repo. It
 covers Fluent conventions, record identity and deletion, privacy and ACLs, tour-anchored request rules, the build
@@ -212,6 +212,52 @@ Querying the instance:
   `syslog` with `levelIN1,2` and match `x_2344505` or `Traveler` in `source` and `message` locally.
 - Before a deploy, check `sys_update_xml` for direct changes to the app since the last one, and confirm that the
   same query without the date filter returns rows.
+
+## Coordinator workspace notes (feature 004)
+
+The workspace is in `src/fluent/workspaces/traveler-coordinator/`; its record view, buttons and colours are in
+`src/fluent/forms/`, `src/fluent/ui-actions/` and `src/fluent/ui-styles/`.
+
+Access:
+- **The app's workspace is served at `/x/2344505/traveler-coordinator/...`, not `/now/<path>`.** Its route ACL must be
+  named `x.2344505.traveler-coordinator.*`; with only the SDK guide's `now.traveler-coordinator.*` a coordinator got
+  "Access Denied". Both exist, coordinator role only. The menu link is a DIRECT module to the `/x/` address.
+- **`ux_route` ACLs take `name`**; `table` and `field` are deprecated in SDK 4.14.0 and ignored.
+- **Workspace lists need `canvas_user`**: the read ACLs on `sys_ux_list` and `sys_ux_list_category` name only that
+  role. Without it the home page loads and the lists are empty. The coordinator role contains it; the traveler role
+  must not.
+- **Reference a platform role in `containsRoles` by its instance sys_id.** By name, the build invented an id and left a
+  `deleted: true` entry in `keys.ts` (never installed, so removed by hand).
+
+Building blocks:
+- **Record view**: the SDK generates the page's view name `workspace-<app config id>`, which its own build rejects
+  (no hyphens). Override that page property through `defaultRecordOverrides` with a hyphen-free view
+  (`travelerworkspace`) and define a `sys_ui_view` Record and a `Form` of that name.
+- **Workspace buttons**: the `UiAction` needs `workspace: { isConfigurableWorkspace, showFormButtonV2 }` plus a
+  `sys_ux_form_action` Record (`specificity` set by hand: business rules do not run on install) and a
+  `sys_ux_form_action_layout_item` Record (its colour is in `color`).
+- **Dashboard visibilities**: listing any visibility drops the SDK's default Platform Analytics one. Keep that one with
+  its installed id as a literal `$id`; a new `Now.ID` key marks the installed record deleted and makes a duplicate.
+- **Lists have no sort setting.** Put `ORDERBY<field>` in the list's condition; it is stored as written.
+- **State colours**: `sys_choice` has no colour column. A `sys_highlighted_value` with
+  `sys_highlighted_value_condition` rows (`gray`, `info`, `positive`, `critical`) colours workspace lists and the record
+  page. `sys_ui_style` colours the classic list and, because `state` is read-only, the classic form too. Theme token
+  values are in `sys_ux_style`; use the `--now-color_alert--<status>-2` shade, since Polaris draws a field style as a
+  dot and shade 0 is a pale tint.
+
+Testing:
+- **ATF cannot open a workspace page.** Test the data and records behind it (list conditions read from `sys_ux_list`,
+  role reads with a coordinator control step, configuration checks); the page itself is a browser check.
+- **A script reads a true/false column as `1`, not `'true'`** (the query CLI shows `true`). Compare through a helper
+  that accepts both.
+- **`getRowCount()` ignores per-row ACLs**; count with `next()` when checking what a user can read. `GlideRecordSecure`
+  reports the workspace's routes unreadable even for a coordinator who loads them, so route access is a browser check.
+- A scoped ATF read of a platform table logs "added to cross scope privileges", but no privilege record was kept.
+- An ATF step's script is stored in `sys_variable_value` (`document_key` = step id), not in `sys_atf_step.inputs`.
+- **Read-only access checks** can run as `now-sdk exec --scope global --record-for-rollback=false` with
+  `GlideImpersonate`, switching back to the admin in a `finally` block. Each run needs the owner's approval.
+- On a deploy day, the `sys_update_xml` drift query with a date filter returned nothing; read the latest rows without
+  the filter instead.
 
 ## Spec Kit workflow
 
