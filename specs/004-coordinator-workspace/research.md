@@ -53,7 +53,7 @@
 - **Result (2026-12-21, after the second deploy)**: refuted for the lists. As `demo.rollbacks`, with the coordinator role
   and no canvas role, the home page showed (once the `x.` route ACL existed) and the list did not. The coordinator role now
   contains `canvas_user`, as the plan's fallback says, and for the coordinator role only. Deployed; the ATF control
-  step shows a coordinator reads the list records (2026-12-22). The list page itself is a browser check (T020).
+  step shows a coordinator reads the list records (2026-12-22). The list page passed the browser check on 2026-12-26 (T039).
 
 ## R4: Access
 
@@ -69,6 +69,8 @@
 - **Result (2026-12-21)**: the coordinator was refused at the `/x/` address with only the `now.` ACL and let in once
   the `x.` ACL existed, so the platform checks the `x.` name there. Both ACLs name only the coordinator role. A
   traveler's refusal in the browser is still to be seen (T008).
+- **Result (2026-12-26, T039)**: a traveler was refused at both `/x/` addresses and at `/now/traveler-coordinator/home`,
+  with no request data shown, and the Traveler Workspace menu entry is hidden from them.
 - **Verify**: a traveler opening the route is refused; the app menu entry is hidden for travelers.
 
 ## R5: Dashboard as home page

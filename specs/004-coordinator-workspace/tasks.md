@@ -41,7 +41,7 @@ owner's approval or a browser run.
 - [X] T005 [P] Create `src/fluent/workspaces/traveler-coordinator/applicability.now.ts` with an `Applicability` named "Traveler coordinators" for the coordinator role (R3: no `canvas_user`).
 - [X] T006 Run `npm run build`; fix any errors before continuing.
 - [X] T007 [OWNER] Deploy after the Foundational phase (owner-approved; check `sys_update_xml` for direct changes first).
-- [ ] T008 [OWNER] Checkpoint smoke test (quickstart.md): a coordinator opens the workspace and loads without the canvas role; a traveler is refused. If the canvas role is needed, add it to the coordinator role only and record it in `decisions.md`.
+- [X] T008 [OWNER] Checkpoint smoke test (quickstart.md): a coordinator opens the workspace and loads without the canvas role; a traveler is refused. If the canvas role is needed, add it to the coordinator role only and record it in `decisions.md`.
 
 **Checkpoint**: the workspace opens for coordinators and refuses travelers before any list or styling work starts.
 
@@ -64,7 +64,7 @@ owner's approval or a browser run.
 - [X] T017 [US1] Create `src/fluent/tests/workspace.now.ts` with an ATF test "Coordinator workspace: a coordinator approves from the queue" (coordinator impersonated, submitted request, approve action, assert `state=approved`).
 - [X] T018 [US1] Add the test from T017 to `travelerRegressionSuite` in `src/fluent/tests/suite.now.ts`.
 - [X] T019 [US1] Run `npm run build`; fix errors.
-- [ ] T020 [US1] [OWNER] Deploy after US1 (owner-approved), then run the T017 test in the browser and report the result. Deployed 2026-12-21; the T017 test and the configuration test passed 2026-12-22. The manual workspace checks (list page, menu entry, record view and buttons in the browser) are still open (decisions.md).
+- [X] T020 [US1] [OWNER] Deploy after US1 (owner-approved), then run the T017 test in the browser and report the result. Deployed 2026-12-21; the T017 test and the configuration test passed 2026-12-22. The manual workspace checks (list page, menu entry, record view and buttons in the browser) passed 2026-12-26 (T039, decisions.md).
 
 ---
 
@@ -115,7 +115,7 @@ owner's approval or a browser run.
 - [X] T036 Update `specs/004-coordinator-workspace/decisions.md` with the outcome of R1 to R5 and the checkpoint result (canvas role decision).
 - [X] T037 [P] Update `CLAUDE.md` with the workspace lessons learned after the deploys (R-items confirmed or refuted).
 - [X] T038 [OWNER] Run the whole "Traveler Regression" suite and read the results from `sys_atf_test_result`. (2026-12-24: 69 of 70 passed; the lists test stalled in the runner at its first form step and passed when rerun alone on 2026-12-26. See decisions.md.)
-- [ ] T039 [OWNER] Complete the manual checks in quickstart.md and record them in `decisions.md`.
+- [X] T039 [OWNER] Complete the manual checks in quickstart.md and record them in `decisions.md`. (2026-12-26: all eight browser checks passed; see decisions.md.)
 
 ---
 
