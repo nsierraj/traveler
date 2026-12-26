@@ -114,7 +114,7 @@ owner's approval or a browser run.
 
 - [X] T036 Update `specs/004-coordinator-workspace/decisions.md` with the outcome of R1 to R5 and the checkpoint result (canvas role decision).
 - [X] T037 [P] Update `CLAUDE.md` with the workspace lessons learned after the deploys (R-items confirmed or refuted).
-- [ ] T038 [OWNER] Run the whole "Traveler Regression" suite and read the results from `sys_atf_test_result`.
+- [X] T038 [OWNER] Run the whole "Traveler Regression" suite and read the results from `sys_atf_test_result`. (2026-12-24: 69 of 70 passed; the lists test stalled in the runner at its first form step and passed when rerun alone on 2026-12-26. See decisions.md.)
 - [ ] T039 [OWNER] Complete the manual checks in quickstart.md and record them in `decisions.md`.
 
 ---
