@@ -1,0 +1,105 @@
+# Runs one of the app's ATF suites on the development instance and fails if any test fails, errors or is skipped.
+#
+# It tests what is DEPLOYED on the instance, not the branch it is started from, and it never deploys.
+# It only starts by hand (Actions > ATF tests > Run workflow): the tests create users, send real emails and
+# change team membership on a shared instance, so they must not run on every push or from a pull request.
+#
+# One-time setup:
+#   1. Instance: `sn_atf.runner.enabled` and `sn_atf.schedule.enabled` are true, and an OAuth client credentials
+#      integration exists (`npx now-sdk explain ci-integration`). Its user needs `sn_cicd.sys_ci_automation`, plus
+#      `admin`, because the tests create users and grant them roles.
+#      Two settings are easy to miss: without the system property
+#      `glide.oauth.inbound.client.credential.grant_type.enabled` = true, sign-in fails with 401; with "Allow access
+#      only to APIs in selected scope" checked on the integration, calls fail with 403.
+#   2. GitHub: an environment named `atf` with these secrets. Limit it to the `main` branch and add a required
+#      reviewer, because the credentials are powerful.
+#        SN_INSTANCE_URL          full address, with no slash at the end
+#        SN_OAUTH_CLIENT_ID
+#        SN_OAUTH_CLIENT_SECRET
+#
+# Browser tests need a runner. With "client", keep a Scheduled Client Test Runner open in a signed-in browser for the
+# whole run. With "cloud", the instance needs the ATF Cloud Runner.
+name: ATF tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Test suite
+        type: choice
+        options:
+          - Traveler Regression
+          - Traveler Email Notifications
+        default: Traveler Regression
+      runner:
+        description: Browser runner (client = your open Scheduled Client Test Runner)
+        type: choice
+        options:
+          - client
+          - cloud
+        default: client
+
+permissions:
+  contents: read
+
+# One run at a time: tests share the Tour Coordinators team. A new run waits instead of cancelling the current one,
+# because cancelling here does not stop the suite on the instance.
+concurrency:
+  group: atf-instance
+  cancel-in-progress: false
+
+jobs:
+  atf:
+    name: ${{ inputs.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: atf
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # The secrets are given to this step only. The log of a public repo is public: the command prints counts and a
+      # result link, and the instance address is masked.
+      - name: Run the suite
+        shell: bash
+        env:
+          SN_SDK_NODE_ENV: SN_SDK_CI_INSTALL
+          SN_SDK_AUTH_TYPE: oauth
+          SN_SDK_INSTANCE_URL: ${{ secrets.SN_INSTANCE_URL }}
+          SN_SDK_OAUTH_CLIENT_ID: ${{ secrets.SN_OAUTH_CLIENT_ID }}
+          SN_SDK_OAUTH_CLIENT_SECRET: ${{ secrets.SN_OAUTH_CLIENT_SECRET }}
+          SUITE: ${{ inputs.suite }}
+          RUNNER_KIND: ${{ inputs.runner }}
+        run: |
+          for name in SN_SDK_INSTANCE_URL SN_SDK_OAUTH_CLIENT_ID SN_SDK_OAUTH_CLIENT_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is empty. Add the secrets listed in atf.yml to the 'atf' environment."
+              exit 1
+            fi
+          done
+          host="${SN_SDK_INSTANCE_URL#*://}"
+          echo "::add-mask::${host%%/*}"
+
+          args=(cicd testsuite run --test-suite-name "$SUITE" --poll-timeout 3600000)
+          if [ "$RUNNER_KIND" = cloud ]; then args+=(--run-in-cloud); fi
+
+          log="$RUNNER_TEMP/atf.log"
+          status=0
+          npx --no-install now-sdk "${args[@]}" 2>&1 | tee "$log" || status=$?
+
+          # The SDK judges the run by its overall status only, so also require real passes and nothing skipped.
+          counts="$(grep -oE '[0-9]+ passed, [0-9]+ failed, [0-9]+ errored, [0-9]+ skipped' "$log" | tail -1 || true)"
+          echo "**$SUITE:** ${counts:-no test counts were returned}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          if ! [[ "$counts" =~ ^[1-9][0-9]*\ passed,\ 0\ failed,\ 0\ errored,\ 0\ skipped$ ]]; then
+            echo "::error::The run did not pass cleanly: ${counts:-no test counts were returned}"
+            exit 1
+          fi
